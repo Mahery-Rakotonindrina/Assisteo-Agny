@@ -461,7 +461,8 @@
           "reglages": "tes réglages et ta fiche d’urgence",
           "compte": "ton compte : ton e-mail, ton offre, tes abonnements, les codes utilisés, les places famille, les liens de partage et les appareils qui reçoivent les rappels",
           "boutique": "ta boutique : les produits en stock, les ventes et les paiements des clients",
-          "sante": "tes mesures de santé (tension, glycémie, poids), et celles de tes proches"
+          "sante": "tes mesures de santé (tension, glycémie, poids), et celles de tes proches",
+          "compteurs": "tes compteurs JIRAMA et leurs relevés"
         },
         "photosIn": "les photos, rangées par écran ; les fichiers JSON indiquent le chemin de chacune",
         "photosOut": "pas de photos dans cette copie (case « Avec les photos » décochée)",
@@ -1132,7 +1133,8 @@
         "inventory": "Ma maison",
         "plants": "Mes plantes",
         "shop": "Ma boutique",
-        "malagasy": "Malgache"
+        "malagasy": "Malgache",
+        "meterAlerts": "Alertes compteurs"
       },
       "descriptions": {
         "reminders": "Rappels sur les scans (répétition, report), l’assurance et l’arrivée des colis.",
@@ -1149,7 +1151,8 @@
         "inventory": "L’inventaire de la maison : objets, garanties et leur rappel, factures liées, export pour l’assurance.",
         "plants": "Les plantes, leur arrosage proposé par l’IA, le rappel du matin et le diagnostic d’une plante malade (un scan du mois).",
         "shop": "Le carnet du petit commerçant : les ventes du jour, le stock avec alerte, le crédit des clients avec rappel WhatsApp, les totaux du jour et du mois.",
-        "malagasy": "L’app en malgache (choix de langue des Réglages), et les réponses de l’IA en malgache. À ouvrir après relecture par une personne de langue maternelle."
+        "malagasy": "L’app en malgache (choix de langue des Réglages), et les réponses de l’IA en malgache. À ouvrir après relecture par une personne de langue maternelle.",
+        "meterAlerts": "Mes compteurs (JIRAMA) : alerte quand la consommation monte de plus de 30 %, et rappel mensuel de relevé. Les relevés et l’estimation restent pour tous."
       },
       "deepNeedsLimit": "Impossible d’enregistrer : {list} n’a pas de quota d’analyses approfondies (0 = sans limite). Mets d’abord un nombre par mois plus haut, dans les prix et quotas des offres. Gratuit n’a pas de quota : pas d’analyse approfondie."
     }
@@ -1670,7 +1673,8 @@
       "allPlan": "Tout {plan}, et :",
       "family": "Jusqu’à {count} personnes de ta famille",
       "shop": "Ma boutique : ventes du jour, stock, crédit des clients",
-      "malagasy": "L’app en malgache"
+      "malagasy": "L’app en malgache",
+      "meterAlerts": "Mes compteurs : alerte de hausse et rappel de relevé"
     },
     "how": "Comment s’abonner",
     "step1": "Connecte-toi",
@@ -4963,7 +4967,9 @@
       "vaccineLate": "Date passée, pas encore noté comme fait",
       "vaccineLateFor": "Pour {name} : date passée, pas encore noté comme fait",
       "medicineLastDay": "Dernier jour : {name}",
-      "medicineExpired": "Périmé : {name}"
+      "medicineExpired": "Périmé : {name}",
+      "meterElectricity": "Relever le compteur d’électricité",
+      "meterWater": "Relever le compteur d’eau"
     }
   },
   "search": {
@@ -4990,7 +4996,125 @@
       "health": "Ma santé",
       "garage": "Garage",
       "plants": "Plantes",
-      "home": "Ma maison"
+      "home": "Ma maison",
+      "meters": "Compteurs"
+    }
+  },
+  "meters": {
+    "tab": "Compteurs",
+    "subtitle": "Ton électricité et ton eau, relevé après relevé.",
+    "lead": "Relève ton compteur JIRAMA chaque mois : tu vois ta consommation, et ta facture estimée si tu as mis le prix de l’unité.",
+    "emptyTitle": "Suis ta consommation JIRAMA",
+    "emptyBody": "Ajoute ton compteur d’électricité ou d’eau, puis note l’index chaque mois : à la main (gratuit) ou en photo (1 scan).",
+    "add": "Ajouter un compteur",
+    "byPhoto": "Relever en photo",
+    "photo": "En photo",
+    "read": "Noter l’index",
+    "locked": "L’alerte de hausse et le rappel mensuel de relevé sont inclus à partir de {plan}.",
+    "estimateNote": "L’estimation multiplie ta consommation par le prix de l’unité que tu as noté. Ta vraie facture peut ajouter des taxes et des frais fixes.",
+    "utilities": {
+      "electricity": "Électricité",
+      "water": "Eau"
+    },
+    "units": {
+      "kWh": "kWh",
+      "m3": "m³"
+    },
+    "numberShort": "N° {number}",
+    "reminderOn": "rappel le {day} du mois",
+    "lastOn": "Relevé le {date}",
+    "noReading": "Pas encore de relevé.",
+    "needTwo": "Encore un relevé, et tu verras ta consommation.",
+    "use": {
+      "between": "{used} {unit} en {days} jours, depuis le {from}",
+      "perDay": "{value} {unit} par jour",
+      "perMonth": "environ {value} {unit} par mois"
+    },
+    "estimate": "Facture estimée : environ {amount} par mois",
+    "noPrice": {
+      "electricity": "Ajoute le prix du kWh (réglages du compteur) pour estimer ta facture.",
+      "water": "Ajoute le prix du m³ (réglages du compteur) pour estimer ta facture."
+    },
+    "spike": {
+      "title": "{name} : consommation en hausse",
+      "body": {
+        "electricity": "Ta consommation par jour est {percent} % au-dessus de ta moyenne. Un appareil qui consomme trop, ou un branchement à vérifier ?",
+        "water": "Ta consommation par jour est {percent} % au-dessus de ta moyenne. Une fuite, ou un robinet qui coule ?"
+      }
+    },
+    "chart": "Consommation des 6 derniers mois",
+    "chartBar": "{month} : {value}",
+    "noData": "pas de relevé",
+    "readings": "Voir les relevés ({count})",
+    "byScan": "Relevé en photo",
+    "flags": {
+      "backwards": "L’index a baissé : erreur de lecture ou compteur changé ? Corrige l’index, ou marque « Nouveau compteur ».",
+      "restart": "Nouveau compteur : la consommation repart de ce relevé."
+    },
+    "reminderHint": "Choisir un jour de rappel pour relever ce compteur",
+    "reminder": {
+      "title": "Relève ton compteur : {name}",
+      "body": {
+        "electricity": "Note l’index de ton compteur d’électricité pour suivre ta consommation.",
+        "water": "Note l’index de ton compteur d’eau pour suivre ta consommation."
+      }
+    },
+    "form": {
+      "new": "Nouveau compteur",
+      "edit": "Modifier le compteur",
+      "editOf": "Modifier {name}",
+      "utility": "Type de compteur",
+      "name": "Nom",
+      "namePlaceholder": "Maison, boutique…",
+      "number": "Numéro du compteur (facultatif)",
+      "price": {
+        "electricity": "Prix du kWh en Ar (facultatif)",
+        "water": "Prix du m³ en Ar (facultatif)"
+      },
+      "pricePlaceholder": "Sur ta facture JIRAMA",
+      "priceHint": "Regarde ta dernière facture JIRAMA. Sans prix, tu vois seulement ta consommation.",
+      "wrongPrice": "Ce prix n’est pas un nombre valable (par exemple 750).",
+      "reminder": "Rappel pour relever le compteur",
+      "noReminder": "Pas de rappel",
+      "reminderDay": "Le {day} de chaque mois",
+      "remove": "Supprimer ce compteur",
+      "removeConfirm": "Supprimer le compteur et ses relevés ?",
+      "save": "Enregistrer",
+      "next": "Continuer",
+      "saved": "Compteur enregistré",
+      "added": "Compteur ajouté : note son index",
+      "removed": "Compteur supprimé"
+    },
+    "cancel": "Annuler",
+    "reading": {
+      "new": "Noter l’index",
+      "edit": "Modifier le relevé",
+      "value": "Index ({unit})",
+      "howTo": {
+        "electricity": "Les chiffres noirs du compteur, de gauche à droite, sans le chiffre en rouge.",
+        "water": "Les chiffres noirs du compteur, de gauche à droite, sans les chiffres en rouge."
+      },
+      "day": "Date du relevé",
+      "restart": "Nouveau compteur",
+      "restartHint": "La JIRAMA a changé ton compteur : la consommation repart de cet index.",
+      "note": "Note (facultatif)",
+      "wrongValue": "Cet index n’est pas un nombre valable.",
+      "wrongDay": "Choisis une date qui n’est pas dans le futur.",
+      "remove": "Supprimer ce relevé",
+      "removeConfirm": "Supprimer vraiment ?",
+      "save": "Enregistrer",
+      "saved": "Relevé modifié",
+      "added": "Relevé enregistré",
+      "removed": "Relevé supprimé"
+    },
+    "scan": {
+      "title": "Relevé du compteur",
+      "kept": "Relevé enregistré dans Mes compteurs.",
+      "see": "Voir",
+      "unread": "Index pas lu avec certitude",
+      "which": "Compteur",
+      "newMeter": "Nouveau compteur",
+      "save": "Enregistrer le relevé"
     }
   },
   "year": {

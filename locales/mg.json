@@ -461,7 +461,8 @@
           "reglages": "ny fikirakiranao sy ny taratasy vonjy maikanao",
           "compte": "ny kaonty-nao : ny e-mail, ny tolotra, ny famandrihana, ny kaody nampiasaina, ny toerana ho an’ny fianakaviana, ny rohy fizarana ary ny finday mandray fampahatsiahivana",
           "boutique": "ny boutique-nao : ny entana ao amin’ny tahiry, ny varotra ary ny fandoavan’ny mpanjifa",
-          "sante": "ny refin’ny fahasalamanao (tosidra, siramamy, lanja), sy ny an’ny havanao"
+          "sante": "ny refin’ny fahasalamanao (tosidra, siramamy, lanja), sy ny an’ny havanao",
+          "compteurs": "ny kaontera JIRAMA-nao sy ny isa voaraiky tao aminy"
         },
         "photosIn": "ny sary, voalahatra araka ny pejy ; ny rakitra JSON milaza ny lalan’ny tsirairay",
         "photosOut": "tsy misy sary ao anatin’ity kopia ity (tsy voatsindrona ny « Miaraka amin’ny sary »)",
@@ -1132,7 +1133,8 @@
         "inventory": "Ny trano",
         "plants": "Ny zava-maniry",
         "shop": "Ny boutique",
-        "malagasy": "Malagasy"
+        "malagasy": "Malagasy",
+        "meterAlerts": "Fampitandremana kaontera"
       },
       "descriptions": {
         "reminders": "Fampahatsiahivana momba ny scan (famerenana, fanemorana), ny fiantohana ary ny fahatongavan’ny entana.",
@@ -1149,7 +1151,8 @@
         "inventory": "Ny lisitry ny trano: zavatra, antoka sy ny fampahatsiahivana azy, faktiora mifandray, fakana ho an’ny fiantohana.",
         "plants": "Ny zava-maniry, ny fanondrahana soso-kevitry ny AI, ny fampahatsiahivana maraina ary ny fitiliana zava-maniry marary (scan iray amin’ny volana).",
         "shop": "Ny kaieran’ny mpivarotra kely: ny varotra androany, ny tahiry misy fampitandremana, ny trosan’ny mpanjifa misy fampahatsiahivana WhatsApp, ny fitambarany androany sy isam-bolana.",
-        "malagasy": "Ny application amin’ny teny malagasy (fisafidianana teny ao amin’ny Fikirakirana), ary ny valin’ny AI amin’ny teny malagasy. Sokafy aorian’ny famerenana avy amin’ny olona teny nahaterny."
+        "malagasy": "Ny application amin’ny teny malagasy (fisafidianana teny ao amin’ny Fikirakirana), ary ny valin’ny AI amin’ny teny malagasy. Sokafy aorian’ny famerenana avy amin’ny olona teny nahaterny.",
+        "meterAlerts": "Ny kaonterako (JIRAMA): fampitandremana rehefa miakatra mihoatra ny 30 % ny fanjifana, sy fampahatsiahivana isam-bolana hamakiana ny kaontera. Ho an’ny rehetra foana ny isa voaraiky sy ny tombana."
       },
       "deepNeedsLimit": "Tsy afaka mitahiry: ny {list} tsy manana fetran’ny famakafakana lalina (0 = tsy misy fetra). Asio isa isam-bolana ambony kokoa aloha, ao amin’ny vidy sy fetran’ny tolotra. Ny maimaim-poana tsy manana fetra: tsy misy famakafakana lalina."
     }
@@ -1670,7 +1673,8 @@
       "allPlan": "Ny {plan} rehetra, ary:",
       "family": "Hatramin’ny olona {count} ao amin’ny fianakavianao",
       "shop": "Ny boutique: varotra anio, tahiry, trosan’ny mpanjifa",
-      "malagasy": "Ny application amin’ny teny malagasy"
+      "malagasy": "Ny application amin’ny teny malagasy",
+      "meterAlerts": "Ny kaonterako: fampitandremana rehefa miakatra ny fanjifana sy fampahatsiahivana hamakiana azy"
     },
     "how": "Ahoana ny fanaovana famandrihana",
     "step1": "Midira",
@@ -4963,7 +4967,9 @@
       "vaccineLate": "Efa lasa ny daty, mbola tsy voasoratra ho vita",
       "vaccineLateFor": "Ho an’i {name} : efa lasa ny daty, mbola tsy voasoratra ho vita",
       "medicineLastDay": "Andro farany : {name}",
-      "medicineExpired": "Lany daty : {name}"
+      "medicineExpired": "Lany daty : {name}",
+      "meterElectricity": "Vakio ny kaonteran’ny jiro",
+      "meterWater": "Vakio ny kaonteran’ny rano"
     }
   },
   "search": {
@@ -4990,7 +4996,125 @@
       "health": "Ny fahasalamako",
       "garage": "Garazy",
       "plants": "Zava-maniry",
-      "home": "Ny tranoko"
+      "home": "Ny tranoko",
+      "meters": "Kaontera"
+    }
+  },
+  "meters": {
+    "tab": "Kaontera",
+    "subtitle": "Ny jiro sy ny ranonao, isam-bolana.",
+    "lead": "Vakio isam-bolana ny kaontera JIRAMA-nao: hitanao ny fanjifanao, sy ny tombanana faktiora raha nampidirinao ny vidin’ny iray.",
+    "emptyTitle": "Araho ny fanjifanao JIRAMA",
+    "emptyBody": "Ampio ny kaonteran’ny jiro na ny rano, dia soraty isam-bolana ny isa ao aminy: amin’ny tanana (maimaim-poana) na amin’ny sary (scan 1).",
+    "add": "Ampio kaontera",
+    "byPhoto": "Vakio amin’ny sary",
+    "photo": "Sary",
+    "read": "Soraty ny isa",
+    "locked": "Ao amin’ny {plan} no misy ny fampitandremana rehefa miakatra ny fanjifana sy ny fampahatsiahivana isam-bolana.",
+    "estimateNote": "Ny tombana dia ny fanjifanao ampitomboina amin’ny vidin’ny iray nosoratanao. Mety hisy hetra sy sarany raikitra fanampiny ny tena faktiora.",
+    "utilities": {
+      "electricity": "Jiro",
+      "water": "Rano"
+    },
+    "units": {
+      "kWh": "kWh",
+      "m3": "m³"
+    },
+    "numberShort": "Laharana {number}",
+    "reminderOn": "fampahatsiahivana amin’ny faha-{day} isam-bolana",
+    "lastOn": "Novakiana tamin’ny {date}",
+    "noReading": "Mbola tsy misy isa voaraiky.",
+    "needTwo": "Isa iray hafa indray, dia ho hitanao ny fanjifanao.",
+    "use": {
+      "between": "{used} {unit} tao anatin’ny {days} andro, nanomboka ny {from}",
+      "perDay": "{value} {unit} isan’andro",
+      "perMonth": "eo amin’ny {value} {unit} isam-bolana"
+    },
+    "estimate": "Tombanana faktiora: eo amin’ny {amount} isam-bolana",
+    "noPrice": {
+      "electricity": "Ampidiro ny vidin’ny kWh (fikirakirana ny kaontera) hanombanana ny faktiora.",
+      "water": "Ampidiro ny vidin’ny m³ (fikirakirana ny kaontera) hanombanana ny faktiora."
+    },
+    "spike": {
+      "title": "{name}: miakatra ny fanjifana",
+      "body": {
+        "electricity": "Mihoatra {percent} % noho ny salanisanao ny fanjifanao isan’andro. Misy fitaovana mandany be loatra ve, sa fifandraisana tokony hojerena?",
+        "water": "Mihoatra {percent} % noho ny salanisanao ny fanjifanao isan’andro. Misy rano mitete ve, sa robinet tsy mihidy tsara?"
+      }
+    },
+    "chart": "Fanjifana tao anatin’ny 6 volana farany",
+    "chartBar": "{month}: {value}",
+    "noData": "tsy misy isa",
+    "readings": "Jereo ny isa voaraiky ({count})",
+    "byScan": "Novakiana tamin’ny sary",
+    "flags": {
+      "backwards": "Nidina ny isa: diso famakiana sa kaontera vaovao? Ahitsio ny isa, na mariho hoe « Kaontera vaovao ».",
+      "restart": "Kaontera vaovao: manomboka indray amin’ity isa ity ny fanjifana."
+    },
+    "reminderHint": "Safidio ny andro hampahatsiahivana hamakiana ity kaontera ity",
+    "reminder": {
+      "title": "Vakio ny kaonteranao: {name}",
+      "body": {
+        "electricity": "Soraty ny isa ao amin’ny kaonteran’ny jiro mba hanarahana ny fanjifanao.",
+        "water": "Soraty ny isa ao amin’ny kaonteran’ny rano mba hanarahana ny fanjifanao."
+      }
+    },
+    "form": {
+      "new": "Kaontera vaovao",
+      "edit": "Ovay ny kaontera",
+      "editOf": "Ovay {name}",
+      "utility": "Karazana kaontera",
+      "name": "Anarana",
+      "namePlaceholder": "Trano, fivarotana…",
+      "number": "Laharan’ny kaontera (tsy voatery)",
+      "price": {
+        "electricity": "Vidin’ny kWh amin’ny Ar (tsy voatery)",
+        "water": "Vidin’ny m³ amin’ny Ar (tsy voatery)"
+      },
+      "pricePlaceholder": "Ao amin’ny faktiora JIRAMA",
+      "priceHint": "Jereo ny faktiora JIRAMA farany. Raha tsy misy vidiny, ny fanjifanao ihany no hita.",
+      "wrongPrice": "Tsy isa marina io vidiny io (ohatra 750).",
+      "reminder": "Fampahatsiahivana hamakiana ny kaontera",
+      "noReminder": "Tsy misy fampahatsiahivana",
+      "reminderDay": "Ny faha-{day} isam-bolana",
+      "remove": "Fafao ity kaontera ity",
+      "removeConfirm": "Hofafana ve ny kaontera sy ny isa voaraiky rehetra?",
+      "save": "Tehirizo",
+      "next": "Tohizo",
+      "saved": "Voatahiry ny kaontera",
+      "added": "Nampiana ny kaontera: soraty ny isa ao aminy",
+      "removed": "Voafafa ny kaontera"
+    },
+    "cancel": "Foano",
+    "reading": {
+      "new": "Soraty ny isa",
+      "edit": "Ovay ny isa voaraiky",
+      "value": "Isa ({unit})",
+      "howTo": {
+        "electricity": "Ireo isa mainty eo amin’ny kaontera, avy ankavia miankavanana, tsy misy ilay isa mena.",
+        "water": "Ireo isa mainty eo amin’ny kaontera, avy ankavia miankavanana, tsy misy ireo isa mena."
+      },
+      "day": "Daty namakiana",
+      "restart": "Kaontera vaovao",
+      "restartHint": "Nosoloin’ny JIRAMA ny kaonteranao: manomboka indray amin’ity isa ity ny fanjifana.",
+      "note": "Fanamarihana (tsy voatery)",
+      "wrongValue": "Tsy isa marina io.",
+      "wrongDay": "Safidio daty tsy any aoriana.",
+      "remove": "Fafao ity isa ity",
+      "removeConfirm": "Eny, fafao",
+      "save": "Tehirizo",
+      "saved": "Voaova ny isa voaraiky",
+      "added": "Voatahiry ny isa",
+      "removed": "Voafafa ny isa"
+    },
+    "scan": {
+      "title": "Isan’ny kaontera",
+      "kept": "Voatahiry ao amin’ny Ny kaonterako ny isa.",
+      "see": "Jereo",
+      "unread": "Tsy voavaky azo antoka ny isa",
+      "which": "Kaontera",
+      "newMeter": "Kaontera vaovao",
+      "save": "Tehirizo ny isa"
     }
   },
   "year": {

@@ -13,6 +13,7 @@ import {
   ClipboardList,
   CookingPot,
   FileText,
+  Gauge,
   Files,
   Hash,
   HeartPulse,
@@ -50,6 +51,7 @@ import { ReceiptHealthControls } from "@/components/HealthSpending";
 import { GarageControls } from "@/components/Garage";
 import { hasInventoryControls, InventoryControls, InventoryIcon } from "@/components/Inventory";
 import { MedicationPlanner, MedicineCard, MedicineDisclaimer } from "@/components/Medicine";
+import { MeterScanCard } from "@/components/Meters";
 import { AddToPharmacy } from "@/components/Pharmacy";
 import { hasReadableName } from "@/lib/medication";
 import { ObjectAdControls } from "@/components/ObjectAd";
@@ -720,6 +722,13 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
               <p className={styles.summary}>{analysis.summary}</p>
               {analysis.medicine && <MedicineDisclaimer />}
             </Section>
+
+            {/* A JIRAMA meter: its index kept as a reading in "Mes compteurs" (free, the scan was the cost). */}
+            {!example && analysis.meter && (
+              <Section title={t("meters.scan.title")} icon={<Gauge />}>
+                <MeterScanCard entry={entry} meter={analysis.meter} />
+              </Section>
+            )}
 
             {(meta.pageCount ?? 1) > 1 && (
               <Section title={t("pages.sectionTitle", { count: meta.pageCount ?? 1 })} icon={<Files />}>

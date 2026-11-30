@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import { Onboarding } from "@/components/Onboarding";
 import { AppointmentReminderKeeper } from "@/components/AppointmentReminderKeeper";
 import { VaccineReminderKeeper } from "@/components/VaccineReminderKeeper";
+import { MeterReminderKeeper } from "@/components/MeterReminderKeeper";
 import { PharmacyReminderKeeper } from "@/components/PharmacyReminderKeeper";
 import { ExpenseReminderKeeper } from "@/components/ExpenseReminderKeeper";
 import { LoanReminderKeeper } from "@/components/LoanReminderKeeper";
@@ -94,6 +95,7 @@ export default function App({ Component, pageProps }: AppProps) {
               <MedicationReminderKeeper />
               <AppointmentReminderKeeper />
               <VaccineReminderKeeper />
+              <MeterReminderKeeper />
               <PharmacyReminderKeeper />
               <LoanSharingKeeper />
               <ScanQueueRunner />

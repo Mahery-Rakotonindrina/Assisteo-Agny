@@ -9,6 +9,7 @@ import { liveVaccines, vaccineOwner, type Vaccine } from "@/lib/vaccines";
 import type { HealthSpend } from "@/lib/healthSpending";
 import type { HomeItem } from "@/lib/inventory";
 import { personKey, type Loan } from "@/lib/loans";
+import { liveMeters, readingsOf, type MeterRecord, type Utility } from "@/lib/meters";
 import { paperKind } from "@/lib/papers";
 import type { Plant } from "@/lib/plants";
 import type { SavedList } from "@/services/listStore";
@@ -19,7 +20,7 @@ import type { HistoryEntry } from "@/types/history";
 // server and no AI. Each source (scans, papers, parcels…) turns what its screen
 // already reads into plain items; one engine compares them. Pure, so it can be tested.
 
-export const searchDomains = ["scans", "papers", "parcels", "lists", "expenses", "loans", "health", "garage", "plants", "home"] as const;
+export const searchDomains = ["scans", "papers", "parcels", "lists", "expenses", "loans", "health", "garage", "plants", "meters", "home"] as const;
 export type SearchDomain = (typeof searchDomains)[number];
 
 /** A thing that can be found: the pieces of text it is found by, where it opens, and the amounts it holds. */
@@ -387,6 +388,21 @@ export function plantItems(plants: Plant[], fmt: Fmt): SearchItem[] {
     }));
 }
 
+/** "Mes compteurs": each meter, found by its name, its number and its kind ("électricité", "eau"); for everyone. */
+export function meterItems(records: MeterRecord[], fmt: Fmt, utility: (utility: Utility) => string): SearchItem[] {
+  return liveMeters(records).map((meter) => {
+    const last = readingsOf(records, meter.id).at(-1);
+    return {
+      key: meter.id,
+      title: meter.name,
+      sub: [utility(meter.utility), meter.number, last && fmt.date(last.at)].filter(Boolean).join(" · "),
+      parts: [meter.name, meter.number, utility(meter.utility), "jirama"],
+      href: withQuery("/papers", { tab: "meters", meter: meter.id }),
+      at: last?.at ?? meter.updatedAt,
+    };
+  });
+}
+
 export function homeItems(items: HomeItem[], fmt: Fmt): SearchItem[] {
   return items
     .filter((item) => !item.deletedAt)
@@ -443,6 +459,8 @@ export function seeAllHref(domain: SearchDomain, query: string): string {
       return "/garage";
     case "plants":
       return "/plants";
+    case "meters":
+      return "/papers?tab=meters";
     case "home":
       return "/inventory";
   }

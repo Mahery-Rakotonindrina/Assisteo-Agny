@@ -461,7 +461,8 @@
           "reglages": "your settings and your emergency card",
           "compte": "your account: your e-mail, your plan, your subscriptions, the codes used, the family seats, the share links and the devices that get reminders",
           "boutique": "your shop: the products in stock, the sales and the customers’ payments",
-          "sante": "your health measures (blood pressure, blood sugar, weight), and your relatives’"
+          "sante": "your health measures (blood pressure, blood sugar, weight), and your relatives’",
+          "compteurs": "your JIRAMA meters and their readings"
         },
         "photosIn": "the photos, by screen; the JSON files give the path of each",
         "photosOut": "no photos in this copy (“With the photos” unticked)",
@@ -1132,7 +1133,8 @@
         "inventory": "My home",
         "plants": "My plants",
         "shop": "My shop",
-        "malagasy": "Malagasy"
+        "malagasy": "Malagasy",
+        "meterAlerts": "Meter alerts"
       },
       "descriptions": {
         "reminders": "Reminders on scans (repeat, snooze), insurance and parcel arrivals.",
@@ -1149,7 +1151,8 @@
         "inventory": "The home inventory: items, warranties and their reminder, linked invoices, export for the insurer.",
         "plants": "Plants, their watering suggested by the AI, the morning reminder and the diagnosis of a sick plant (one of the month's scans).",
         "shop": "The small shopkeeper’s book: the day’s sales, the stock with an alert, the customers’ credit with a WhatsApp reminder, the totals of the day and the month.",
-        "malagasy": "The app in Malagasy (language choice in Settings), and the AI’s answers in Malagasy. Open it once a native speaker has proofread it."
+        "malagasy": "The app in Malagasy (language choice in Settings), and the AI’s answers in Malagasy. Open it once a native speaker has proofread it.",
+        "meterAlerts": "My meters (JIRAMA): alert when the use rises by more than 30%, and a monthly reading reminder. The readings and the estimate stay for everyone."
       },
       "deepNeedsLimit": "Can’t save: {list} has no deep analysis quota (0 = no limit). First set a number per month above, in the plans’ prices and quotas. Free has no quota: no deep analysis."
     }
@@ -1670,7 +1673,8 @@
       "allPlan": "Everything in {plan}, plus:",
       "family": "Up to {count} people of your family",
       "shop": "My shop: the day’s sales, stock, customers’ credit",
-      "malagasy": "The app in Malagasy"
+      "malagasy": "The app in Malagasy",
+      "meterAlerts": "My meters: alert when use rises and reading reminder"
     },
     "how": "How to subscribe",
     "step1": "Sign in",
@@ -4963,7 +4967,9 @@
       "vaccineLate": "Date gone by, not noted as done yet",
       "vaccineLateFor": "For {name}: date gone by, not noted as done yet",
       "medicineLastDay": "Last day: {name}",
-      "medicineExpired": "Expired: {name}"
+      "medicineExpired": "Expired: {name}",
+      "meterElectricity": "Read the electricity meter",
+      "meterWater": "Read the water meter"
     }
   },
   "search": {
@@ -4990,7 +4996,125 @@
       "health": "My health",
       "garage": "Garage",
       "plants": "Plants",
-      "home": "My home"
+      "home": "My home",
+      "meters": "Meters"
+    }
+  },
+  "meters": {
+    "tab": "Meters",
+    "subtitle": "Your electricity and water, reading after reading.",
+    "lead": "Read your JIRAMA meter every month: you see your use, and your estimated bill if you entered the unit price.",
+    "emptyTitle": "Follow your JIRAMA use",
+    "emptyBody": "Add your electricity or water meter, then note its index every month: by hand (free) or with a photo (1 scan).",
+    "add": "Add a meter",
+    "byPhoto": "Read with a photo",
+    "photo": "Photo",
+    "read": "Note the index",
+    "locked": "The alert when your use rises and the monthly reading reminder come with {plan} and up.",
+    "estimateNote": "The estimate multiplies your use by the unit price you entered. Your real bill may add taxes and fixed fees.",
+    "utilities": {
+      "electricity": "Electricity",
+      "water": "Water"
+    },
+    "units": {
+      "kWh": "kWh",
+      "m3": "m³"
+    },
+    "numberShort": "No. {number}",
+    "reminderOn": "reminder on day {day}",
+    "lastOn": "Read on {date}",
+    "noReading": "No reading yet.",
+    "needTwo": "One more reading, and you will see your use.",
+    "use": {
+      "between": "{used} {unit} in {days} days, since {from}",
+      "perDay": "{value} {unit} a day",
+      "perMonth": "about {value} {unit} a month"
+    },
+    "estimate": "Estimated bill: about {amount} a month",
+    "noPrice": {
+      "electricity": "Add the price of a kWh (meter settings) to estimate your bill.",
+      "water": "Add the price of a m³ (meter settings) to estimate your bill."
+    },
+    "spike": {
+      "title": "{name}: use going up",
+      "body": {
+        "electricity": "Your use per day is {percent}% above your average. An appliance using too much, or a connection to check?",
+        "water": "Your use per day is {percent}% above your average. A leak, or a dripping tap?"
+      }
+    },
+    "chart": "Use over the last 6 months",
+    "chartBar": "{month}: {value}",
+    "noData": "no reading",
+    "readings": "See the readings ({count})",
+    "byScan": "Read from a photo",
+    "flags": {
+      "backwards": "The index went down: a misread or a new meter? Fix the index, or mark it “New meter”.",
+      "restart": "New meter: the use starts again from this reading."
+    },
+    "reminderHint": "Pick a reminder day to read this meter",
+    "reminder": {
+      "title": "Read your meter: {name}",
+      "body": {
+        "electricity": "Note your electricity meter's index to follow your use.",
+        "water": "Note your water meter's index to follow your use."
+      }
+    },
+    "form": {
+      "new": "New meter",
+      "edit": "Edit the meter",
+      "editOf": "Edit {name}",
+      "utility": "Kind of meter",
+      "name": "Name",
+      "namePlaceholder": "Home, shop…",
+      "number": "Meter number (optional)",
+      "price": {
+        "electricity": "Price of a kWh in Ar (optional)",
+        "water": "Price of a m³ in Ar (optional)"
+      },
+      "pricePlaceholder": "On your JIRAMA bill",
+      "priceHint": "Look at your last JIRAMA bill. Without a price, you only see your use.",
+      "wrongPrice": "This price is not a valid number (for example 750).",
+      "reminder": "Reminder to read the meter",
+      "noReminder": "No reminder",
+      "reminderDay": "Day {day} of each month",
+      "remove": "Delete this meter",
+      "removeConfirm": "Delete the meter and its readings?",
+      "save": "Save",
+      "next": "Continue",
+      "saved": "Meter saved",
+      "added": "Meter added: note its index",
+      "removed": "Meter deleted"
+    },
+    "cancel": "Cancel",
+    "reading": {
+      "new": "Note the index",
+      "edit": "Edit the reading",
+      "value": "Index ({unit})",
+      "howTo": {
+        "electricity": "The meter's black digits, left to right, without the red digit.",
+        "water": "The meter's black digits, left to right, without the red digits."
+      },
+      "day": "Date of the reading",
+      "restart": "New meter",
+      "restartHint": "JIRAMA changed your meter: the use starts again from this index.",
+      "note": "Note (optional)",
+      "wrongValue": "This index is not a valid number.",
+      "wrongDay": "Pick a date that is not in the future.",
+      "remove": "Delete this reading",
+      "removeConfirm": "Really delete?",
+      "save": "Save",
+      "saved": "Reading changed",
+      "added": "Reading saved",
+      "removed": "Reading deleted"
+    },
+    "scan": {
+      "title": "Meter reading",
+      "kept": "Reading saved in My meters.",
+      "see": "See",
+      "unread": "Index not read for certain",
+      "which": "Meter",
+      "newMeter": "New meter",
+      "save": "Save the reading"
     }
   },
   "year": {
