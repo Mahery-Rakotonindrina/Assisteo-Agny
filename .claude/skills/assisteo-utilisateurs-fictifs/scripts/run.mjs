@@ -169,25 +169,31 @@ async function playPersona(persona, { demo }) {
   const results = [];
   let offline = false;
   let welcomed = false;
+  let onboarding = true; // the first-visit screens (step.detectOnboarding sets it)
   const settle = async () => {
     await page.waitFor(async () => (await page.evaluate("document.readyState")) === "complete", 45_000);
     await sleep(persona.network === "3g" ? 2500 : 1200);
   };
 
-  for (const [index, step] of steps.entries()) {
+  for (let [index, step] of steps.entries()) {
     const from = page.events.length;
     const problems = [];
     const started = Date.now();
     let ms = 0;
     let skipped = null;
+    const noOnboarding = "accueil de première visite non affiché (aucune permission à demander) : voulu";
+    if (step.ifOnboarding && !onboarding) {
+      skipped = noOnboarding;
+      step = { label: step.label };
+    }
     try {
       if (step.go) {
         await page.send("Page.navigate", { url: BASE + step.go });
         await settle();
         ms = Date.now() - started;
         // A new paid account first sees "Bienvenue dans <offre>".
-        if (who && !welcomed && (await page.text()).includes("Bienvenue dans")) {
-          await page.evaluate(call(clickInPage, "C’est parti"));
+        if (who && !welcomed && /Bienvenue dans|Welcome to/.test(await page.text())) {
+          await page.evaluate(call(clickInPage, persona.locale === "en" ? "Let’s go" : "C’est parti"));
           await sleep(800);
           welcomed = true;
         }
@@ -198,6 +204,10 @@ async function playPersona(persona, { demo }) {
       }
       if (step.click && !(await page.evaluate(call(clickInPage, step.click)))) problems.push({ level: "fail", text: `Bouton ou lien « ${step.click} » introuvable` });
       if (step.click) await settle();
+      if (step.detectOnboarding) {
+        onboarding = (await page.text()).includes("Bienvenue !");
+        if (!onboarding) skipped = noOnboarding;
+      }
       if (step.scan) {
         if (!demo && !flag("--real-ai")) skipped = "scan sauté : l'IA du serveur n'est pas en mode démo (--real-ai pour l'autoriser)";
         else {

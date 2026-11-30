@@ -7,6 +7,8 @@
 // text; demo AI only), `offline` (true/false) or `wait` (ms). It may add
 // `expect` / `expectNot`: texts this user must (not) see afterwards, as shown (innerText:
 // section titles styled in capitals read « MON OFFRE », not « Mon offre »).
+// `detectOnboarding` notes whether the first-visit screens appeared (only on a phone with a permission
+// to ask); `ifOnboarding` skips a step when they did not.
 // Labels are written for the owner, in French.
 //
 // Add a screen to SCREENS when one is created (e.g. "/plantes"), and a persona
@@ -18,6 +20,9 @@ export const SCREENS = [
   ["/decouvrir", "Découvrir"],
   ["/result?example=food", "Exemple de résultat"],
   ["/history", "Historique"],
+  ["/agenda", "À venir (agenda)"],
+  ["/recherche", "Recherche"],
+  ["/sante", "Ma santé"],
   ["/parcels", "Mes colis"],
   ["/lists", "Mes listes"],
   ["/papers", "Mes papiers"],
@@ -50,11 +55,11 @@ export const PERSONAS = [
     steps: [
       { label: "Arrive de Google sur la page Découvrir", go: "/decouvrir", expect: ["L’IA qui t’explique", "Essayer gratuitement"] },
       { label: "Ouvre la question « Faut-il créer un compte ? »", click: "Faut-il créer un compte ?", expect: ["Un compte, créé avec ton adresse e-mail"] },
-      { label: "Touche « Essayer gratuitement »", click: "Essayer gratuitement", expect: ["Bienvenue !"] },
-      { label: "Passe la présentation : « C’est parti »", click: "C’est parti" },
-      { label: "Refuse l'appareil photo pour l'instant", click: "Plus tard" },
-      { label: "Refuse les notifications pour l'instant", click: "Plus tard" },
-      { label: "Termine la présentation", click: "Commencer", expectNot: ["Bienvenue !"] },
+      { label: "Touche « Essayer gratuitement »", click: "Essayer gratuitement", detectOnboarding: true },
+      { label: "Passe la présentation : « C’est parti »", ifOnboarding: true, click: "C’est parti" },
+      { label: "Refuse l'appareil photo pour l'instant", ifOnboarding: true, click: "Plus tard" },
+      { label: "Refuse les notifications pour l'instant", ifOnboarding: true, click: "Plus tard" },
+      { label: "Termine la présentation", ifOnboarding: true, click: "Commencer", expectNot: ["Bienvenue !"] },
       { label: "Regarde l'exemple « Une facture »", click: "Une facture" },
       { label: "Revient à l'accueil", go: "/" },
       { label: "Scanne une facture", scan: "document" },
@@ -90,7 +95,10 @@ export const PERSONAS = [
     textSize: "xlarge",
     network: "normal",
     tour: true,
-    steps: [{ label: "Ouvre « Mes papiers »", go: "/papers", expect: ["Mes papiers"] }],
+    steps: [
+      { label: "Ouvre « Mes papiers »", go: "/papers", expect: ["Mes papiers"] },
+      { label: "Ouvre la recherche (très grand texte)", go: "/recherche", expect: ["Rechercher", "Tous les mots doivent être trouvés"] },
+    ],
   },
   {
     id: "fara",
@@ -110,6 +118,8 @@ export const PERSONAS = [
       { label: "Ouvre son garage", go: "/garage", expect: ["Mon garage", "Ton garage est vide"], expectNot: ["Mon garage est inclus à partir de Premium."] },
       { label: "Ne voit pas « Mes dépenses » sur l'accueil (réservé à l'Admin pendant le test)", go: "/", expectNot: ["Mes dépenses"] },
       { label: "Ouvre /expenses à la main : seulement « Rejoindre un foyer »", go: "/expenses", expect: ["Budget du foyer", "Rejoindre"], expectNot: ["Ajouter une dépense", "Créer le foyer"] },
+      { label: "Ouvre Ma santé", go: "/sante", expect: ["Ma santé"] },
+      { label: "Ouvre l’agenda « À venir »", go: "/agenda", expect: ["À venir"] },
       { label: "Vérifie son offre", go: "/settings", expect: ["Premium"] },
       { label: "Regarde la page des offres", go: "/plans", expect: ["Ton offre"] },
     ],
@@ -161,7 +171,10 @@ export const PERSONAS = [
     textSize: "normal",
     network: "normal",
     tour: true,
-    steps: [],
+    steps: [
+      { label: "Opens the agenda in English", go: "/agenda", expect: ["Coming up"], expectNot: ["À venir"] },
+      { label: "Opens search in English", go: "/recherche", expect: ["Search", "Every word has to be found"] },
+    ],
   },
   {
     id: "miora",
