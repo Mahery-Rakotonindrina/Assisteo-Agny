@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { motion } from "motion/react";
-import { BookOpen, CalendarDays, Car, Download, HeartPulse, Sprout, FolderLock, HandCoins, History, House, Search, ListChecks, Package, ScanLine, Settings2, ShieldCheck, Smartphone, Store, UserRound, Wallet, WalletCards } from "lucide-react";
+import { BookOpen, CalendarDays, CalendarRange, Car, Download, HeartPulse, Sprout, FolderLock, HandCoins, History, House, Search, ListChecks, Package, ScanLine, Settings2, ShieldCheck, Smartphone, Store, UserRound, Wallet, WalletCards } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { useAiStatus } from "@/hooks/useAiStatus";
 import { useAndroidDownload } from "@/hooks/useAndroidDownload";
@@ -27,6 +27,7 @@ const links = [
   { href: "/inventory", key: "inventory", Icon: House },
   { href: "/plants", key: "plants", Icon: Sprout },
   { href: "/food", key: "food", Icon: BookOpen },
+  { href: "/mon-annee", key: "year", Icon: CalendarRange },
   { href: "/settings", key: "settings", Icon: Settings2 },
 ] as const;
 

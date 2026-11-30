@@ -36,7 +36,8 @@
     "shop": "Ma boutique",
     "health": "Ma santé",
     "agenda": "À venir",
-    "search": "Rechercher"
+    "search": "Rechercher",
+    "year": "Mon année"
   },
   "scan": {
     "greeting": {
@@ -1969,7 +1970,8 @@
     "close": "Fermer",
     "allHidden": "Tous tes raccourcis sont cachés. Appuie sur « Modifier » pour les remettre.",
     "editAria": "Modifier les raccourcis",
-    "agendaHint": "Rappels, rendez-vous, échéances"
+    "agendaHint": "Rappels, rendez-vous, échéances",
+    "yearHint": "Ton bilan de l’année"
   },
   "food": {
     "title": "Journal alimentaire",
@@ -4989,6 +4991,68 @@
       "garage": "Garage",
       "plants": "Plantes",
       "home": "Ma maison"
+    }
+  },
+  "year": {
+    "title": "Mon année",
+    "lead": "Ce que tu as fait avec l’app cette année, calculé sur ton téléphone. Rien n’est envoyé.",
+    "loading": "Je regarde ton année…",
+    "empty": "Ton année {year} commence ici. Scanne un papier, un colis ou un repas, et ton bilan se remplira tout seul.",
+    "start": "Faire mon premier scan",
+    "emptyEnded": "Rien de noté en {year}. {next} commence maintenant : scanne ce que tu veux garder.",
+    "startNext": "Commencer {next}",
+    "line": {
+      "scans": {
+        "one": "Tu as scanné {count} chose.",
+        "other": "Tu as scanné {count} choses."
+      },
+      "scansTop": "Surtout : {types}.",
+      "papers": {
+        "one": "{count} papier gardé au chaud.",
+        "other": "{count} papiers gardés au chaud."
+      },
+      "parcels": {
+        "one": "{count} colis bien reçu.",
+        "other": "{count} colis bien reçus."
+      },
+      "spent": "Tu as dépensé {amount} en {year}.",
+      "spentHidden": "Tu as suivi tes dépenses tout au long de {year}.",
+      "top": "Tes premiers postes : {list}.",
+      "peak": "Ton mois le plus cher : {month} ({amount}).",
+      "peakHidden": "Ton mois le plus cher : {month}.",
+      "loans": {
+        "one": "{count} prêt rendu.",
+        "other": "{count} prêts rendus."
+      },
+      "appointments": {
+        "one": "{count} rendez-vous de santé honoré.",
+        "other": "{count} rendez-vous de santé honorés."
+      },
+      "vaccines": {
+        "one": "{count} vaccin noté dans ton carnet.",
+        "other": "{count} vaccins notés dans ton carnet."
+      },
+      "plants": {
+        "one": "{count} plante ajoutée à ton coin vert.",
+        "other": "{count} plantes ajoutées à ton coin vert."
+      },
+      "plantChecks": {
+        "one": "{count} diagnostic de plante fait.",
+        "other": "{count} diagnostics de plantes faits."
+      },
+      "busiest": "Ton mois le plus actif : {month}. Bravo !"
+    },
+    "shareTitle": "Partager mon année",
+    "shareHint": "Une image à envoyer sur WhatsApp ou ailleurs, avec le nom de l’app. Les montants n’y sont pas, sauf si tu le veux.",
+    "showAmounts": "Montrer les montants",
+    "share": "Partager l’image",
+    "downloaded": "Image enregistrée.",
+    "shareError": "Impossible de créer l’image. Réessaie.",
+    "banner": {
+      "title": "Ton année {year} en un coup d’œil",
+      "body": "Tes scans, tes colis, tes dépenses… le bilan est prêt.",
+      "cta": "Voir mon année",
+      "close": "Fermer"
     }
   }
 }

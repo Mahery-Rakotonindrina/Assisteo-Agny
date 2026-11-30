@@ -17,6 +17,9 @@ test.beforeEach(async ({ page }) => {
 test("hide one, move another, reload, then reset", async ({ page }) => {
   await page.goto("/");
   await expect(nav(page)).toBeVisible();
+  // The plan's shortcuts come with /api/plan: read the list once they are all in.
+  await expect(nav(page).locator('a[href="/garage"]')).toBeVisible();
+  await expect(nav(page).locator('a[href="/loans"]')).toBeVisible();
   const initial = (await hrefs(page)) as string[];
   expect(initial.length).toBeGreaterThan(3);
   const sheet = page.getByRole("dialog");
@@ -36,11 +39,12 @@ test("hide one, move another, reload, then reset", async ({ page }) => {
   expect(after.indexOf("/plants")).toBe(withoutGarage.indexOf("/plants") - 1);
   await page.reload();
   await expect(nav(page)).toBeVisible();
-  expect(await hrefs(page)).toEqual(after);
+  // The saved order is read after the first paint: wait for it rather than read once.
+  await expect.poll(() => hrefs(page)).toEqual(after);
   await page.getByRole("button", { name: "Modifier les raccourcis" }).click();
   await sheet.getByRole("button", { name: "Remettre par défaut" }).click();
   await page.keyboard.press("Escape");
-  expect(await hrefs(page)).toEqual(initial);
+  await expect.poll(() => hrefs(page)).toEqual(initial);
 });
 
 test("hiding everything shows the message, scan stays; Settings opens the same sheet", async ({ page }) => {
