@@ -14,6 +14,7 @@ import { PagesTray } from "@/components/PagesTray";
 import { PendingScans } from "@/components/PendingScans";
 import { Shortcuts } from "@/components/Shortcuts";
 import { WeekCard } from "@/components/WeekCard";
+import { YearBanner } from "@/components/YearBanner";
 import { PlanBadge } from "@/components/PlanBadge";
 import { PlanNotice } from "@/components/PlanWelcome";
 import { ScanStage } from "@/components/ScanStage";
@@ -306,6 +307,9 @@ export default function ScanPage() {
 
             {/* Sundays only, under the shortcuts: it never pushes the scan buttons down. */}
             <WeekCard />
+
+            {/* 1 December to 31 January: the review of the year. */}
+            <YearBanner />
 
             {!historyLoading && recent.length === 0 && (
               <motion.section variants={rise} className={styles.recent}>

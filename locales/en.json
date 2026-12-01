@@ -36,7 +36,8 @@
     "shop": "My shop",
     "health": "My health",
     "agenda": "Coming up",
-    "search": "Search"
+    "search": "Search",
+    "year": "My year"
   },
   "scan": {
     "greeting": {
@@ -1969,7 +1970,8 @@
     "close": "Close",
     "allHidden": "All your shortcuts are hidden. Tap “Edit” to bring them back.",
     "editAria": "Edit the shortcuts",
-    "agendaHint": "Reminders, appointments, due dates"
+    "agendaHint": "Reminders, appointments, due dates",
+    "yearHint": "Your year in review"
   },
   "food": {
     "title": "Food journal",
@@ -4989,6 +4991,68 @@
       "garage": "Garage",
       "plants": "Plants",
       "home": "My home"
+    }
+  },
+  "year": {
+    "title": "My year",
+    "lead": "What you did with the app this year, worked out on your phone. Nothing is sent anywhere.",
+    "loading": "Looking back at your year…",
+    "empty": "Your {year} starts here. Scan a paper, a parcel or a meal, and your review will fill itself in.",
+    "start": "Make my first scan",
+    "emptyEnded": "Nothing noted in {year}. {next} starts now: scan what you want to keep.",
+    "startNext": "Start {next}",
+    "line": {
+      "scans": {
+        "one": "You scanned {count} thing.",
+        "other": "You scanned {count} things."
+      },
+      "scansTop": "Mostly: {types}.",
+      "papers": {
+        "one": "{count} paper kept safe.",
+        "other": "{count} papers kept safe."
+      },
+      "parcels": {
+        "one": "{count} parcel received.",
+        "other": "{count} parcels received."
+      },
+      "spent": "You spent {amount} in {year}.",
+      "spentHidden": "You tracked your spending all through {year}.",
+      "top": "Your biggest items: {list}.",
+      "peak": "Your priciest month: {month} ({amount}).",
+      "peakHidden": "Your priciest month: {month}.",
+      "loans": {
+        "one": "{count} loan paid back.",
+        "other": "{count} loans paid back."
+      },
+      "appointments": {
+        "one": "{count} health appointment kept.",
+        "other": "{count} health appointments kept."
+      },
+      "vaccines": {
+        "one": "{count} vaccine written in your booklet.",
+        "other": "{count} vaccines written in your booklet."
+      },
+      "plants": {
+        "one": "{count} plant added to your green corner.",
+        "other": "{count} plants added to your green corner."
+      },
+      "plantChecks": {
+        "one": "{count} plant check done.",
+        "other": "{count} plant checks done."
+      },
+      "busiest": "Your most active month: {month}. Well done!"
+    },
+    "shareTitle": "Share my year",
+    "shareHint": "A picture to send on WhatsApp or elsewhere, with the app's name. The amounts are left out unless you want them.",
+    "showAmounts": "Show the amounts",
+    "share": "Share the picture",
+    "downloaded": "Picture saved.",
+    "shareError": "Couldn't make the picture. Try again.",
+    "banner": {
+      "title": "Your {year} at a glance",
+      "body": "Your scans, parcels, spending… the review is ready.",
+      "cta": "See my year",
+      "close": "Close"
     }
   }
 }

@@ -33,7 +33,8 @@ describe("home shortcuts: what the plan offers", () => {
 
   it("offers a feature's shortcuts when the plan gives it", () => {
     const all = availableShortcuts(context(["shop", "expenses", "loans"], { hasBills: true }));
-    expect(all).toEqual([...homeShortcutKeys]);
+    // "Mon année" is offered in its season only.
+    expect(all).toEqual(homeShortcutKeys.filter((key) => key !== "year"));
   });
 
   it("keeps kept expenses and loans reachable, but not the pockets", () => {

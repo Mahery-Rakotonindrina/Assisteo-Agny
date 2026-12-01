@@ -6,7 +6,7 @@ import type { PlanFeature } from "@/lib/plans";
 // key that no longer exists is ignored. Pure, so it can be tested.
 
 /** Every shortcut, in the default order. */
-export const homeShortcutKeys = ["agenda", "food", "papers", "bills", "garage", "inventory", "plants", "health", "shop", "expenses", "pockets", "loans"] as const;
+export const homeShortcutKeys = ["agenda", "food", "papers", "bills", "garage", "inventory", "plants", "health", "shop", "expenses", "pockets", "loans", "year"] as const;
 export type HomeShortcutKey = (typeof homeShortcutKeys)[number];
 
 /** Synced with the account (a setting like the others). */
@@ -32,10 +32,12 @@ export type ShortcutContext = {
   /** Kept expenses and loans stay reachable, read only, once the feature is off. */
   keptExpenses: boolean;
   keptLoans: boolean;
+  /** From 1 December to 31 January: "Mon année" is offered (a banner shows it on the home too). */
+  inSeason?: boolean;
 };
 
 /** The shortcuts the plan and the data allow today, in the default order. The setting never adds to them. */
-export function availableShortcuts({ has, hasBills, inHousehold, keptExpenses, keptLoans }: ShortcutContext): HomeShortcutKey[] {
+export function availableShortcuts({ has, hasBills, inHousehold, keptExpenses, keptLoans, inSeason = false }: ShortcutContext): HomeShortcutKey[] {
   const offered: Record<HomeShortcutKey, boolean> = {
     // An overview screen, for every plan: near the top by default.
     agenda: true,
@@ -51,6 +53,7 @@ export function availableShortcuts({ has, hasBills, inHousehold, keptExpenses, k
     expenses: has("expenses") || inHousehold || keptExpenses,
     pockets: has("expenses"),
     loans: has("loans") || keptLoans,
+    year: inSeason,
   };
   return homeShortcutKeys.filter((key) => offered[key]);
 }

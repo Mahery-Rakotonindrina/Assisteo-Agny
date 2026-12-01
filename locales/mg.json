@@ -36,7 +36,8 @@
     "shop": "Ny boutique-ko",
     "health": "Ny fahasalamako",
     "agenda": "Ho avy",
-    "search": "Karoka"
+    "search": "Karoka",
+    "year": "Ny taonako"
   },
   "scan": {
     "greeting": {
@@ -1969,7 +1970,8 @@
     "close": "Akatony",
     "allHidden": "Nafenina daholo ny lalana fohy rehetra. Tsindrio ny « Ovay » mba havaly.",
     "editAria": "Ovay ny lalana fohy",
-    "agendaHint": "Fampahatsiahivana, fotoam-pivoriana, daty tokony hodoavina"
+    "agendaHint": "Fampahatsiahivana, fotoam-pivoriana, daty tokony hodoavina",
+    "yearHint": "Ny famintinan'ny taonanao"
   },
   "food": {
     "title": "Gazetim-pisakafoana",
@@ -4989,6 +4991,68 @@
       "garage": "Garazy",
       "plants": "Zava-maniry",
       "home": "Ny tranoko"
+    }
+  },
+  "year": {
+    "title": "Ny taonako",
+    "lead": "Ny zavatra nataonao tamin'ny app tamin'ity taona ity, kajina ao amin'ny telefaonao. Tsy misy alefa na aiza na aiza.",
+    "loading": "Mijery ny taonanao aho…",
+    "empty": "Eto no manomboka ny taona {year} nanananao. Misafidiha taratasy, entana na sakafo hojerena, dia ho feno samirery ny famintinanao.",
+    "start": "Hanao ny scan voalohany",
+    "emptyEnded": "Tsy nisy nosoratana tamin'ny {year}. Manomboka izao ny {next} : jereo izay tianao tehirizina.",
+    "startNext": "Hanomboka ny {next}",
+    "line": {
+      "scans": {
+        "one": "Nijery zavatra {count} ianao.",
+        "other": "Nijery zavatra {count} ianao."
+      },
+      "scansTop": "Indrindra : {types}.",
+      "papers": {
+        "one": "Taratasy {count} voatahiry soa aman-tsara.",
+        "other": "Taratasy {count} voatahiry soa aman-tsara."
+      },
+      "parcels": {
+        "one": "Entana {count} voaray tsara.",
+        "other": "Entana {count} voaray tsara."
+      },
+      "spent": "Nandany {amount} ianao tamin'ny {year}.",
+      "spentHidden": "Narahinao ny fandaniana nandritra ny taona {year} manontolo.",
+      "top": "Ny lohalaharana amin'ny fandaniana : {list}.",
+      "peak": "Ny volana lafo indrindra : {month} ({amount}).",
+      "peakHidden": "Ny volana lafo indrindra : {month}.",
+      "loans": {
+        "one": "Findramana {count} voafaka.",
+        "other": "Findramana {count} voafaka."
+      },
+      "appointments": {
+        "one": "Fotoana fisavana ara-pahasalamana {count} notanterahina.",
+        "other": "Fotoana fisavana ara-pahasalamana {count} notanterahina."
+      },
+      "vaccines": {
+        "one": "Vaksiny {count} voasoratra ao amin'ny kajinao.",
+        "other": "Vaksiny {count} voasoratra ao amin'ny kajinao."
+      },
+      "plants": {
+        "one": "Zava-maniry {count} nampiana tao amin'ny zaridainanao.",
+        "other": "Zava-maniry {count} nampiana tao amin'ny zaridainanao."
+      },
+      "plantChecks": {
+        "one": "Fanaraha-maso zava-maniry {count} vita.",
+        "other": "Fanaraha-maso zava-maniry {count} vita."
+      },
+      "busiest": "Ny volana nisy hetsika indrindra : {month}. Arahaba !"
+    },
+    "shareTitle": "Hozaraina ny taonako",
+    "shareHint": "Sary alefa amin'ny WhatsApp na any an-kafa, miaraka amin'ny anaran'ny app. Tsy misy ny vola raha tsy tianao.",
+    "showAmounts": "Asehoy ny vola",
+    "share": "Zarao ny sary",
+    "downloaded": "Voatahiry ny sary.",
+    "shareError": "Tsy afaka nanao ny sary. Andramo indray.",
+    "banner": {
+      "title": "Ny taona {year} nanananao raha fintinina",
+      "body": "Ny scan, ny entana, ny fandaniana… vonona ny famintinana.",
+      "cta": "Jereo ny taonako",
+      "close": "Akatony"
     }
   }
 }
