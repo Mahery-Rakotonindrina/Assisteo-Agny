@@ -50,8 +50,8 @@ export function expiryDate(analysis: Analysis) {
   return parseDay(analysis.document?.expiresOn)?.getTime() ?? null;
 }
 
-export function isForced(entry: HistoryEntry) {
-  return insuranceReminderAt(entry.analysis) !== null;
+export function isForced(entry: HistoryEntry, now = Date.now()) {
+  return insuranceReminderAt(entry.analysis, now) !== null;
 }
 
 /** What the notification says, from the AI's suggestion or the scan itself. */
@@ -117,7 +117,7 @@ export async function cancelReminder(entry: HistoryEntry) {
  * advanceRecurring, or (moved on by the server) the one before its next.
  */
 export function arrivedAt(entry: HistoryEntry, now = Date.now()) {
-  if (!entry.reminderAt || isForced(entry)) return null;
+  if (!entry.reminderAt || isForced(entry, now)) return null;
   const recent = (at: number | null | undefined) => (at && at <= now && at > now - DAY ? at : null);
   if (entry.reminderAt <= now) return recent(entry.reminderAt);
   if (!entry.reminderRepeat) return null;
@@ -170,7 +170,7 @@ export async function snoozeFromNotification(entryId: string, actionId: string, 
 export async function advanceRecurring(entries: HistoryEntry[], now = Date.now()) {
   let moved = 0;
   for (const entry of entries) {
-    if (!entry.reminderRepeat || !entry.reminderAt || entry.reminderAt > now || isForced(entry)) continue;
+    if (!entry.reminderRepeat || !entry.reminderAt || entry.reminderAt > now || isForced(entry, now)) continue;
     const next = nextOccurrence(entry.reminderRepeat, now);
     // The occurrence that came stays one day for "remind me later".
     await historyStore.update(entry.id, { reminderAt: next, reminderFiredAt: entry.reminderAt });
