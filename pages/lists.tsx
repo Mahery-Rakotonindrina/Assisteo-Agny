@@ -1,7 +1,8 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type FormEvent } from "react";
-import { Check, ChevronDown, ClipboardList, ListChecks, Pencil, Plus, RotateCcw, ScanLine, Share2, ShoppingBasket, Trash2, Users, X } from "lucide-react";
+import { Check, ChevronDown, ClipboardList, ListChecks, Pencil, Plus, RotateCcw, ScanLine, Share2, ShoppingBasket, Trash2, TrendingUp, Users, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { CountedLink } from "@/components/Expenses/CountedLink";
@@ -58,6 +59,9 @@ export default function ListsPage() {
         <motion.header variants={rise} className={styles.header}>
           <h1>{t("lists.title")}</h1>
           {lists.length > 0 && <p>{t("lists.summary", { ongoing, done: lists.length - ongoing })}</p>}
+          <Link href="/prix" className={styles.priceLink} data-testid="prices-link">
+            <TrendingUp size={16} aria-hidden /> {t("prices.title")}
+          </Link>
         </motion.header>
 
         {!isLoading && lists.length === 0 && !creating ? (

@@ -1134,6 +1134,7 @@
         "plants": "Ny zava-maniry",
         "shop": "Ny boutique",
         "malagasy": "Malagasy",
+        "priceCompare": "Tantaran'ny vidiny",
         "meterAlerts": "Fampitandremana kaontera"
       },
       "descriptions": {
@@ -1152,6 +1153,7 @@
         "plants": "Ny zava-maniry, ny fanondrahana soso-kevitry ny AI, ny fampahatsiahivana maraina ary ny fitiliana zava-maniry marary (scan iray amin’ny volana).",
         "shop": "Ny kaieran’ny mpivarotra kely: ny varotra androany, ny tahiry misy fampitandremana, ny trosan’ny mpanjifa misy fampahatsiahivana WhatsApp, ny fitambarany androany sy isam-bolana.",
         "malagasy": "Ny application amin’ny teny malagasy (fisafidianana teny ao amin’ny Fikirakirana), ary ny valin’ny AI amin’ny teny malagasy. Sokafy aorian’ny famerenana avy amin’ny olona teny nahaterny.",
+        "priceCompare": "Ny fampitahana ny fivarotana : ny vidin'ny entana tsirairay isaky ny fivarotana sy ny mora indrindra (ho an'ny rehetra ny tantaran'ny vidiny)",
         "meterAlerts": "Ny kaonterako (JIRAMA): fampitandremana rehefa miakatra mihoatra ny 30 % ny fanjifana, sy fampahatsiahivana isam-bolana hamakiana ny kaontera. Ho an’ny rehetra foana ny isa voaraiky sy ny tombana."
       },
       "deepNeedsLimit": "Tsy afaka mitahiry: ny {list} tsy manana fetran’ny famakafakana lalina (0 = tsy misy fetra). Asio isa isam-bolana ambony kokoa aloha, ao amin’ny vidy sy fetran’ny tolotra. Ny maimaim-poana tsy manana fetra: tsy misy famakafakana lalina."
@@ -1674,6 +1676,7 @@
       "family": "Hatramin’ny olona {count} ao amin’ny fianakavianao",
       "shop": "Ny boutique: varotra anio, tahiry, trosan’ny mpanjifa",
       "malagasy": "Ny application amin’ny teny malagasy",
+      "priceCompare": "Tantaran'ny vidiny : ampitahao ny vidin'ny entana amin'ny fivarotana samihafa, miaraka amin'ny « mora kokoa ao amin'ny… »",
       "meterAlerts": "Ny kaonterako: fampitandremana rehefa miakatra ny fanjifana sy fampahatsiahivana hamakiana azy"
     },
     "how": "Ahoana ny fanaovana famandrihana",
@@ -4997,8 +5000,46 @@
       "garage": "Garazy",
       "plants": "Zava-maniry",
       "home": "Ny tranoko",
+      "prices": "Vidiny",
       "meters": "Kaontera"
     }
+  },
+  "prices": {
+    "title": "Tantaran'ny vidiny",
+    "lead": "Ny vidin'ny entanao, araka ny tosi-bola nojerenao sy ny lisitry ny fividianana. Mijanona ao amin'ny telefaonao ny zava-drehetra.",
+    "emptyTitle": "Mbola tsy misy vidiny",
+    "emptyBody": "Jereo ny tosi-bola, na asio tondro ny entana miaraka amin'ny vidiny ao amin'ny lisitry ny fividianana : ho feno samirery ny tantara.",
+    "scan": "Hijery tosi-bola",
+    "lists": "Ny lisitro",
+    "searchPlaceholder": "Hikaroka entana",
+    "searchLabel": "Hikaroka entana",
+    "noMatch": "Tsy misy entana mifanaraka.",
+    "back": "Ny entana rehetra",
+    "lastPrice": "Vidiny farany",
+    "perKg": "Izany hoe {price} ny kilao",
+    "perLitre": "Izany hoe {price} ny litatra",
+    "lowest": "Ambany indrindra",
+    "highest": "Avo indrindra",
+    "curve": "Fiolahan'ny vidiny, manomboka amin'ny {first} ka hatramin'ny {last}",
+    "evolution": {
+      "up": {
+        "one": "+{percent} % tao anatin'ny {months} volana",
+        "other": "+{percent} % tao anatin'ny {months} volana"
+      },
+      "down": {
+        "one": "−{percent} % tao anatin'ny {months} volana",
+        "other": "−{percent} % tao anatin'ny {months} volana"
+      },
+      "flat": {
+        "one": "Tsy niova nandritra ny {months} volana",
+        "other": "Tsy niova nandritra ny {months} volana"
+      }
+    },
+    "byShop": "Isaky ny fivarotana",
+    "noShop": "Tsy manonona fivarotana ho an'ity entana ity ny tosi-bola nojerenao.",
+    "oneShop": "Jereo ny tosi-bolan'ny fivarotana hafa raha hampitaha.",
+    "cheapest": "Mora kokoa ao amin'ny {shop} : {percent} % latsaka noho ny fivarotana lafo indrindra.",
+    "compareLocked": "Tafiditra ao amin'ny tolotra {plan} ny fampitahana ny fivarotana."
   },
   "meters": {
     "tab": "Kaontera",

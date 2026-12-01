@@ -1,6 +1,7 @@
 import { ApiError, createPartFromBase64, FinishReason, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import type { AiUsage, EngineOptions } from "./claude";
+import { reportError } from "@/lib/server/reportError";
 import { AnalysisError } from "./errors";
 import {
   askSystemPrompt,
@@ -58,9 +59,19 @@ const ATTEMPT_TIMEOUT_MS = 30_000;
 // A Pro model thinks longer; the route allows 60 s in all.
 const DEEP_TIMEOUT_MS = 55_000;
 
-/** Overloaded, rate-limited, missing or stuck: worth trying the next model. */
-function canFallBack(error: unknown, signal?: AbortSignal) {
+/** A 400 because the model refuses the response schema ("too many states", a constraint): another model may take it. Any other 400 (bad image, bad request) is not. */
+export function isSchemaRefusal(error: unknown) {
+  return error instanceof ApiError && error.status === 400 && /too many states|schema|constraint/i.test(error.message);
+}
+
+/** Overloaded, rate-limited, missing, stuck or refusing the schema: worth trying the next model. */
+export function canFallBack(error: unknown, signal?: AbortSignal) {
   if (signal?.aborted) return false;
+  if (isSchemaRefusal(error)) {
+    // Seen in Sentry: a model that refuses the schema is a fault of ours. Nothing of the user's in it.
+    void reportError(new Error("Gemini refused the response schema"), { route: "gemini", kind: "schema_refused" });
+    return true;
+  }
   if (error instanceof ApiError) return FALLBACK_STATUSES.has(error.status);
   const name = error instanceof Error ? error.name : "";
   const message = error instanceof Error ? error.message : "";
