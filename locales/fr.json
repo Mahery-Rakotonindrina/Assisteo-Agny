@@ -1134,6 +1134,7 @@
         "plants": "Mes plantes",
         "shop": "Ma boutique",
         "malagasy": "Malgache",
+        "priceCompare": "Historique des prix",
         "meterAlerts": "Alertes compteurs"
       },
       "descriptions": {
@@ -1152,6 +1153,7 @@
         "plants": "Les plantes, leur arrosage proposé par l’IA, le rappel du matin et le diagnostic d’une plante malade (un scan du mois).",
         "shop": "Le carnet du petit commerçant : les ventes du jour, le stock avec alerte, le crédit des clients avec rappel WhatsApp, les totaux du jour et du mois.",
         "malagasy": "L’app en malgache (choix de langue des Réglages), et les réponses de l’IA en malgache. À ouvrir après relecture par une personne de langue maternelle.",
+        "priceCompare": "La comparaison entre magasins : le prix de chaque produit par magasin et le moins cher (l’historique lui-même est pour tout le monde)",
         "meterAlerts": "Mes compteurs (JIRAMA) : alerte quand la consommation monte de plus de 30 %, et rappel mensuel de relevé. Les relevés et l’estimation restent pour tous."
       },
       "deepNeedsLimit": "Impossible d’enregistrer : {list} n’a pas de quota d’analyses approfondies (0 = sans limite). Mets d’abord un nombre par mois plus haut, dans les prix et quotas des offres. Gratuit n’a pas de quota : pas d’analyse approfondie."
@@ -1674,6 +1676,7 @@
       "family": "Jusqu’à {count} personnes de ta famille",
       "shop": "Ma boutique : ventes du jour, stock, crédit des clients",
       "malagasy": "L’app en malgache",
+      "priceCompare": "Historique des prix : compare un produit entre les magasins, avec « moins cher chez… »",
       "meterAlerts": "Mes compteurs : alerte de hausse et rappel de relevé"
     },
     "how": "Comment s’abonner",
@@ -4997,8 +5000,46 @@
       "garage": "Garage",
       "plants": "Plantes",
       "home": "Ma maison",
+      "prices": "Prix",
       "meters": "Compteurs"
     }
+  },
+  "prices": {
+    "title": "Historique des prix",
+    "lead": "Ce que tes produits ont coûté, d’après tes tickets de caisse scannés et tes listes de courses. Tout reste sur ton téléphone.",
+    "emptyTitle": "Pas encore de prix",
+    "emptyBody": "Scanne un ticket de caisse, ou coche des articles avec leur prix dans une liste de courses : l’historique se remplit tout seul.",
+    "scan": "Scanner un ticket",
+    "lists": "Mes listes",
+    "searchPlaceholder": "Chercher un produit",
+    "searchLabel": "Chercher un produit",
+    "noMatch": "Aucun produit ne correspond.",
+    "back": "Tous les produits",
+    "lastPrice": "Dernier prix",
+    "perKg": "Soit {price} le kilo",
+    "perLitre": "Soit {price} le litre",
+    "lowest": "Le plus bas",
+    "highest": "Le plus haut",
+    "curve": "Courbe des prix, de {first} à {last}",
+    "evolution": {
+      "up": {
+        "one": "+{percent} % en {months} mois",
+        "other": "+{percent} % en {months} mois"
+      },
+      "down": {
+        "one": "−{percent} % en {months} mois",
+        "other": "−{percent} % en {months} mois"
+      },
+      "flat": {
+        "one": "Stable depuis {months} mois",
+        "other": "Stable depuis {months} mois"
+      }
+    },
+    "byShop": "Par magasin",
+    "noShop": "Les tickets scannés n’indiquent pas de magasin pour ce produit.",
+    "oneShop": "Scanne un ticket d’un autre magasin pour comparer.",
+    "cheapest": "Moins cher chez {shop} : {percent} % de moins que le magasin le plus cher.",
+    "compareLocked": "Comparer les magasins est compris dans l’offre {plan}."
   },
   "meters": {
     "tab": "Compteurs",

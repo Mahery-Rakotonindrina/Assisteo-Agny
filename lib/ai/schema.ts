@@ -212,6 +212,17 @@ export const AnalysisSchema = z.object({
             .describe(
               "Only when direction is own: withdrawal when cash was taken out of the Mobile Money or bank account (\"Retrait\", at an agent or a counter), deposit when cash was put on it (\"Dépôt\"), transfer when it went from one of the user's accounts to another (Mobile Money to bank, one operator to another); null otherwise or if unclear.",
             ),
+          items: z
+            .array(
+              z.object({
+                product: z.string().describe("Short generic name in the user's language, lower case (rice, oil, sugar…)."),
+                quantity: z.number().nullable().describe("Quantity bought, or null."),
+                unit: z.string().nullable().describe("kg, g, L, cl, piece, kapoaka…, or null."),
+                total: z.number().nullable().describe("The line's price as printed."),
+              }),
+            )
+            .nullable()
+            .describe("The lines of a till receipt or shop invoice, in order; null otherwise."),
         })
         .nullable()
         .describe("Only for proof of a payment already made: a till receipt, a shop invoice or a Mobile Money (MVola, Orange Money, Airtel Money) confirmation, SMS or screen; null otherwise."),
@@ -397,8 +408,8 @@ export function normalizeStoredAnalysis(raw: unknown): unknown {
           registration: null,
           receipt: null,
           ...document,
-          // Read before the direction, the fees and the kind of own move existed: money paid, no fees apart.
-          ...(document.receipt ? { receipt: { direction: null, fees: null, ownKind: null, ...(document.receipt as Record<string, unknown>) } } : {}),
+          // Read before the direction, the fees, the kind of own move and the lines existed: money paid, no fees apart, no lines.
+          ...(document.receipt ? { receipt: { direction: null, fees: null, ownKind: null, items: null, ...(document.receipt as Record<string, unknown>) } } : {}),
         }
       : null,
     parcel: analysis.parcel ? { shippingMode: null, ...(analysis.parcel as Record<string, unknown>) } : null,

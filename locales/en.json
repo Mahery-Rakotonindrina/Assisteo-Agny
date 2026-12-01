@@ -1134,6 +1134,7 @@
         "plants": "My plants",
         "shop": "My shop",
         "malagasy": "Malagasy",
+        "priceCompare": "Price history",
         "meterAlerts": "Meter alerts"
       },
       "descriptions": {
@@ -1152,6 +1153,7 @@
         "plants": "Plants, their watering suggested by the AI, the morning reminder and the diagnosis of a sick plant (one of the month's scans).",
         "shop": "The small shopkeeper’s book: the day’s sales, the stock with an alert, the customers’ credit with a WhatsApp reminder, the totals of the day and the month.",
         "malagasy": "The app in Malagasy (language choice in Settings), and the AI’s answers in Malagasy. Open it once a native speaker has proofread it.",
+        "priceCompare": "The comparison between shops: each product's price by shop and the cheapest one (the history itself is for everyone)",
         "meterAlerts": "My meters (JIRAMA): alert when the use rises by more than 30%, and a monthly reading reminder. The readings and the estimate stay for everyone."
       },
       "deepNeedsLimit": "Can’t save: {list} has no deep analysis quota (0 = no limit). First set a number per month above, in the plans’ prices and quotas. Free has no quota: no deep analysis."
@@ -1674,6 +1676,7 @@
       "family": "Up to {count} people of your family",
       "shop": "My shop: the day’s sales, stock, customers’ credit",
       "malagasy": "The app in Malagasy",
+      "priceCompare": "Price history: compare a product between shops, with “cheaper at…”",
       "meterAlerts": "My meters: alert when use rises and reading reminder"
     },
     "how": "How to subscribe",
@@ -4997,8 +5000,46 @@
       "garage": "Garage",
       "plants": "Plants",
       "home": "My home",
+      "prices": "Prices",
       "meters": "Meters"
     }
+  },
+  "prices": {
+    "title": "Price history",
+    "lead": "What your products cost, from the till receipts you scanned and your shopping lists. It all stays on your phone.",
+    "emptyTitle": "No prices yet",
+    "emptyBody": "Scan a till receipt, or tick items with their price in a shopping list: the history fills itself in.",
+    "scan": "Scan a receipt",
+    "lists": "My lists",
+    "searchPlaceholder": "Search a product",
+    "searchLabel": "Search a product",
+    "noMatch": "No product matches.",
+    "back": "All products",
+    "lastPrice": "Last price",
+    "perKg": "That is {price} a kilo",
+    "perLitre": "That is {price} a litre",
+    "lowest": "Lowest",
+    "highest": "Highest",
+    "curve": "Price curve, from {first} to {last}",
+    "evolution": {
+      "up": {
+        "one": "+{percent}% in {months} month",
+        "other": "+{percent}% in {months} months"
+      },
+      "down": {
+        "one": "−{percent}% in {months} month",
+        "other": "−{percent}% in {months} months"
+      },
+      "flat": {
+        "one": "Steady for {months} month",
+        "other": "Steady for {months} months"
+      }
+    },
+    "byShop": "By shop",
+    "noShop": "The receipts you scanned do not name a shop for this product.",
+    "oneShop": "Scan a receipt from another shop to compare.",
+    "cheapest": "Cheaper at {shop}: {percent}% less than the dearest shop.",
+    "compareLocked": "Comparing shops comes with the {plan} plan."
   },
   "meters": {
     "tab": "Meters",

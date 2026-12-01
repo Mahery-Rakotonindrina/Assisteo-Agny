@@ -724,6 +724,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: null,
       },
     },
     vehicle: null,
@@ -775,6 +776,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: null,
       },
     },
     vehicle: null,
@@ -785,6 +787,13 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
     meter: null,
     reminder: null,
   },
+};
+
+// The lines of the demo till receipt (the products' generic names follow the language).
+const tillLine = (product: string, quantity: number, unit: string, unitPrice: number) => ({ product, quantity, unit, total: quantity * unitPrice });
+const tillItems = {
+  fr: [tillLine("riz", 5, "kg", 4500), tillLine("huile", 1, "L", 12000), tillLine("sucre", 1, "kg", 8100), tillLine("savon", 1, "pièce", 6000)],
+  en: [tillLine("rice", 5, "kg", 4500), tillLine("oil", 1, "L", 12000), tillLine("sugar", 1, "kg", 8100), tillLine("soap", 1, "piece", 6000)],
 };
 
 // Fictional supermarket till receipt for demo mode.
@@ -830,6 +839,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: tillItems.fr,
       },
     },
     vehicle: null,
@@ -881,6 +891,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: tillItems.en,
       },
     },
     vehicle: null,
@@ -936,6 +947,7 @@ const received = (locale: Locale): Analysis => {
         direction: "in",
         fees: null,
         ownKind: null,
+        items: null,
       },
     },
     vehicle: null,
@@ -991,6 +1003,7 @@ const withdrawal = (locale: Locale): Analysis => {
         direction: "own",
         fees: 2600,
         ownKind: "withdrawal",
+        items: null,
       },
     },
     vehicle: null,
@@ -1214,6 +1227,9 @@ const medicineBoxScan: Record<Locale, Analysis> = {
     reminder: null,
   },
 };
+
+/** The demo till receipt, with its lines (the end-to-end tests of the price history seed it). */
+export const mockTillReceipt = (locale: AiLocale): Analysis => tillReceiptScan[demoLocale(locale)];
 
 /** The demo medicine box (the end-to-end tests serve it in place of a scan), kept out of the auto rotation like the prescription. */
 export const mockMedicineBox = (locale: AiLocale): Analysis => medicineBoxScan[demoLocale(locale)];

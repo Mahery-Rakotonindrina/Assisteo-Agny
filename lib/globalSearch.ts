@@ -12,6 +12,7 @@ import { personKey, type Loan } from "@/lib/loans";
 import { liveMeters, readingsOf, type MeterRecord, type Utility } from "@/lib/meters";
 import { paperKind } from "@/lib/papers";
 import type { Plant } from "@/lib/plants";
+import type { Product } from "@/lib/priceHistory";
 import type { SavedList } from "@/services/listStore";
 import type { Parcel } from "@/services/parcelStore";
 import type { HistoryEntry } from "@/types/history";
@@ -20,7 +21,7 @@ import type { HistoryEntry } from "@/types/history";
 // server and no AI. Each source (scans, papers, parcels…) turns what its screen
 // already reads into plain items; one engine compares them. Pure, so it can be tested.
 
-export const searchDomains = ["scans", "papers", "parcels", "lists", "expenses", "loans", "health", "garage", "plants", "meters", "home"] as const;
+export const searchDomains = ["scans", "papers", "parcels", "lists", "prices", "expenses", "loans", "health", "garage", "plants", "meters", "home"] as const;
 export type SearchDomain = (typeof searchDomains)[number];
 
 /** A thing that can be found: the pieces of text it is found by, where it opens, and the amounts it holds. */
@@ -269,6 +270,19 @@ export function listItems(lists: SavedList[], fmt: Fmt): SearchItem[] {
     }));
 }
 
+/** The products whose prices are followed ("Historique des prix"): a product found opens its history. */
+export function priceItems(products: Product[], fmt: Fmt & { money: (amount: number) => string }): SearchItem[] {
+  return products.map((product) => ({
+    key: product.key,
+    title: product.name,
+    sub: `${fmt.money(product.last.unitPrice)} · ${fmt.date(product.last.at)}`,
+    parts: [product.name],
+    amounts: [product.last.unitPrice],
+    href: withQuery("/prix", { product: product.key }),
+    at: product.last.at,
+  }));
+}
+
 export function loanItems(loans: Loan[], fmt: Fmt): SearchItem[] {
   return loans
     .filter((loan) => !loan.deletedAt)
@@ -449,6 +463,8 @@ export function seeAllHref(domain: SearchDomain, query: string): string {
       return "/papers";
     case "lists":
       return "/lists";
+    case "prices":
+      return "/prix";
     case "expenses":
       return "/expenses";
     case "loans":
