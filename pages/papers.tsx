@@ -2,10 +2,11 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { motion } from "motion/react";
 import { useMemo } from "react";
-import { BellRing, ChevronRight, FileText, FolderLock, Receipt, ScanLine } from "lucide-react";
+import { BellRing, ChevronRight, FileText, FolderLock, Gauge, Receipt, ScanLine } from "lucide-react";
 import { BillsPanel } from "@/components/BillsPanel";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
+import { MetersPanel } from "@/components/Meters";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { Seo } from "@/components/Seo";
 import { useHistory } from "@/hooks/useHistory";
@@ -18,11 +19,11 @@ import styles from "@/styles/Papers.module.scss";
 
 const groups: PaperStatus[] = ["expired", "soon", "valid", "undated"];
 
-/** "Mes papiers": ID cards, insurance, warranties… and when they expire; and the bills (?tab=bills). */
+/** "Mes papiers": ID cards, insurance, warranties… and when they expire; the bills (?tab=bills); the JIRAMA meters (?tab=meters). */
 export default function PapersPage() {
   const { t, locale } = useTranslation();
   const router = useRouter();
-  const tab = router.query.tab === "bills" ? "bills" : "papers";
+  const tab = router.query.tab === "bills" || router.query.tab === "meters" ? router.query.tab : "papers";
   const now = useNow(60_000);
   const { entries, isLoading } = useHistory();
   const papers = useMemo(() => listPapers(entries, now), [entries, now]);
@@ -44,23 +45,26 @@ export default function PapersPage() {
       <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
         <motion.header variants={rise} className={styles.header}>
           <h1>{t("papers.title")}</h1>
-          <p>{tab === "bills" ? t("bills.subtitle") : t("papers.subtitle")}</p>
+          <p>{tab === "bills" ? t("bills.subtitle") : tab === "meters" ? t("meters.subtitle") : t("papers.subtitle")}</p>
         </motion.header>
 
         <motion.div variants={rise}>
           <SegmentedControl
             ariaLabel={t("papers.title")}
             value={tab}
-            onChange={(next) => void router.replace({ pathname: router.pathname, query: next === "bills" ? { tab: next } : {} }, undefined, { shallow: true })}
+            onChange={(next) => void router.replace({ pathname: router.pathname, query: next === "papers" ? {} : { tab: next } }, undefined, { shallow: true })}
             options={[
               { value: "papers", label: t("papers.tab"), icon: <FolderLock /> },
               { value: "bills", label: t("bills.tab"), icon: <Receipt /> },
+              { value: "meters", label: t("meters.tab"), icon: <Gauge /> },
             ]}
           />
         </motion.div>
 
         {tab === "bills" ? (
           <BillsPanel entries={entries} loading={isLoading} />
+        ) : tab === "meters" ? (
+          <MetersPanel />
         ) : !isLoading && papers.length === 0 ? (
           <motion.div variants={rise}>
             <EmptyState

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { BellRing, CalendarDays, Car, FolderLock, HandCoins, HeartPulse, House, Package, Pill, Plus, Sprout, Syringe, Wallet, type LucideIcon } from "lucide-react";
+import { BellRing, CalendarDays, Car, FolderLock, Gauge, HandCoins, HeartPulse, House, Package, Pill, Plus, Sprout, Syringe, Wallet, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { useExpenses } from "@/hooks/useExpenses";
 import { useHistory } from "@/hooks/useHistory";
 import { useHomeItems } from "@/hooks/useHomeItems";
 import { useKeptLoans, useLoans } from "@/hooks/useLoans";
+import { useMeters } from "@/hooks/useMeters";
 import { useNow } from "@/hooks/useNow";
 import { useParcels } from "@/hooks/useParcels";
 import { usePlan } from "@/hooks/usePlan";
@@ -39,6 +40,7 @@ const domainStyle: Record<string, { icon: LucideIcon; tone: string }> = {
   home: { icon: House, tone: "var(--cat-object)" },
   papers: { icon: FolderLock, tone: "var(--cat-document)" },
   plants: { icon: Sprout, tone: "var(--cat-plant)" },
+  meters: { icon: Gauge, tone: "var(--cat-vehicle)" },
 };
 const fallbackStyle = { icon: CalendarDays, tone: "var(--cat-other)" };
 
@@ -55,6 +57,7 @@ export default function AgendaPage() {
   const { vehicles } = useVehicles();
   const { items: homeItems } = useHomeItems();
   const { plants } = usePlants();
+  const { records: meters } = useMeters();
   // Loans stay reachable (read only) once their plan is off, like their shortcut.
   const keptLoans = useKeptLoans(!has("loans"));
   const [days, setDays] = useState(STEP_DAYS);
@@ -66,11 +69,12 @@ export default function AgendaPage() {
   const canGarage = has("garage");
   const canHome = has("inventory");
   const canPlants = has("plants");
+  const canMeters = has("meterAlerts");
   const canLoans = has("loans") || keptLoans;
   const allowed = useMemo(() => {
-    const granted: Partial<Record<PlanFeature, boolean>> = { reminders: canReminders, expenses: canExpenses, garage: canGarage, inventory: canHome, plants: canPlants };
+    const granted: Partial<Record<PlanFeature, boolean>> = { reminders: canReminders, expenses: canExpenses, garage: canGarage, inventory: canHome, plants: canPlants, meterAlerts: canMeters };
     return (feature: PlanFeature) => granted[feature] ?? false;
-  }, [canReminders, canExpenses, canGarage, canHome, canPlants]);
+  }, [canReminders, canExpenses, canGarage, canHome, canPlants, canMeters]);
 
   const from = localDay(now);
   const to = addDays(from, days);
@@ -82,9 +86,9 @@ export default function AgendaPage() {
         from,
         to,
         has: allowed,
-        data: { entries, appointments: settings.appointments, profiles: settings.healthProfiles, vaccines: settings.vaccines, pharmacy: settings.pharmacy, loans: canLoans ? loans : [], records, parcels, vehicles, homeItems, plants },
+        data: { entries, appointments: settings.appointments, profiles: settings.healthProfiles, vaccines: settings.vaccines, pharmacy: settings.pharmacy, loans: canLoans ? loans : [], records, parcels, vehicles, homeItems, plants, meters },
       }),
-    [now, from, to, allowed, canLoans, entries, settings.appointments, settings.healthProfiles, settings.vaccines, settings.pharmacy, loans, records, parcels, vehicles, homeItems, plants],
+    [now, from, to, allowed, canLoans, entries, settings.appointments, settings.healthProfiles, settings.vaccines, settings.pharmacy, loans, records, parcels, vehicles, homeItems, plants, meters],
   );
 
   const domains = useMemo(() => [...new Set(items.map((item) => item.domain))], [items]);

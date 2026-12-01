@@ -75,6 +75,7 @@ const food: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Salade au frigo", body: "Pense à finir ta salade avant demain soir.", delayHours: 24 },
   },
   en: {
@@ -142,6 +143,7 @@ const food: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Salad in the fridge", body: "Remember to finish your salad before tomorrow night.", delayHours: 24 },
   },
 };
@@ -184,6 +186,7 @@ const documentScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Facture d'électricité", body: "Le prélèvement de 84,20 € arrive bientôt.", delayHours: 72 },
   },
   en: {
@@ -223,6 +226,7 @@ const documentScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Electricity bill", body: "The €84.20 direct debit is coming up.", delayHours: 72 },
   },
 };
@@ -255,6 +259,7 @@ const objectScan: Record<Locale, Analysis> = {
     list: null,
     plant: { place: "indoor", waterEveryDaysRainy: 7, waterEveryDaysDry: 10 },
     medicine: null,
+    meter: null,
     reminder: { title: "Arroser le Monstera", body: "Vérifie la terre et arrose si elle est sèche.", delayHours: 168 },
   },
   en: {
@@ -284,6 +289,7 @@ const objectScan: Record<Locale, Analysis> = {
     list: null,
     plant: { place: "indoor", waterEveryDaysRainy: 7, waterEveryDaysDry: 10 },
     medicine: null,
+    meter: null,
     reminder: { title: "Water the Monstera", body: "Check the soil and water if it is dry.", delayHours: 168 },
   },
 };
@@ -344,6 +350,7 @@ const vehicleScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Révision de la Corolla", body: "Pense à vérifier la date de ta prochaine révision.", delayHours: 720 },
   },
   en: {
@@ -401,6 +408,7 @@ const vehicleScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Corolla service", body: "Remember to check when your next service is due.", delayHours: 720 },
   },
 };
@@ -458,6 +466,7 @@ const parcelScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -501,6 +510,7 @@ const parcelScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -536,6 +546,7 @@ const listScan: Record<Locale, Analysis> = {
     },
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -567,6 +578,7 @@ const listScan: Record<Locale, Analysis> = {
     },
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -617,6 +629,7 @@ const registrationScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -663,6 +676,7 @@ const registrationScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -717,6 +731,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -767,6 +782,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -821,6 +837,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -871,6 +888,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -925,6 +943,7 @@ const received = (locale: Locale): Analysis => {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   };
 };
@@ -979,6 +998,7 @@ const withdrawal = (locale: Locale): Analysis => {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   };
 };
@@ -1044,6 +1064,7 @@ const prescriptionScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
   en: {
@@ -1098,6 +1119,7 @@ const prescriptionScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
 };
@@ -1148,6 +1170,7 @@ const medicineBoxScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
   en: {
@@ -1187,12 +1210,68 @@ const medicineBoxScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
 };
 
 /** The demo medicine box (the end-to-end tests serve it in place of a scan), kept out of the auto rotation like the prescription. */
 export const mockMedicineBox = (locale: AiLocale): Analysis => medicineBoxScan[demoLocale(locale)];
+
+// A fictional JIRAMA electricity meter, for demo mode: its index and its number legible.
+const meterScan: Record<Locale, Analysis> = {
+  fr: {
+    category: "object",
+    title: "Compteur d'électricité JIRAMA",
+    summary: "Un compteur d'électricité. L'index se lit 12 480 kWh, numéro du compteur 04521877.",
+    confidence: 0.9,
+    tags: ["compteur", "électricité", "jirama"],
+    facts: [
+      { label: "Index", value: "12 480 kWh" },
+      { label: "N° du compteur", value: "04521877" },
+    ],
+    suggestions: [{ kind: "tip", title: "Relève chaque mois", detail: "Le même jour chaque mois, pour voir ta consommation et repérer une hausse." }],
+    questions: ["Comment lire mon compteur ?", "Comment baisser ma consommation ?"],
+    nutrition: null,
+    recipe: null,
+    diet: null,
+    document: null,
+    vehicle: null,
+    parcel: null,
+    list: null,
+    plant: null,
+    medicine: null,
+    meter: { unit: "kWh", value: 12480, number: "04521877", unreadable: null },
+    reminder: null,
+  },
+  en: {
+    category: "object",
+    title: "JIRAMA electricity meter",
+    summary: "An electricity meter. The index reads 12,480 kWh, meter number 04521877.",
+    confidence: 0.9,
+    tags: ["meter", "electricity", "jirama"],
+    facts: [
+      { label: "Index", value: "12,480 kWh" },
+      { label: "Meter number", value: "04521877" },
+    ],
+    suggestions: [{ kind: "tip", title: "Read it every month", detail: "The same day each month, to see your use and spot a rise." }],
+    questions: ["How do I read my meter?", "How can I use less?"],
+    nutrition: null,
+    recipe: null,
+    diet: null,
+    document: null,
+    vehicle: null,
+    parcel: null,
+    list: null,
+    plant: null,
+    medicine: null,
+    meter: { unit: "kWh", value: 12480, number: "04521877", unreadable: null },
+    reminder: null,
+  },
+};
+
+/** The demo meter (the end-to-end tests serve it in place of a scan), kept out of the auto rotation like the prescription. */
+export const mockMeter = (locale: AiLocale): Analysis => meterScan[demoLocale(locale)];
 
 export function mockAnalysis(mode: ScanMode, requested: AiLocale): Analysis {
   const locale = demoLocale(requested);

@@ -25,6 +25,8 @@ import { healthSpendStore } from "@/services/healthSpendStore";
 import { startHealthSpendSync, syncHealthSpending } from "@/services/healthSpendSync";
 import { measureStore } from "@/services/measureStore";
 import { startMeasureSync, syncMeasures } from "@/services/measureSync";
+import { meterStore } from "@/services/meterStore";
+import { startMeterSync, syncMeters } from "@/services/meterSync";
 import { startVehicleSync, syncVehicles } from "@/services/vehicleSync";
 import { homeItemStore } from "@/services/homeItemStore";
 import { startHomeItemSync, syncHomeItems } from "@/services/homeItemSync";
@@ -143,6 +145,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!userId) return;
     return startMeasureSync(userId);
+  }, [userId]);
+
+  // "Mes compteurs" (fails quietly before migration 0027).
+  useEffect(() => {
+    if (!userId) return;
+    return startMeterSync(userId);
   }, [userId]);
 
   // Ma santé's own health expenses (fails quietly before migration 0025).
@@ -293,6 +301,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
         syncPlants(userId).catch(() => undefined),
         syncShop(userId).catch(() => undefined),
         syncMeasures(userId).catch(() => undefined),
+        syncMeters(userId).catch(() => undefined),
         syncHealthSpending(userId).catch(() => undefined),
         syncLoans(userId).catch(() => undefined),
         syncExpenses(userId).catch(() => undefined),
@@ -321,6 +330,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     await plantStore.wipe();
     await shopStore.wipe();
     await measureStore.wipe();
+    await meterStore.wipe();
     await healthSpendStore.wipe();
     await loanStore.wipe();
     await expenseStore.wipe();
@@ -358,6 +368,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     await plantStore.wipe();
     await shopStore.wipe();
     await measureStore.wipe();
+    await meterStore.wipe();
     await healthSpendStore.wipe();
     await loanStore.wipe();
     await expenseStore.wipe();

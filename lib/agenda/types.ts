@@ -5,6 +5,7 @@ import type { HomeMedicine } from "@/lib/pharmacy";
 import type { Vaccine } from "@/lib/vaccines";
 import type { HomeItem } from "@/lib/inventory";
 import type { Loan } from "@/lib/loans";
+import type { MeterRecord } from "@/lib/meters";
 import type { ExpenseRecord } from "@/lib/expenses";
 import type { Plant } from "@/lib/plants";
 import type { PlanFeature } from "@/lib/plans";
@@ -59,6 +60,8 @@ export type AgendaData = {
   vaccines?: Vaccine[] | null;
   /** "Pharmacie de la maison" (Ma santé): the expiry dates. */
   pharmacy?: HomeMedicine[] | null;
+  /** "Mes compteurs": the meters and their readings (the monthly reminder). */
+  meters?: MeterRecord[];
 };
 
 export type AgendaContext = {

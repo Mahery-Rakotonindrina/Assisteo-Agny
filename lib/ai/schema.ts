@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { locales } from "@/i18n.config";
 import { expenseCategories, incomeKinds } from "@/lib/expenses";
+import { meterUnits } from "@/lib/meters";
 
 // No eval-based fast paths: the web CSP forbids eval, and Zod's probe for it
 // would otherwise log a violation on every page.
@@ -339,6 +340,20 @@ export const AnalysisSchema = z.object({
     })
     .nullable()
     .describe("Only for a medical prescription (ordonnance) or a medicine box, blister or leaflet; null otherwise."),
+  // Missing from a provider's answer (a personal key, an OpenAI-compatible one): no meter read, the scan still valid.
+  meter: z
+    .object({
+      unit: z.enum(meterUnits).describe("kWh for an electricity meter, m3 for a water meter."),
+      value: z
+        .number()
+        .nullable()
+        .describe("The index shown, as a plain number in the meter's unit: the whole kWh or m3 of the black or white digits, read left to right; ignore the red digits or the last drum in red (fractions). null when a digit cannot be read with certainty: never guess one."),
+      number: z.string().nullable().describe("The meter's serial number printed on it (N°, No, S/N), exactly as written; null if not visible."),
+      unreadable: z.string().nullable().describe("What could not be read with certainty (a blurred or rolling digit, glare), in the user's language; null when everything is legible."),
+    })
+    .nullable()
+    .default(null)
+    .describe("Only for a photo of an electricity or water meter (compteur JIRAMA, Cash Power index); null otherwise."),
   reminder: z
     .object({
       title: z.string(),
@@ -371,6 +386,7 @@ export function normalizeStoredAnalysis(raw: unknown): unknown {
     vehicle: null,
     list: null,
     plant: null,
+    meter: null,
     ...analysis,
     document: document
       ? {

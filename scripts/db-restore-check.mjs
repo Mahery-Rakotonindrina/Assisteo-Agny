@@ -139,6 +139,11 @@ function sampleBackup() {
         { user_id: anna, id: "spend-2", data: { at: 1759900000000, amountMga: 30000, kind: "consultation", profileId: "child-1", createdAt: 1759900000000 }, updated_at: at(6), deleted_at: null },
         { user_id: ben, id: "spend-3", data: { at: 1759900000000, amountMga: 8000, kind: "tests", createdAt: 1759900000000 }, updated_at: at(6), deleted_at: at(7) },
       ],
+      utility_meters: [
+        { user_id: anna, id: "meter-1", data: { kind: "meter", utility: "electricity", name: "Maison", number: "12345678", unitPrice: 750, reminderDay: 5, createdAt: 1759900000000 }, updated_at: at(6), deleted_at: null },
+        { user_id: anna, id: "reading-1", data: { kind: "reading", meterId: "meter-1", value: 12345.6, at: 1759900000000, scanId: "scan-1", createdAt: 1759900000000 }, updated_at: at(6), deleted_at: null },
+        { user_id: ben, id: "reading-2", data: { kind: "reading", meterId: "meter-2", value: 321, at: 1759900000000, restart: true, createdAt: 1759900000000 }, updated_at: at(6), deleted_at: at(7) },
+      ],
       loan_shares: [
         {
           token_hash: "a".repeat(64),
