@@ -885,7 +885,8 @@
         "statement": "Relevé importé",
         "loan": "Reconnaissance de dette",
         "ad": "Annonce d’objet",
-        "plant": "Diagnostic de plante"
+        "plant": "Diagnostic de plante",
+        "forwarder": "Page de transitaire"
       },
       "perCall": "par appel · {calls} appel(s), {total} en tout",
       "noCalls": "aucun appel",
@@ -1427,9 +1428,7 @@
   },
   "parcels": {
     "title": "Mes colis",
-    "count": "{ongoing} en cours · {received} reçu(s)",
     "ongoing": "En cours",
-    "received": "Reçus",
     "receivedLabel": "Reçu",
     "emptyTitle": "Aucun colis suivi",
     "emptyBody": "Scanne la page de suivi d’une commande (Pinduoduo, Temu, AliExpress, Shein…) puis touche « Ajouter à mes colis ». Rescanne-la plus tard pour mettre le statut à jour.",
@@ -1613,6 +1612,14 @@
         "title": "{title} : {status}",
         "body": "Touche pour voir le colis."
       }
+    },
+    "groupCount": "{ongoing} en cours · {pickup} à retirer · {delivered} livré(s)",
+    "groups": {
+      "all": "Tous les statuts",
+      "label": "Statut des colis",
+      "ongoing": "En cours",
+      "pickup": "À retirer",
+      "delivered": "Livrés"
     }
   },
   "plans": {
@@ -5218,6 +5225,56 @@
       "body": "Tes scans, tes colis, tes dépenses… le bilan est prêt.",
       "cta": "Voir mon année",
       "close": "Fermer"
+    }
+  },
+  "forwarder": {
+    "button": "Mettre à jour depuis le site du transitaire",
+    "title": "Page du transitaire",
+    "intro": "Fais une capture de la page de suivi de ton transitaire (Importation Express, Manahoana Importation…) : la liste de tes colis, ou le détail d’un colis.",
+    "cost": "La lecture de la page compte 1 scan.",
+    "camera": "Prendre une photo",
+    "gallery": "Choisir une capture",
+    "reading": "Lecture de la page…",
+    "from": "Page de {name}",
+    "none": "Aucun numéro de suivi lu sur cette page. Essaie une capture plus nette, avec les numéros bien visibles.",
+    "updates": "Colis mis à jour ({count})",
+    "addNew": "Ajouter comme nouveaux colis",
+    "onlyFirst": "Cette page montre plusieurs colis : seul le premier est mis à jour. Plusieurs colis d’un coup avec",
+    "lots": "Ranger chaque colis dans l’envoi de son transport (TC…)",
+    "keeps": "Ce que tu as saisi toi-même (prix, client, notes) ne change pas.",
+    "confirm": "Mettre à jour mes colis",
+    "close": "Fermer",
+    "newTitle": "Colis {number}",
+    "feeEstimate": "Estimation du transitaire",
+    "feeFinal": "Frais du transitaire",
+    "fromScan": "Mettre à jour mes colis depuis cette page",
+    "fromScanCost": "La page est relue à part : ça compte 1 scan de plus.",
+    "perk": "Plusieurs colis mis à jour d’un coup depuis la page du transitaire",
+    "cardTitle": "Chez le transitaire",
+    "cardTitleNamed": "Chez {name}",
+    "readOn": "Lu sur sa page le {date}",
+    "timeline": "D’après la page du transitaire",
+    "details": {
+      "transport": "Transport {value}",
+      "weight": "{value} kg",
+      "volume": "{value} m³",
+      "quantity": "Qté {value}",
+      "mark": "Marque {value}"
+    },
+    "done": {
+      "updated": "{count} colis mis à jour",
+      "added": "{count} nouveau(x)",
+      "unchanged": "{count} déjà à jour",
+      "limited": "{count} non ajouté(s), limite de ton offre atteinte",
+      "nothing": "Rien à mettre à jour"
+    },
+    "errors": {
+      "limit": "Tes scans du mois sont épuisés.",
+      "trial": "Tes scans d’essai sont épuisés : choisis une offre pour continuer.",
+      "offline": "Pas de connexion : réessaie quand tu as du réseau.",
+      "busy": "Trop de demandes en ce moment : réessaie dans un instant.",
+      "failed": "La page n’a pas pu être lue. Réessaie avec une autre capture.",
+      "save": "Les colis n’ont pas pu être mis à jour."
     }
   }
 }

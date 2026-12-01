@@ -247,6 +247,8 @@ export function parcelItems(parcels: Parcel[], fmt: Fmt): SearchItem[] {
         ...(parcel.timeline ?? []).flatMap((entry) => [entry.event?.description, entry.event?.location]),
         ...(parcel.fees ?? []).map((fee) => fee.label),
         parcel.lot?.name,
+        parcel.forwarder?.transport,
+        parcel.forwarder?.shippingMark,
         parcel.freight?.forwarder,
       ],
       amounts: [parcel.priceMga, parcel.salePriceMga, parcel.paidMga, ...(parcel.fees ?? []).map((fee) => fee.amountMga)].filter((value): value is number => typeof value === "number"),

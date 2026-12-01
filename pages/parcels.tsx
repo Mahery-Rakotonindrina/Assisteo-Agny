@@ -7,9 +7,11 @@ import {
   CalendarClock,
   Check,
   ChevronDown,
+  Container,
   Copy,
   ExternalLink,
   FileSpreadsheet,
+  Globe,
   MapPin,
   MessageCircle,
   Package,
@@ -28,6 +30,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
+import { ForwarderUpdate } from "@/components/ForwarderUpdate";
 import { PlanBadge } from "@/components/PlanBadge";
 import { ParcelClients } from "@/components/ParcelClients";
 import { ParcelCosts } from "@/components/ParcelCosts";
@@ -43,7 +46,8 @@ import { useParcels, useSharedParcels } from "@/hooks/useParcels";
 import { usePlan } from "@/hooks/usePlan";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAccount } from "@/lib/account/AccountProvider";
-import { formatAriary, formatDate, formatDateTime, formatMonthYear, formatNumber, toDateInput } from "@/lib/format";
+import { formatAriary, formatDate, formatDateTime, formatDecimal, formatMonthYear, formatNumber, toDateInput } from "@/lib/format";
+import { FORWARDER_SCAN_ID, groupParcels, parcelGroup, parcelGroups, passesFilters, type ParcelGroup } from "@/lib/forwarder";
 import { easeOut, rise, stagger } from "@/lib/motion";
 import { deliveryState, formatDay } from "@/lib/parcelDelivery";
 import { exportFileName, parcelsWorkbook, XLSX_TYPE } from "@/lib/parcelExport";
@@ -95,6 +99,10 @@ export default function ParcelsPage() {
   const [query, setQuery] = useState("");
   // Sea or air, as the forwarders sort them.
   const [shipping, setShipping] = useState<ShippingMode | "all">("all");
+  // En cours, À retirer, Livrés: combined with sea or air.
+  const [group, setGroup] = useState<ParcelGroup | "all">("all");
+  // "Mettre à jour depuis le site du transitaire".
+  const [forwarderOpen, setForwarderOpen] = useState(false);
   const deferredQuery = useDeferredValue(query);
   // Pro: the parcels by client, over a period, and one client's parcels.
   const reseller = usePlan().has("reseller");
@@ -144,6 +152,7 @@ export default function ParcelsPage() {
       setQuery("");
       setClientFilter(null);
       setShipping("all");
+      setGroup("all");
       setView("parcels");
     }
   }
@@ -262,6 +271,10 @@ export default function ParcelsPage() {
       ...(parcel.fees ?? []).flatMap((fee) => [fee.label, fee.amountMga]),
       parcel.lot?.name,
       parcel.freight?.forwarder,
+      parcel.forwarder?.name,
+      parcel.forwarder?.transport,
+      parcel.forwarder?.shippingMark,
+      parcel.forwarder?.route,
       parcel.salePriceMga,
       parcel.paidMga,
       total || null,
@@ -273,13 +286,12 @@ export default function ParcelsPage() {
       (parcel) =>
         matchesSearch(searchTexts(parcel), deferredQuery) &&
         (!clientFilter || isForClient(parcel, clientFilter.name)) &&
-        (shipping === "all" || shippingModeOf(parcel).mode === shipping),
+        passesFilters(parcel, { group, mode: shipping }),
     )
     .sort(compareParcels);
   const shippingCounts = Object.fromEntries(shippingModes.map((mode) => [mode, parcels.filter((parcel) => shippingModeOf(parcel).mode === mode).length]));
-  const ongoing = visible.filter((parcel) => !isReceived(parcel));
-  const received = visible.filter(isReceived);
-  const allOngoing = parcels.filter((parcel) => !isReceived(parcel)).length;
+  const groupCounts = Object.fromEntries(parcelGroups.map((name) => [name, parcels.filter((parcel) => parcelGroup(parcel) === name).length])) as Record<ParcelGroup, number>;
+  const grouped = groupParcels(visible, compareParcels);
 
   return (
     <>
@@ -287,9 +299,18 @@ export default function ParcelsPage() {
       <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
         <motion.header variants={rise} className={styles.header}>
           <h1>{t("parcels.title")}</h1>
-          {parcels.length > 0 && <p>{t("parcels.count", { ongoing: allOngoing, received: parcels.length - allOngoing })}</p>}
+          {parcels.length > 0 && <p>{t("parcels.groupCount", { ongoing: groupCounts.ongoing, pickup: groupCounts.pickup, delivered: groupCounts.delivered })}</p>}
           {totalSpent > 0 && <p className={styles.totalAll}>{t("parcels.totalAll", { amount: formatAriary(totalSpent, locale) })}</p>}
         </motion.header>
+
+        {!isLoading && (
+          <motion.div variants={rise} className={styles.forwarderLine}>
+            <Button variant="secondary" icon={<Globe />} onClick={() => setForwarderOpen(true)} data-testid="forwarder-open">
+              {t("forwarder.button")}
+            </Button>
+          </motion.div>
+        )}
+        <ForwarderUpdate open={forwarderOpen} onClose={() => setForwarderOpen(false)} />
 
         {!isLoading && parcels.length === 0 ? (
           <motion.div variants={rise}>
@@ -391,51 +412,49 @@ export default function ParcelsPage() {
                 })}
               </motion.div>
             )}
-            {showList && (deferredQuery || clientFilter || shipping !== "all") && visible.length === 0 && <p className={styles.noMatch}>{t("parcels.noMatch")}</p>}
+            {showList && parcels.length > 0 && (
+              <motion.div variants={rise} className={styles.shippingFilter} role="group" aria-label={t("parcels.groups.label")} data-testid="parcel-group-filter">
+                <button type="button" aria-pressed={group === "all"} onClick={() => setGroup("all")}>
+                  {t("parcels.groups.all")}
+                </button>
+                {parcelGroups.map((name) => (
+                  <button key={name} type="button" aria-pressed={group === name} data-group={name} onClick={() => setGroup(group === name ? "all" : name)}>
+                    {t(`parcels.groups.${name}`)}
+                    <span>{groupCounts[name]}</span>
+                  </button>
+                ))}
+              </motion.div>
+            )}
+            {showList && (deferredQuery || clientFilter || shipping !== "all" || group !== "all") && visible.length === 0 && <p className={styles.noMatch}>{t("parcels.noMatch")}</p>}
             {showList && deferredQuery && visible.length > 0 && <p className={styles.matchCount}>{t("parcels.matchCount", { count: visible.length })}</p>}
-            {showList && ongoing.length > 0 && (
-              <motion.section variants={rise} className={styles.group}>
-                <h2>{t("parcels.ongoing")}</h2>
-                {ongoing.map((parcel) => (
-                  <ParcelRow
-                    key={parcel.id}
-                    parcel={parcel}
-                    thumbnail={parcel.thumbnail ?? thumbnails.get(parcel.scanIds[0])}
-                    clients={clients}
-                    phone={clientPhone(parcel, parcels)}
-                    phoneOf={phoneOf}
-                    hasScan={hasScan}
-                    reseller={reseller}
-                    share={shareFor(parcel)}
-                    now={now}
-                    open={openId === parcel.id}
-                    onToggle={() => toggle(parcel.id)}
-                  />
-                ))}
-              </motion.section>
-            )}
-            {showList && received.length > 0 && (
-              <motion.section variants={rise} className={styles.group}>
-                <h2>{t("parcels.received")}</h2>
-                {received.map((parcel) => (
-                  <ParcelRow
-                    key={parcel.id}
-                    parcel={parcel}
-                    thumbnail={parcel.thumbnail ?? thumbnails.get(parcel.scanIds[0])}
-                    clients={clients}
-                    phone={clientPhone(parcel, parcels)}
-                    phoneOf={phoneOf}
-                    hasScan={hasScan}
-                    reseller={reseller}
-                    share={shareFor(parcel)}
-                    received
-                    now={now}
-                    open={openId === parcel.id}
-                    onToggle={() => toggle(parcel.id)}
-                  />
-                ))}
-              </motion.section>
-            )}
+            {showList &&
+              parcelGroups.map(
+                (name) =>
+                  grouped[name].length > 0 && (
+                    <motion.section key={name} variants={rise} className={styles.group} data-testid={`parcel-group-${name}`}>
+                      <h2>
+                        {t(`parcels.groups.${name}`)} <span className={styles.groupCount}>{grouped[name].length}</span>
+                      </h2>
+                      {grouped[name].map((parcel) => (
+                        <ParcelRow
+                          key={parcel.id}
+                          parcel={parcel}
+                          thumbnail={parcel.thumbnail ?? thumbnails.get(parcel.scanIds[0])}
+                          clients={clients}
+                          phone={clientPhone(parcel, parcels)}
+                          phoneOf={phoneOf}
+                          hasScan={hasScan}
+                          reseller={reseller}
+                          share={shareFor(parcel)}
+                          received={isReceived(parcel)}
+                          now={now}
+                          open={openId === parcel.id}
+                          onToggle={() => toggle(parcel.id)}
+                        />
+                      ))}
+                    </motion.section>
+                  ),
+              )}
           </>
         )}
         {fromHousehold.length > 0 && (
@@ -552,8 +571,19 @@ function ParcelRow({ parcel, thumbnail, clients, phone, phoneOf, hasScan, resell
     return () => clearTimeout(timer);
   }, [open]);
   const [editing, setEditing] = useState(false);
-  const { info } = parcel;
+  const { info, forwarder } = parcel;
   const step = parcelStep(info.status);
+  // What the forwarder's page said: "Transport TC 10-10-26 · 2,8 kg · 0,05 m³ · Qté 1".
+  const forwarderDetails = forwarder
+    ? [
+        forwarder.transport && t("forwarder.details.transport", { value: forwarder.transport }),
+        forwarder.weightKg && t("forwarder.details.weight", { value: formatDecimal(forwarder.weightKg, locale) }),
+        forwarder.volumeM3 && t("forwarder.details.volume", { value: formatDecimal(forwarder.volumeM3, locale) }),
+        forwarder.quantity && t("forwarder.details.quantity", { value: formatNumber(forwarder.quantity, locale) }),
+        forwarder.shippingMark && t("forwarder.details.mark", { value: forwarder.shippingMark }),
+        forwarder.route,
+      ].filter((line): line is string => Boolean(line))
+    : [];
   // The latest scan still in the history; deleted ones can't be opened.
   const lastScan = [...parcel.scanIds].reverse().find(hasScan);
   const total = parcelTotalMga(parcel);
@@ -627,6 +657,11 @@ function ParcelRow({ parcel, thumbnail, clients, phone, phoneOf, hasScan, resell
               <Boxes size={12} /> {t("parcelLots.badge", { name: parcel.lot.name })}
             </span>
           )}
+          {forwarder?.transport && forwarder.transport !== parcel.lot?.name && (
+            <span className={styles.client} data-testid="parcel-transport">
+              <Container size={12} /> {forwarder.transport}
+            </span>
+          )}
           <span className={styles.status}>{statusText}</span>
           {delivery && (
             <span className={styles.expected} data-when={delivery.when}>
@@ -677,6 +712,14 @@ function ParcelRow({ parcel, thumbnail, clients, phone, phoneOf, hasScan, resell
                 </div>
               )}
 
+              {forwarder && forwarderDetails.length > 0 && (
+                <section className={styles.block} data-testid="parcel-forwarder">
+                  <h3>{forwarder.name ? t("forwarder.cardTitleNamed", { name: forwarder.name }) : t("forwarder.cardTitle")}</h3>
+                  <p className={styles.forwarderDetails}>{forwarderDetails.join(" · ")}</p>
+                  <small className={styles.manual}>{t("forwarder.readOn", { date: formatDateTime(forwarder.readAt, locale) })}</small>
+                </section>
+              )}
+
               <section className={styles.block}>
                 <h3>{t("parcels.cost")}</h3>
                 <ParcelCosts parcel={parcel} />
@@ -697,6 +740,8 @@ function ParcelRow({ parcel, thumbnail, clients, phone, phoneOf, hasScan, resell
                         <Link href={{ pathname: "/result", query: { id: item.scanId } }} className={styles.scanLink}>
                           {t("parcels.scannedOn", { date: formatDateTime(item.at, locale) })}
                         </Link>
+                      ) : item.scanId === FORWARDER_SCAN_ID ? (
+                        <span className={styles.manual}>{t("forwarder.timeline")}</span>
                       ) : item.scanId === AUTO_TRACK_SCAN_ID ? (
                         <span className={styles.manual}>{t("parcels.autoTrack.timeline", { date: formatDateTime(item.at, locale) })}</span>
                       ) : item.scanId ? (

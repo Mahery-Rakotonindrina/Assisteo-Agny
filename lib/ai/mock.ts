@@ -1,5 +1,5 @@
 import { formatAriary } from "@/lib/format";
-import type { AiLocale, Analysis, ExpenseSummary, ExpenseSummaryRequest, ScanMode, Statement } from "./schema";
+import type { AiLocale, Analysis, ExpenseSummary, ExpenseSummaryRequest, ForwarderReading, ScanMode, Statement } from "./schema";
 
 // Demo-mode analyses, used when no Claude API key is configured so the whole
 // flow (camera → analysis → history → reminders) can be tried end to end.
@@ -1355,4 +1355,68 @@ export function mockExpenseSummary(input: ExpenseSummaryRequest): ExpenseSummary
     ? ["Achète le riz et l'huile en gros au marché, une fois par mois.", "Mets de côté un petit montant dès que le salaire arrive, sur MVola ou un compte."]
     : ["Buy rice and oil in bulk at the market, once a month.", "Put a small amount aside as soon as the salary comes in, on MVola or an account."];
   return { findings, tips };
+}
+
+// ---- "Mes colis": a forwarder's tracking page (demo) -------------------------------
+// The two screenshots the owner sent: a customer's list of 4 parcels, then one
+// parcel's detail with its dated steps. Never the masked phone number.
+
+type ForwarderParcel = ForwarderReading["parcels"][number];
+
+const forwarderRow = (row: Partial<ForwarderParcel> & Pick<ForwarderParcel, "trackingNumber">): ForwarderParcel => ({
+  status: "in_transit",
+  statusLabel: null,
+  mode: "sea",
+  transport: "TC 10-10-26",
+  quantity: 1,
+  weightKg: null,
+  volumeM3: null,
+  estimatedFee: null,
+  currency: "MGA",
+  feeFinal: false,
+  shippingMark: null,
+  route: null,
+  steps: [],
+  ...row,
+});
+
+/** The demo tracking number of the detail page (also first on the list). */
+export const DEMO_FORWARDER_TRACKING = "773445294766417";
+
+export function mockForwarderList(requested: AiLocale): ForwarderReading {
+  const fr = demoLocale(requested) === "fr";
+  const inTransit = fr ? "En transit" : "In transit";
+  return {
+    forwarder: "Importation Express",
+    parcels: [
+      forwarderRow({ trackingNumber: DEMO_FORWARDER_TRACKING, statusLabel: inTransit, estimatedFee: 88652 }),
+      forwarderRow({ trackingNumber: "JT5539788263753", statusLabel: inTransit, estimatedFee: 41200 }),
+      forwarderRow({ trackingNumber: "YT2611002345678", statusLabel: inTransit, quantity: 2, estimatedFee: 125400 }),
+      forwarderRow({ trackingNumber: "SF1477889900112", status: "pickup_ready", statusLabel: fr ? "À retirer" : "Ready for pick-up", mode: "air", transport: "AV 28-10-26", estimatedFee: 63000, feeFinal: true }),
+    ],
+  };
+}
+
+export function mockForwarderDetail(requested: AiLocale): ForwarderReading {
+  const fr = demoLocale(requested) === "fr";
+  return {
+    forwarder: "Importation Express",
+    parcels: [
+      forwarderRow({
+        trackingNumber: DEMO_FORWARDER_TRACKING,
+        statusLabel: fr ? "En transit" : "In transit",
+        weightKg: 2.8,
+        volumeM3: 0.05,
+        estimatedFee: 88652,
+        shippingMark: "MAHERY",
+        route: "CHINA → MADAGASCAR",
+        steps: [
+          { label: fr ? "Origine" : "Origin", status: "shipped", at: "2026-10-09" },
+          { label: "Transit", status: "in_transit", at: "2026-10-10" },
+          { label: "Destination", status: "out_for_delivery", at: null },
+          { label: fr ? "Retrait" : "Pick-up", status: "pickup_ready", at: null },
+        ],
+      }),
+    ],
+  };
 }

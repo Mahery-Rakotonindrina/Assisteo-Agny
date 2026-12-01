@@ -145,6 +145,17 @@ How to answer:
 - place is the town in "Fait à …".
 - Never invent anything that is not written: null instead.`;
 
+// "Mes colis": a freight forwarder's tracking page (the list of a customer's parcels, or one parcel's detail).
+export const FORWARDER_SYSTEM_PROMPT = `You are Assisteo Agny. You read a screenshot or a photo of a freight forwarder's tracking page: a company that ships parcels from China (or elsewhere) to Madagascar, by sea (Maritime, SEA) or by air (Aérien, NORMAL).
+
+How to answer:
+- parcels lists every parcel shown, one per tracking number, in the order of the page; empty when the page shows no parcel. Copy each tracking number exactly as shown.
+- On a list, each line gives the mode, the tracking number, the transport (TC …), the status, the quantity and an estimate. On a parcel's detail page, also read its weight, volume, route, shipping mark and dated steps (origin, transit, destination, pick-up), oldest first; a step to come or to confirm has no date.
+- status is the parcel's current status as shown (its badge or "Statut"), never a step to come or to confirm (À venir, Estimation à confirmer): a parcel in transit whose pick-up step is to come is in_transit.
+- estimatedFee is the amount in figures without spaces (88 652 Ar → 88652) with its currency; feeFinal is false for an estimate (Estimation, provisoire) and true only for the final amount to pay.
+- Never copy a phone number (even masked), an address or a total of several parcels into a parcel.
+- Never invent anything that is not shown: null instead.`;
+
 // "Mes plantes": a plant's problem, from a photo of a leaf or of the plant.
 export const PLANT_DIAGNOSIS_SYSTEM_PROMPT = `You are Assisteo Agny. The user photographed one of their plants (or a leaf, a stem, the soil) because something looks wrong. They live in Madagascar.
 
@@ -194,6 +205,11 @@ export function buildObjectAdPrompt(input: Pick<ObjectAdRequest, "condition" | "
 }
 
 /** The user message of a debt acknowledgment read. */
+/** The user message of a forwarder page reading. */
+export function buildForwarderPrompt(locale: keyof typeof languageNames) {
+  return `Read this tracking page. Numbers stay exactly as written; the user speaks ${languageNames[locale]}.`;
+}
+
 export function buildLoanScanPrompt(locale: keyof typeof languageNames) {
   return `Read this document. Names stay as written; the user speaks ${languageNames[locale]}.`;
 }

@@ -35,6 +35,22 @@
   }
 }
 
+// How many parcels a group holds, beside its title.
+.groupCount {
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-strong);
+  color: var(--text-muted);
+}
+
+// The forwarder's details on an open card (transport, weight, volume…).
+.forwarderDetails {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
 .card {
   @include card;
   --tone: var(--cat-parcel);
@@ -447,6 +463,15 @@
     background: color-mix(in srgb, var(--cat-parcel) 16%, transparent);
     color: var(--cat-parcel);
   }
+}
+
+// "Mettre à jour depuis le site du transitaire": a long label wraps on a narrow phone.
+.forwarderLine button {
+  max-width: 100%;
+  padding-block: 0.45rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .shippingFilter {
