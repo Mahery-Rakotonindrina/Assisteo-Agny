@@ -187,6 +187,40 @@ export function compareData(expected, actual, { exact = false } = {}) {
   return problems;
 }
 
+/**
+ * What a backup holds that this code can't restore. Production gets a
+ * migration as soon as its feature reaches develop, and master's code (the
+ * one the backup job runs) later: a migration of `newer` (develop's
+ * migrations, read as text and never run) and a table it creates are only
+ * waiting for master; anything else is a problem. `known` is the migrations
+ * of this code.
+ */
+export function schemaGaps(data, known, newer = { migrations: new Set(), tables: new Set() }) {
+  const problems = [];
+  const waiting = [];
+  const unknown = (data.tables._migrations ?? []).filter((row) => !known.has(row.name));
+  const later = unknown.filter((row) => newer.migrations.has(row.name));
+  if (unknown.length > later.length) problems.push(`_migrations: ${unknown.length - later.length} migration(s) of the backup are not in this code`);
+  if (later.length) waiting.push(`_migrations: ${later.map((row) => row.name).join(", ")}`);
+  for (const table of Object.keys(data.tables)) {
+    if (table === "auth.users" || TABLES.includes(table)) continue;
+    if (newer.tables.has(table)) waiting.push(`${table}: saved, restored by develop's code`);
+    else problems.push(`${table}: in the backup, but this code can't restore it (scripts/lib/backup.mjs)`);
+  }
+  return { problems, waiting };
+}
+
+/** The migrations of `dir` that `known` lacks, and the public tables they create (read, never run). */
+export function newerMigrations(dir, known) {
+  const migrations = new Set();
+  const tables = new Set();
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".sql") && !known.has(name))) {
+    migrations.add(file);
+    for (const match of readFileSync(join(dir, file), "utf8").matchAll(/create\s+table\s+(?:if\s+not\s+exists\s+)?public\.(\w+)/gi)) tables.add(match[1].toLowerCase());
+  }
+  return { migrations, tables };
+}
+
 /** Applies supabase/migrations/*.sql in order, once each, each in its own transaction. */
 export async function applyMigrations(client, log = () => {}) {
   const dir = join(process.cwd(), "supabase", "migrations");
