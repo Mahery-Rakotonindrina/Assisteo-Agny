@@ -885,7 +885,8 @@
         "statement": "Fanehoan-kevitra nafarana",
         "loan": "Fanekena trosa",
         "ad": "Dokambarotra entana",
-        "plant": "Famotopotorana zava-maniry"
+        "plant": "Famotopotorana zava-maniry",
+        "forwarder": "Pejin’ny mpandefa entana"
       },
       "perCall": "isaky ny antso · antso {calls}, {total} amin’ny totaliny",
       "noCalls": "tsy misy antso",
@@ -1427,9 +1428,7 @@
   },
   "parcels": {
     "title": "Ny entanako",
-    "count": "{ongoing} mbola eny an-dalana · {received} voaray",
     "ongoing": "Eny an-dalana",
-    "received": "Voaray",
     "receivedLabel": "Voaray",
     "emptyTitle": "Tsy misy entana arahina",
     "emptyBody": "Ataovy scan ny pejin'ny fanaraha-maso ny fanendrena iray (Pinduoduo, Temu, AliExpress, Shein…) dia tendreo ny « Ampidiro amin'ny entanako ». Ataovy scan indray any aoriana mba hanavaozana ny toe-javatra.",
@@ -1613,6 +1612,14 @@
         "title": "{title}: {status}",
         "body": "Kitiho raha hijery ilay entana."
       }
+    },
+    "groupCount": "{ongoing} eny an-dalana · {pickup} azo alaina · {delivered} tonga",
+    "groups": {
+      "all": "Ny toerana rehetra",
+      "label": "Toeran’ny entana",
+      "ongoing": "Eny an-dalana",
+      "pickup": "Azo alaina",
+      "delivered": "Tonga"
     }
   },
   "plans": {
@@ -5218,6 +5225,56 @@
       "body": "Ny scan, ny entana, ny fandaniana… vonona ny famintinana.",
       "cta": "Jereo ny taonako",
       "close": "Akatony"
+    }
+  },
+  "forwarder": {
+    "button": "Havaozina avy amin’ny tranokalan’ny mpandefa entana",
+    "title": "Pejin’ny mpandefa entana",
+    "intro": "Makà sarin’ny efijery (capture) ny pejy fanaraha-maso an’ny mpandefa entana anao (Importation Express, Manahoana Importation…): ny lisitry ny entanao, na ny antsipirian’ny entana iray.",
+    "cost": "Mandany scan 1 ny famakiana ny pejy.",
+    "camera": "Maka sary",
+    "gallery": "Misafidy capture",
+    "reading": "Vakiana ny pejy…",
+    "from": "Pejin’i {name}",
+    "none": "Tsy nisy laharana fanaraha-maso voavaky tamin’ity pejy ity. Andramo capture mazava kokoa, hita tsara ny laharana.",
+    "updates": "Entana nohavaozina ({count})",
+    "addNew": "Ampidirina ho entana vaovao",
+    "onlyFirst": "Entana maromaro no hita amin’ity pejy ity: ny voalohany ihany no havaozina. Entana maromaro indray mandeha miaraka amin’ny",
+    "lots": "Ataovy ao amin’ny fandefasana mifanaraka amin’ny fitaterana azy (TC…) ny entana tsirairay",
+    "keeps": "Tsy miova izay nosoratanao (vidiny, mpanjifa, fanamarihana).",
+    "confirm": "Havaozina ny entako",
+    "close": "Akatony",
+    "newTitle": "Entana {number}",
+    "feeEstimate": "Tombana nomen’ny mpandefa entana",
+    "feeFinal": "Saran’ny mpandefa entana",
+    "fromScan": "Havaozina avy amin’ity pejy ity ny entako",
+    "fromScanCost": "Vakiana indray irery ny pejy: mandany scan 1 fanampiny izany.",
+    "perk": "Entana maromaro havaozina indray mandeha avy amin’ny pejin’ny mpandefa entana",
+    "cardTitle": "Any amin’ny mpandefa entana",
+    "cardTitleNamed": "Any amin’i {name}",
+    "readOn": "Novakiana tamin’ny pejiny tamin’ny {date}",
+    "timeline": "Araka ny pejin’ny mpandefa entana",
+    "details": {
+      "transport": "Fitaterana {value}",
+      "weight": "{value} kg",
+      "volume": "{value} m³",
+      "quantity": "Isa {value}",
+      "mark": "Marika {value}"
+    },
+    "done": {
+      "updated": "Entana {count} nohavaozina",
+      "added": "{count} vaovao",
+      "unchanged": "{count} efa vao",
+      "limited": "{count} tsy nampidirina, tonga ny fetran’ny tolotrao",
+      "nothing": "Tsy misy havaozina"
+    },
+    "errors": {
+      "limit": "Lany ny scan ho anao amin’ity volana ity.",
+      "trial": "Lany ny scan andrana anao: misafidiana tolotra raha hanohy.",
+      "offline": "Tsy misy fifandraisana: andramo indray rehefa misy tambajotra.",
+      "busy": "Be loatra ny fangatahana amin’izao: andramo indray afaka kelikely.",
+      "failed": "Tsy voavaky ny pejy. Andramo amin’ny capture hafa.",
+      "save": "Tsy voavao ny entana."
     }
   }
 }

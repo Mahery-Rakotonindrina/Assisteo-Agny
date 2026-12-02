@@ -2,6 +2,7 @@ import { clear, createStore, del, get, set, values } from "idb-keyval";
 import type { ParcelStatus, ShippingMode } from "@/lib/ai/schema";
 import { encodeImage } from "@/lib/image";
 import { isFreightFee, latestLots, type ParcelFreight, type ParcelLot } from "@/lib/parcelLots";
+import type { ParcelForwarder } from "@/lib/forwarder";
 import type { ParcelAutoTrack } from "@/lib/parcelTracking";
 import { parcelScanHasNews, parcelsFor, type ParcelInfo } from "@/lib/parcels";
 import type { HistoryEntry } from "@/types/history";
@@ -80,6 +81,12 @@ export type Parcel = {
    * by every save here (an older app too: it spreads the parcel).
    */
   autoTrack?: ParcelAutoTrack;
+  /**
+   * What the forwarder's tracking page said (transport, weight, shipping mark…),
+   * read by the AI and kept apart from what the user typed (lib/forwarder.ts).
+   * Kept as is by every save here (an older app too: it spreads the parcel).
+   */
+  forwarder?: ParcelForwarder;
   /** Sync bookkeeping, like the history. */
   deletedAt?: number;
   dirty?: boolean;
@@ -191,6 +198,12 @@ export const parcelStore = {
     };
     await write(next);
     return next;
+  },
+
+  /** Saves parcels built from a forwarder's page (lib/forwarder.ts): updated or new. */
+  async saveAll(parcels: Parcel[]) {
+    for (const parcel of parcels) await set(parcel.id, { ...parcel, updatedAt: Date.now(), dirty: true }, db());
+    if (parcels.length > 0) notify();
   },
 
   async markReceived(parcel: Parcel, received: boolean) {

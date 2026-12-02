@@ -885,7 +885,8 @@
         "statement": "Imported statement",
         "loan": "Debt acknowledgment",
         "ad": "Object ad",
-        "plant": "Plant diagnosis"
+        "plant": "Plant diagnosis",
+        "forwarder": "Forwarder page"
       },
       "perCall": "per call · {calls} call(s), {total} in all",
       "noCalls": "no call",
@@ -1427,9 +1428,7 @@
   },
   "parcels": {
     "title": "My parcels",
-    "count": "{ongoing} on the way · {received} received",
     "ongoing": "On the way",
-    "received": "Received",
     "receivedLabel": "Received",
     "emptyTitle": "No parcels followed",
     "emptyBody": "Scan an order’s tracking page (Pinduoduo, Temu, AliExpress, Shein…) and tap “Add to my parcels”. Scan it again later to update its status.",
@@ -1613,6 +1612,14 @@
         "title": "{title}: {status}",
         "body": "Tap to see the parcel."
       }
+    },
+    "groupCount": "{ongoing} on the way · {pickup} to pick up · {delivered} delivered",
+    "groups": {
+      "all": "All statuses",
+      "label": "Parcel status",
+      "ongoing": "On the way",
+      "pickup": "To pick up",
+      "delivered": "Delivered"
     }
   },
   "plans": {
@@ -5218,6 +5225,56 @@
       "body": "Your scans, parcels, spending… the review is ready.",
       "cta": "See my year",
       "close": "Close"
+    }
+  },
+  "forwarder": {
+    "button": "Update from the forwarder's website",
+    "title": "Forwarder's page",
+    "intro": "Take a screenshot of your forwarder's tracking page (Importation Express, Manahoana Importation…): the list of your parcels, or one parcel's detail.",
+    "cost": "Reading the page counts as 1 scan.",
+    "camera": "Take a photo",
+    "gallery": "Choose a screenshot",
+    "reading": "Reading the page…",
+    "from": "{name}'s page",
+    "none": "No tracking number read on this page. Try a sharper screenshot, with the numbers clearly visible.",
+    "updates": "Parcels updated ({count})",
+    "addNew": "Add as new parcels",
+    "onlyFirst": "This page shows several parcels: only the first is updated. Several parcels at once with",
+    "lots": "Put each parcel in its transport's shipment (TC…)",
+    "keeps": "What you typed yourself (price, client, notes) stays the same.",
+    "confirm": "Update my parcels",
+    "close": "Close",
+    "newTitle": "Parcel {number}",
+    "feeEstimate": "Forwarder's estimate",
+    "feeFinal": "Forwarder's fee",
+    "fromScan": "Update my parcels from this page",
+    "fromScanCost": "The page is read again on its own: it counts as 1 more scan.",
+    "perk": "Several parcels updated at once from the forwarder's page",
+    "cardTitle": "At the forwarder",
+    "cardTitleNamed": "At {name}",
+    "readOn": "Read on their page on {date}",
+    "timeline": "From the forwarder's page",
+    "details": {
+      "transport": "Transport {value}",
+      "weight": "{value} kg",
+      "volume": "{value} m³",
+      "quantity": "Qty {value}",
+      "mark": "Mark {value}"
+    },
+    "done": {
+      "updated": "{count} parcel(s) updated",
+      "added": "{count} new",
+      "unchanged": "{count} already up to date",
+      "limited": "{count} not added, your plan's limit reached",
+      "nothing": "Nothing to update"
+    },
+    "errors": {
+      "limit": "This month's scans are used up.",
+      "trial": "Your trial scans are used up: choose a plan to continue.",
+      "offline": "No connection: try again when you have network.",
+      "busy": "Too many requests right now: try again in a moment.",
+      "failed": "The page could not be read. Try again with another screenshot.",
+      "save": "The parcels could not be updated."
     }
   }
 }

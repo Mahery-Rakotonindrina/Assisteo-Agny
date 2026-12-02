@@ -289,6 +289,11 @@ export const AnalysisSchema = z.object({
         .describe(
           "How it travels to Madagascar when the screen or label says so: sea for sea freight (SEA, 海运, maritime, bateau, conteneur), air for air freight (NORMAL, AIR, 空运, aérien, avion); null if not shown.",
         ),
+      // Optional: older scans and a model that leaves it out simply offer nothing more.
+      forwarderPage: z
+        .boolean()
+        .optional()
+        .describe("True when the screen is a freight forwarder's tracking page (Maritime or Aérien, shipping mark, TC…) or lists several parcels with their own tracking numbers."),
     })
     .nullable()
     .describe("Only for parcels (order, shipping or tracking screens and shipping labels), null otherwise."),
@@ -674,6 +679,62 @@ export type LoanScanResponse = {
   model: string;
   demo: boolean;
   /** Scans used this month against the plan's (server's key). */
+  quota?: TrialState;
+};
+
+// ---- "Mes colis": a freight forwarder's tracking page read by the AI ----------
+// Kept apart from the scan's schema (Gemini refuses a schema with too many
+// states): a list of parcels, or one parcel with its dated steps. Never the
+// customer's phone number. The photo is read and forgotten.
+
+export const ForwarderScanRequestSchema = z.strictObject({
+  image: z.string().min(1).max(MAX_IMAGE_BASE64_LENGTH),
+  mediaType: z.enum(imageMediaTypes),
+  locale: z.enum(locales),
+});
+export type ForwarderScanRequest = z.infer<typeof ForwarderScanRequestSchema>;
+
+export const ForwarderReadingSchema = z.object({
+  forwarder: z.string().nullable().describe("The forwarder's name as shown (e.g. Importation Express), or null."),
+  parcels: z
+    .array(
+      z.object({
+        trackingNumber: z.string().describe("The parcel's tracking number, exactly as shown."),
+        status: z.enum(parcelStatuses).nullable().describe("The parcel's current status as shown on the page (its badge or 'Statut'), never a step to come or to confirm: in_transit while on its way, pickup_ready when it can be collected now, delivered once collected; null if not shown."),
+        statusLabel: z.string().nullable().describe("The status as shown, in the user's language, e.g. 'En transit'; null if not shown."),
+        mode: z.enum(shippingModes).nullable().describe("sea for Maritime / SEA / bateau, air for Aérien / NORMAL / avion; null if not shown."),
+        transport: z.string().nullable().describe("The transport or container reference, e.g. 'TC 10-10-26'; null if not shown."),
+        quantity: z.number().nullable().describe("Number of packages (Qté), or null."),
+        weightKg: z.number().nullable().describe("Weight in kilograms, or null."),
+        volumeM3: z.number().nullable().describe("Volume in cubic metres, or null."),
+        estimatedFee: z.number().nullable().describe("The amount to pay the forwarder for this parcel (estimate or final), as a number without spaces; null if not shown."),
+        currency: z.string().nullable().describe("The fee's currency code, e.g. MGA for Ar or ariary; null if not shown."),
+        feeFinal: z.boolean().nullable().describe("True when the fee is the final amount to pay, false when it is an estimate (Estimation, provisoire); null if no fee."),
+        shippingMark: z.string().nullable().describe("The shipping mark (the customer's code or name), or null."),
+        route: z.string().nullable().describe("The route, e.g. 'CHINA → MADAGASCAR', or null."),
+        steps: z
+          .array(
+            z.object({
+              label: z.string().describe("The step's name as shown, in the user's language, e.g. 'Origine', 'Transit'."),
+              status: z.enum(parcelStatuses).describe("The step as a normalised status: shipped for the origin, in_transit for transit, out_for_delivery for the destination, pickup_ready or delivered for the pick-up."),
+              at: day.nullable().describe("The step's date as YYYY-MM-DD; null when it has none yet (to come, to confirm)."),
+            }),
+          )
+          .describe("The dated steps on a parcel's detail page, oldest first; empty on a list."),
+      }),
+    )
+    .describe("Every parcel shown, in the order of the page; empty when the page shows no parcel."),
+});
+export type ForwarderReading = z.infer<typeof ForwarderReadingSchema>;
+export type ForwarderRow = ForwarderReading["parcels"][number];
+
+export type ForwarderScanResponse = {
+  reading: ForwarderReading;
+  model: string;
+  demo: boolean;
+  /** Several parcels on the page but not in the plan: only the first was kept (multiPage). */
+  truncated?: boolean;
+  /** Scans used this month against the plan's, or the free trial's. */
   quota?: TrialState;
 };
 

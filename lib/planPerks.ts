@@ -9,6 +9,9 @@ function featureLines(feature: PlanFeature, deepPerMonth: number, t: Translate, 
   switch (feature) {
     case "deepAnalysis":
       return [...(deepCount ? [deepLine(deepPerMonth, t, locale)] : []), t("plans.features.priority")];
+    case "multiPage":
+      // Several parcels at once: screenshots, or a forwarder's page with many.
+      return [t("plans.features.multiPage"), t("forwarder.perk")];
     case "reseller":
       return [t("plans.features.clients"), t("plans.features.reseller"), t("parcelLots.perk")];
     default:
