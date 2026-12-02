@@ -9,7 +9,7 @@
 // are public, and a real backup holds personal data.
 import { randomBytes, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { applyMigrations, compareData, connect, decryptBackup, encryptBackup, exportData, RESTORE_KEYS, restoreData, TABLES } from "./lib/backup.mjs";
+import { applyMigrations, compareData, connect, decryptBackup, encryptBackup, exportData, newerMigrations, RESTORE_KEYS, restoreData, schemaGaps } from "./lib/backup.mjs";
 import { SUPABASE_STUBS } from "./lib/supabaseStubs.mjs";
 
 const [file] = process.argv.slice(2);
@@ -201,6 +201,7 @@ function sampleBackup() {
 }
 
 const problems = [];
+const waiting = [];
 let data;
 if (file === "--sample") {
   data = sampleBackup();
@@ -241,13 +242,13 @@ try {
   for (const { table_name: table } of tables) {
     if (table !== "_migrations" && !(table in RESTORE_KEYS)) problems.push(`${table}: created by the migrations but not backed up (scripts/lib/backup.mjs)`);
   }
-  // A backup made with a newer schema than this code can't be restored as it is.
+  // A backup made with a newer schema than this code can't be restored as it is,
+  // unless the newer part is develop's (PENDING_MIGRATIONS_DIR): it then waits for master.
   const known = new Set((await client.query("select name from public._migrations")).rows.map((row) => row.name));
-  const unknown = (data.tables._migrations ?? []).filter((row) => !known.has(row.name));
-  if (unknown.length) problems.push(`_migrations: ${unknown.length} migration(s) of the backup are not in this code`);
-  for (const table of Object.keys(data.tables)) {
-    if (table !== "auth.users" && !TABLES.includes(table)) problems.push(`${table}: in the backup, but this code can't restore it (scripts/lib/backup.mjs)`);
-  }
+  const newer = process.env.PENDING_MIGRATIONS_DIR ? newerMigrations(process.env.PENDING_MIGRATIONS_DIR, known) : undefined;
+  const gaps = schemaGaps(data, known, newer);
+  problems.push(...gaps.problems);
+  waiting.push(...gaps.waiting);
 
   await client.query("begin");
   for (const user of data.tables["auth.users"] ?? []) {
@@ -280,3 +281,7 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`OK    Restored into an empty database: ${Object.keys(RESTORE_KEYS).length} tables, every row reads back identical.`);
+if (waiting.length) {
+  // A GitHub annotation: the run stays green, the summary shows it.
+  console.log(`::warning::Production is ahead of master (merge develop into master): ${waiting.join("; ")}`);
+}
