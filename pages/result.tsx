@@ -13,6 +13,7 @@ import {
   ClipboardList,
   CookingPot,
   FileText,
+  Gauge,
   Files,
   Hash,
   HeartPulse,
@@ -41,6 +42,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/Button";
 import { DeepAnalysis } from "@/components/DeepAnalysis";
+import { ForwarderUpdate } from "@/components/ForwarderUpdate";
 import { CategoryBadge } from "@/components/CategoryBadge";
 import { CodeList } from "@/components/CodeList";
 import { DocumentText } from "@/components/DocumentText";
@@ -50,6 +52,7 @@ import { ReceiptHealthControls } from "@/components/HealthSpending";
 import { GarageControls } from "@/components/Garage";
 import { hasInventoryControls, InventoryControls, InventoryIcon } from "@/components/Inventory";
 import { MedicationPlanner, MedicineCard, MedicineDisclaimer } from "@/components/Medicine";
+import { MeterScanCard } from "@/components/Meters";
 import { AddToPharmacy } from "@/components/Pharmacy";
 import { hasReadableName } from "@/lib/medication";
 import { ObjectAdControls } from "@/components/ObjectAd";
@@ -293,6 +296,8 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
     : [];
 
   const parcelLimit = usePlan().plan?.limits.parcels ?? 0;
+  // A forwarder's page (or several parcels): read again apart to update "Mes colis" (one more scan).
+  const [forwarderOpen, setForwarderOpen] = useState(false);
   // "Mes listes": the list read on this scan, kept once.
   const { lists } = useLists();
   const savedList = lists.find((list) => list.scanId === entry.id);
@@ -721,6 +726,13 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
               {analysis.medicine && <MedicineDisclaimer />}
             </Section>
 
+            {/* A JIRAMA meter: its index kept as a reading in "Mes compteurs" (free, the scan was the cost). */}
+            {!example && analysis.meter && (
+              <Section title={t("meters.scan.title")} icon={<Gauge />}>
+                <MeterScanCard entry={entry} meter={analysis.meter} />
+              </Section>
+            )}
+
             {(meta.pageCount ?? 1) > 1 && (
               <Section title={t("pages.sectionTitle", { count: meta.pageCount ?? 1 })} icon={<Files />}>
                 <div className={styles.pageStrip}>
@@ -995,6 +1007,15 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
                 </p>
               )}
             </div>
+          </motion.div>
+        )}
+        {!example && parcel.forwarderPage && entry.preview && (
+          <motion.div variants={rise} className={styles.forwarderOffer} data-testid="forwarder-offer">
+            <Button variant="secondary" icon={<RefreshCw />} onClick={() => setForwarderOpen(true)}>
+              {t("forwarder.fromScan")}
+            </Button>
+            <small>{t("forwarder.fromScanCost")}</small>
+            <ForwarderUpdate open={forwarderOpen} onClose={() => setForwarderOpen(false)} src={entry.preview} />
           </motion.div>
         )}
         <Section title={t("result.parcel")} icon={<Package />}>

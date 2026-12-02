@@ -28,6 +28,7 @@ export const RESTORE_KEYS = {
   shop: ["user_id", "id"],
   health_measures: ["user_id", "id"],
   health_spending: ["user_id", "id"],
+  utility_meters: ["user_id", "id"],
   loan_shares: ["token_hash"],
   // A household before what refers to it.
   households: ["id"],

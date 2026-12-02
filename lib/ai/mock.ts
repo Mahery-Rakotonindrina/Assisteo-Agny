@@ -1,5 +1,5 @@
 import { formatAriary } from "@/lib/format";
-import type { AiLocale, Analysis, ExpenseSummary, ExpenseSummaryRequest, ScanMode, Statement } from "./schema";
+import type { AiLocale, Analysis, ExpenseSummary, ExpenseSummaryRequest, ForwarderReading, ScanMode, Statement } from "./schema";
 
 // Demo-mode analyses, used when no Claude API key is configured so the whole
 // flow (camera → analysis → history → reminders) can be tried end to end.
@@ -75,6 +75,7 @@ const food: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Salade au frigo", body: "Pense à finir ta salade avant demain soir.", delayHours: 24 },
   },
   en: {
@@ -142,6 +143,7 @@ const food: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Salad in the fridge", body: "Remember to finish your salad before tomorrow night.", delayHours: 24 },
   },
 };
@@ -184,6 +186,7 @@ const documentScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Facture d'électricité", body: "Le prélèvement de 84,20 € arrive bientôt.", delayHours: 72 },
   },
   en: {
@@ -223,6 +226,7 @@ const documentScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Electricity bill", body: "The €84.20 direct debit is coming up.", delayHours: 72 },
   },
 };
@@ -255,6 +259,7 @@ const objectScan: Record<Locale, Analysis> = {
     list: null,
     plant: { place: "indoor", waterEveryDaysRainy: 7, waterEveryDaysDry: 10 },
     medicine: null,
+    meter: null,
     reminder: { title: "Arroser le Monstera", body: "Vérifie la terre et arrose si elle est sèche.", delayHours: 168 },
   },
   en: {
@@ -284,6 +289,7 @@ const objectScan: Record<Locale, Analysis> = {
     list: null,
     plant: { place: "indoor", waterEveryDaysRainy: 7, waterEveryDaysDry: 10 },
     medicine: null,
+    meter: null,
     reminder: { title: "Water the Monstera", body: "Check the soil and water if it is dry.", delayHours: 168 },
   },
 };
@@ -344,6 +350,7 @@ const vehicleScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Révision de la Corolla", body: "Pense à vérifier la date de ta prochaine révision.", delayHours: 720 },
   },
   en: {
@@ -401,6 +408,7 @@ const vehicleScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: { title: "Corolla service", body: "Remember to check when your next service is due.", delayHours: 720 },
   },
 };
@@ -458,6 +466,7 @@ const parcelScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -501,6 +510,7 @@ const parcelScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -536,6 +546,7 @@ const listScan: Record<Locale, Analysis> = {
     },
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -567,6 +578,7 @@ const listScan: Record<Locale, Analysis> = {
     },
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -617,6 +629,7 @@ const registrationScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -663,6 +676,7 @@ const registrationScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -710,6 +724,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: null,
       },
     },
     vehicle: null,
@@ -717,6 +732,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -760,6 +776,7 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: null,
       },
     },
     vehicle: null,
@@ -767,8 +784,16 @@ const mobileMoneyScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
+};
+
+// The lines of the demo till receipt (the products' generic names follow the language).
+const tillLine = (product: string, quantity: number, unit: string, unitPrice: number) => ({ product, quantity, unit, total: quantity * unitPrice });
+const tillItems = {
+  fr: [tillLine("riz", 5, "kg", 4500), tillLine("huile", 1, "L", 12000), tillLine("sucre", 1, "kg", 8100), tillLine("savon", 1, "pièce", 6000)],
+  en: [tillLine("rice", 5, "kg", 4500), tillLine("oil", 1, "L", 12000), tillLine("sugar", 1, "kg", 8100), tillLine("soap", 1, "piece", 6000)],
 };
 
 // Fictional supermarket till receipt for demo mode.
@@ -814,6 +839,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: tillItems.fr,
       },
     },
     vehicle: null,
@@ -821,6 +847,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
   en: {
@@ -864,6 +891,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
         direction: "out",
         fees: null,
         ownKind: null,
+        items: tillItems.en,
       },
     },
     vehicle: null,
@@ -871,6 +899,7 @@ const tillReceiptScan: Record<Locale, Analysis> = {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   },
 };
@@ -918,6 +947,7 @@ const received = (locale: Locale): Analysis => {
         direction: "in",
         fees: null,
         ownKind: null,
+        items: null,
       },
     },
     vehicle: null,
@@ -925,6 +955,7 @@ const received = (locale: Locale): Analysis => {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   };
 };
@@ -972,6 +1003,7 @@ const withdrawal = (locale: Locale): Analysis => {
         direction: "own",
         fees: 2600,
         ownKind: "withdrawal",
+        items: null,
       },
     },
     vehicle: null,
@@ -979,6 +1011,7 @@ const withdrawal = (locale: Locale): Analysis => {
     list: null,
     plant: null,
     medicine: null,
+    meter: null,
     reminder: null,
   };
 };
@@ -1044,6 +1077,7 @@ const prescriptionScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
   en: {
@@ -1098,6 +1132,7 @@ const prescriptionScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
 };
@@ -1148,6 +1183,7 @@ const medicineBoxScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
   en: {
@@ -1187,12 +1223,71 @@ const medicineBoxScan: Record<Locale, Analysis> = {
         },
       ],
     },
+    meter: null,
     reminder: null,
   },
 };
 
+/** The demo till receipt, with its lines (the end-to-end tests of the price history seed it). */
+export const mockTillReceipt = (locale: AiLocale): Analysis => tillReceiptScan[demoLocale(locale)];
+
 /** The demo medicine box (the end-to-end tests serve it in place of a scan), kept out of the auto rotation like the prescription. */
 export const mockMedicineBox = (locale: AiLocale): Analysis => medicineBoxScan[demoLocale(locale)];
+
+// A fictional JIRAMA electricity meter, for demo mode: its index and its number legible.
+const meterScan: Record<Locale, Analysis> = {
+  fr: {
+    category: "object",
+    title: "Compteur d'électricité JIRAMA",
+    summary: "Un compteur d'électricité. L'index se lit 12 480 kWh, numéro du compteur 04521877.",
+    confidence: 0.9,
+    tags: ["compteur", "électricité", "jirama"],
+    facts: [
+      { label: "Index", value: "12 480 kWh" },
+      { label: "N° du compteur", value: "04521877" },
+    ],
+    suggestions: [{ kind: "tip", title: "Relève chaque mois", detail: "Le même jour chaque mois, pour voir ta consommation et repérer une hausse." }],
+    questions: ["Comment lire mon compteur ?", "Comment baisser ma consommation ?"],
+    nutrition: null,
+    recipe: null,
+    diet: null,
+    document: null,
+    vehicle: null,
+    parcel: null,
+    list: null,
+    plant: null,
+    medicine: null,
+    meter: { unit: "kWh", value: 12480, number: "04521877", unreadable: null },
+    reminder: null,
+  },
+  en: {
+    category: "object",
+    title: "JIRAMA electricity meter",
+    summary: "An electricity meter. The index reads 12,480 kWh, meter number 04521877.",
+    confidence: 0.9,
+    tags: ["meter", "electricity", "jirama"],
+    facts: [
+      { label: "Index", value: "12,480 kWh" },
+      { label: "Meter number", value: "04521877" },
+    ],
+    suggestions: [{ kind: "tip", title: "Read it every month", detail: "The same day each month, to see your use and spot a rise." }],
+    questions: ["How do I read my meter?", "How can I use less?"],
+    nutrition: null,
+    recipe: null,
+    diet: null,
+    document: null,
+    vehicle: null,
+    parcel: null,
+    list: null,
+    plant: null,
+    medicine: null,
+    meter: { unit: "kWh", value: 12480, number: "04521877", unreadable: null },
+    reminder: null,
+  },
+};
+
+/** The demo meter (the end-to-end tests serve it in place of a scan), kept out of the auto rotation like the prescription. */
+export const mockMeter = (locale: AiLocale): Analysis => meterScan[demoLocale(locale)];
 
 export function mockAnalysis(mode: ScanMode, requested: AiLocale): Analysis {
   const locale = demoLocale(requested);
@@ -1260,4 +1355,68 @@ export function mockExpenseSummary(input: ExpenseSummaryRequest): ExpenseSummary
     ? ["Achète le riz et l'huile en gros au marché, une fois par mois.", "Mets de côté un petit montant dès que le salaire arrive, sur MVola ou un compte."]
     : ["Buy rice and oil in bulk at the market, once a month.", "Put a small amount aside as soon as the salary comes in, on MVola or an account."];
   return { findings, tips };
+}
+
+// ---- "Mes colis": a forwarder's tracking page (demo) -------------------------------
+// The two screenshots the owner sent: a customer's list of 4 parcels, then one
+// parcel's detail with its dated steps. Never the masked phone number.
+
+type ForwarderParcel = ForwarderReading["parcels"][number];
+
+const forwarderRow = (row: Partial<ForwarderParcel> & Pick<ForwarderParcel, "trackingNumber">): ForwarderParcel => ({
+  status: "in_transit",
+  statusLabel: null,
+  mode: "sea",
+  transport: "TC 10-10-26",
+  quantity: 1,
+  weightKg: null,
+  volumeM3: null,
+  estimatedFee: null,
+  currency: "MGA",
+  feeFinal: false,
+  shippingMark: null,
+  route: null,
+  steps: [],
+  ...row,
+});
+
+/** The demo tracking number of the detail page (also first on the list). */
+export const DEMO_FORWARDER_TRACKING = "773445294766417";
+
+export function mockForwarderList(requested: AiLocale): ForwarderReading {
+  const fr = demoLocale(requested) === "fr";
+  const inTransit = fr ? "En transit" : "In transit";
+  return {
+    forwarder: "Importation Express",
+    parcels: [
+      forwarderRow({ trackingNumber: DEMO_FORWARDER_TRACKING, statusLabel: inTransit, estimatedFee: 88652 }),
+      forwarderRow({ trackingNumber: "JT5539788263753", statusLabel: inTransit, estimatedFee: 41200 }),
+      forwarderRow({ trackingNumber: "YT2611002345678", statusLabel: inTransit, quantity: 2, estimatedFee: 125400 }),
+      forwarderRow({ trackingNumber: "SF1477889900112", status: "pickup_ready", statusLabel: fr ? "À retirer" : "Ready for pick-up", mode: "air", transport: "AV 28-10-26", estimatedFee: 63000, feeFinal: true }),
+    ],
+  };
+}
+
+export function mockForwarderDetail(requested: AiLocale): ForwarderReading {
+  const fr = demoLocale(requested) === "fr";
+  return {
+    forwarder: "Importation Express",
+    parcels: [
+      forwarderRow({
+        trackingNumber: DEMO_FORWARDER_TRACKING,
+        statusLabel: fr ? "En transit" : "In transit",
+        weightKg: 2.8,
+        volumeM3: 0.05,
+        estimatedFee: 88652,
+        shippingMark: "MAHERY",
+        route: "CHINA → MADAGASCAR",
+        steps: [
+          { label: fr ? "Origine" : "Origin", status: "shipped", at: "2026-10-09" },
+          { label: "Transit", status: "in_transit", at: "2026-10-10" },
+          { label: "Destination", status: "out_for_delivery", at: null },
+          { label: fr ? "Retrait" : "Pick-up", status: "pickup_ready", at: null },
+        ],
+      }),
+    ],
+  };
 }

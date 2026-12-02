@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment, useRef, useState, type ReactNode } from "react";
-import { Pencil, BookOpen, CalendarDays, Car, FolderLock, Store, HandCoins, HeartPulse, House, Receipt, Sprout, Wallet, WalletCards } from "lucide-react";
+import { Pencil, BookOpen, CalendarDays, CalendarRange, Car, FolderLock, Store, HandCoins, HeartPulse, House, Receipt, Sprout, Wallet, WalletCards } from "lucide-react";
 import { PlanBadge } from "@/components/PlanBadge";
 import { useHomeItems } from "@/hooks/useHomeItems";
 import { useLoans } from "@/hooks/useLoans";
@@ -175,6 +175,15 @@ export function Shortcuts({ entries }: { entries: HistoryEntry[] }) {
         <span>
           <strong>{t("expenses.pockets.title")}</strong>
           <small>{t("shortcuts.pocketsHint")}</small>
+        </span>
+      </Link>
+    ),
+    year: (
+      <Link href="/mon-annee" className={styles.shortcut} style={{ "--tone": "var(--accent-text)" } as React.CSSProperties}>
+        <CalendarRange size={18} />
+        <span>
+          <strong>{t("year.title")}</strong>
+          <small>{t("shortcuts.yearHint")}</small>
         </span>
       </Link>
     ),

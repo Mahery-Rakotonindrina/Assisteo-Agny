@@ -113,6 +113,7 @@ Ce que l'app fait déjà (coché) et ce qu'on peut y ajouter (à cocher).
 - [x] Plusieurs captures de colis d'un coup : « Un colis par photo », chaque photo analysée à part (un scan chacune) puis ajoutée à Mes colis ou mise à jour, résumé à la fin — à partir de Premium, comme « Plusieurs pages »
 - [x] Date de livraison prévue dans la liste, notification le jour J à l'heure choisie (heure de Madagascar) — réglable dans Paramètres → Notifications, notification locale sur l'appareil
 - [x] Suivi automatique sans rescanner, notification au changement de statut — fait (#169) : à partir de Premium, avec un compte, toutes les 3 h par 17TRACK ; en attente de la clé `TRACK17_API_KEY` dans Vercel
+- [x] Colis rangés par statut (En cours, À retirer, Livrés), filtre par statut en plus de Maritime / Aérien, et mise à jour depuis une capture de la page du transitaire (statut, poids, volume, estimation des frais, TC, dates, shipping mark), un ou plusieurs colis par numéro de suivi — fait (#182) : plusieurs colis d’un coup à partir de Premium ; un colis passé par un transitaire reste « En cours » jusqu’au retrait
 - [x] Fret calculé au kilo (poids × tarif du transitaire) — tarif retenu par transitaire et par mode, mer ou avion (Pro, #130)
 - [x] Envoyer le statut au client par WhatsApp — jamais le prix d’achat, les frais ni le bénéfice (Pro, #132)
 - [x] Regrouper les colis par envoi (lot, conteneur) — onglet « Envois », statut changé d’un coup (Pro, #130)
@@ -340,3 +341,12 @@ Par ordre d’intérêt. Effort : petit, moyen, important.
 - [x] Agenda en malgache : les noms des jours et des mois suivent la langue — fait (#166)
 - [x] Réglages synchronisés : une limite de taille côté serveur — fait (#167) : 1 Mo, appliquée en production
 - [x] Ma santé : le contour d’un élément ouvert par lien s’éteint aussi quand un 2e lien arrive tout de suite — fait (#168)
+
+## 23. Propositions du 2026-11-30, faites du 2026-11-30 au 2026-12-01
+
+- [x] Tour des utilisateurs fictifs sur tout ce qui est arrivé depuis le 3 novembre (Ma santé, agenda, recherche, voix, malgache…) — fait (#176) : rien à corriger dans l’app ; le tour visite aussi l’agenda, la recherche et Ma santé
+- [x] « Mon année » : le bilan de l’année à partager (image pour WhatsApp, sans les montants sauf si on les montre) — fait (#178) : pour tout le monde, bannière sur l’accueil du 1er décembre au 31 janvier
+- [x] Compteur JIRAMA : relevé de l’électricité ou de l’eau par photo ou à la main, consommation, courbe, estimation de la facture avec son prix de l’unité — fait (#177) : alerte de hausse et rappel mensuel à partir de Lite
+- [x] Historique des prix : les prix lus sur les tickets de caisse et les listes de courses, leur évolution, le prix au kilo — fait (#180) : « moins cher chez … » à partir de Lite
+- [ ] Faire relire le malgache des nouveaux écrans (Mon année, compteurs, prix) avec le reste
+- [ ] Essayer sur téléphone : un vrai compteur photographié, et un vrai ticket de caisse dans « Historique des prix »

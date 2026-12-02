@@ -6,12 +6,12 @@ import { useCallback, useSyncExternalStore } from "react";
 const listeners = new Set<() => void>();
 // Private mode (no storage): remembered until the app closes.
 const memory = new Set<string>();
-const storageKey = (key: string) => `dismissed.${key}`;
+export const dismissedStorageKey = (key: string) => `dismissed.${key}`;
 
 function read(key: string) {
   if (memory.has(key)) return true;
   try {
-    return localStorage.getItem(storageKey(key)) === "1";
+    return localStorage.getItem(dismissedStorageKey(key)) === "1";
   } catch {
     return false;
   }
@@ -34,7 +34,7 @@ export function useDismissed(key: string) {
   const dismiss = useCallback(() => {
     memory.add(key);
     try {
-      localStorage.setItem(storageKey(key), "1");
+      localStorage.setItem(dismissedStorageKey(key), "1");
     } catch {
       // Kept in memory only.
     }
@@ -43,7 +43,7 @@ export function useDismissed(key: string) {
   const restore = useCallback(() => {
     memory.delete(key);
     try {
-      localStorage.removeItem(storageKey(key));
+      localStorage.removeItem(dismissedStorageKey(key));
     } catch {
       // Nothing was stored.
     }

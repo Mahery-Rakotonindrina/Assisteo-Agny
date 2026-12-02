@@ -684,6 +684,28 @@ $bar-height: calc(var(--safe-top) + 3.95rem);
   color: var(--text-muted);
 }
 
+// A forwarder's page: update "Mes colis" from it (one more scan, said under the button).
+.forwarderOffer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+
+  small {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  // A long label wraps on a narrow phone.
+  button {
+    max-width: 100%;
+    padding-block: 0.45rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
+
 // A list read on the photo (before it is kept in "Mes listes").
 .readList {
   display: flex;

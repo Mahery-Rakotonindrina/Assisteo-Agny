@@ -1,0 +1,172 @@
+@use "../../styles/mixins" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+
+  @include desktop {
+    align-items: center;
+  }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  // The visible part of the screen while a keyboard is open (hooks/useSheetKeyboard.ts).
+  max-height: calc(var(--viewport-height, 100dvh) * 0.92);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  // Short content: the bottom padding stays on the sheet, above the safe area.
+  padding: 1rem 1.25rem calc(1rem + var(--safe-bottom));
+  border-radius: 28px 28px 0 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+
+  @include desktop {
+    border-radius: 28px;
+  }
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+
+  h2 {
+    @include display(1.5rem);
+  }
+}
+
+.close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  color: var(--text-muted);
+}
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.cost {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+
+  > * {
+    flex: 1 1 10rem;
+  }
+}
+
+.spin {
+  flex: none;
+  animation: forwarder-spin 1s linear infinite;
+}
+
+@keyframes forwarder-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  h3 {
+    @include eyebrow;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow-wrap: break-word;
+  }
+
+  small {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+    accent-color: var(--accent-mark);
+  }
+
+  > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+}
+
+.locked {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  padding-top: 0.5rem;
+  background: linear-gradient(to top, var(--bg-elevated) 70%, transparent);
+}

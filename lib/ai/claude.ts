@@ -3,6 +3,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { AnalysisError } from "./errors";
 import {
   askSystemPrompt,
+  buildForwarderPrompt,
   buildLoanScanPrompt,
   buildObjectAdPrompt,
   buildStatementPrompt,
@@ -12,6 +13,7 @@ import {
   buildPlantDiagnosisPrompt,
   PLANT_DIAGNOSIS_SYSTEM_PROMPT,
   isReadTask,
+  FORWARDER_SYSTEM_PROMPT,
   LOAN_SCAN_SYSTEM_PROMPT,
   OBJECT_AD_SYSTEM_PROMPT,
   STATEMENT_SYSTEM_PROMPT,
@@ -25,6 +27,7 @@ import {
   type PlantDiagnosis,
   type PlantDiagnosisRequest,
   imagesOf,
+  ForwarderReadingSchema,
   LoanReadingSchema,
   ObjectAdSchema,
   StatementSchema,
@@ -33,6 +36,8 @@ import {
   type AskRequest,
   type ExpenseSummary,
   type ExpenseSummaryRequest,
+  type ForwarderReading,
+  type ForwarderScanRequest,
   type LoanReading,
   type LoanScanRequest,
   type ObjectAd,
@@ -240,6 +245,37 @@ export async function readLoanWithClaude(input: LoanScanRequest, signal?: AbortS
   }
   if (response.stop_reason === "refusal") {
     throw new AnalysisError("refused", 422, response.stop_details?.explanation ?? "The model declined this document.");
+  }
+  if (response.stop_reason === "max_tokens" || !response.parsed_output) {
+    throw new AnalysisError("upstream_error", 502, `Unusable model output (stop_reason: ${response.stop_reason}).`);
+  }
+  return { reading: response.parsed_output, model: response.model, usage: claudeUsage(response.usage) };
+}
+
+/** "Mes colis": a forwarder's tracking page read from its screenshot (low effort: a reading task). */
+export async function readForwarderWithClaude(input: ForwarderScanRequest, signal?: AbortSignal): Promise<{ reading: ForwarderReading; model: string; usage?: AiUsage }> {
+  const model = CLAUDE_MODEL;
+  let response;
+  try {
+    response = await getClient().beta.messages.parse(
+      {
+        model,
+        max_tokens: 4000,
+        ...(supportsFallbacks(model) && { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }),
+        output_config: {
+          ...(supportsEffort(model) && { effort: "low" as const }),
+          format: betaZodOutputFormat(ForwarderReadingSchema),
+        },
+        system: [{ type: "text", text: FORWARDER_SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
+        messages: [{ role: "user", content: [imageBlock(input), { type: "text", text: buildForwarderPrompt(input.locale) }] }],
+      },
+      { signal },
+    );
+  } catch (error) {
+    throw toAnalysisError(error, model);
+  }
+  if (response.stop_reason === "refusal") {
+    throw new AnalysisError("refused", 422, response.stop_details?.explanation ?? "The model declined this page.");
   }
   if (response.stop_reason === "max_tokens" || !response.parsed_output) {
     throw new AnalysisError("upstream_error", 502, `Unusable model output (stop_reason: ${response.stop_reason}).`);

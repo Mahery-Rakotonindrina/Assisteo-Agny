@@ -2,7 +2,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { motion } from "motion/react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, BookOpen, Car, FolderLock, HandCoins, HeartPulse, History, House, ListChecks, Package, Search, Sprout, Wallet, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, Car, FolderLock, Gauge, HandCoins, HeartPulse, History, House, ListChecks, Package, Search, Sprout, TrendingUp, Wallet, X, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { useExpenseLabels } from "@/hooks/useExpenseLabels";
 import { useExpenseSources } from "@/hooks/useExpenseSources";
@@ -15,6 +15,7 @@ import { useLists, useSharedLists } from "@/hooks/useLists";
 import { useNow } from "@/hooks/useNow";
 import { useParcels } from "@/hooks/useParcels";
 import { usePlan } from "@/hooks/usePlan";
+import { useMeters } from "@/hooks/useMeters";
 import { usePlants } from "@/hooks/usePlants";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useVehicles } from "@/hooks/useVehicles";
@@ -27,7 +28,9 @@ import {
   healthItems,
   homeItems,
   listItems,
+  priceItems,
   loanItems,
+  meterItems,
   MIN_QUERY,
   normalize,
   parcelItems,
@@ -42,6 +45,7 @@ import {
   type Segment,
 } from "@/lib/globalSearch";
 import { rise, stagger } from "@/lib/motion";
+import { productsFrom } from "@/lib/priceHistory";
 import { recentSearches } from "@/services/recentSearches";
 import { useSettings } from "@/lib/settings/SettingsProvider";
 import styles from "@/styles/Search.module.scss";
@@ -51,11 +55,13 @@ const icons: Record<SearchDomain, LucideIcon> = {
   papers: FolderLock,
   parcels: Package,
   lists: ListChecks,
+  prices: TrendingUp,
   expenses: Wallet,
   loans: HandCoins,
   health: HeartPulse,
   garage: Car,
   plants: Sprout,
+  meters: Gauge,
   home: House,
 };
 
@@ -75,6 +81,7 @@ export default function SearchPage() {
   const { loans } = useLoans();
   const { vehicles } = useVehicles();
   const { plants } = usePlants();
+  const { records: meterRecords } = useMeters();
   const { items: things } = useHomeItems();
   const { spends } = useHealthSpending();
   const { records } = useExpenses();
@@ -127,14 +134,16 @@ export default function SearchPage() {
       { domain: "papers", items: scans.papers },
       { domain: "parcels", items: parcelItems(parcels, date) },
       { domain: "lists", items: listItems([...personalLists, ...sharedLists], date) },
+      { domain: "prices", items: priceItems(productsFrom(entries, personalLists), { ...date, money: (amount) => formatAriary(amount, locale) }) },
       { domain: "loans", items: canLoans ? loanItems(loans, date) : [] },
       { domain: "health", items: health },
       { domain: "garage", items: canGarage ? garageItems(vehicles, date) : [] },
       { domain: "plants", items: canPlants ? plantItems(plants, date) : [] },
+      { domain: "meters", items: meterItems(meterRecords, date, (utility) => t(`meters.utilities.${utility}`)) },
       { domain: "home", items: canHome ? homeItems(things, date) : [] },
     ];
     return all;
-  }, [entries, parcels, personalLists, sharedLists, loans, vehicles, plants, things, spends, settings.appointments, settings.healthProfiles, settings.vaccines, settings.pharmacy, date, canLoans, canGarage, canPlants, canHome, personName, t]);
+  }, [locale, entries, parcels, personalLists, sharedLists, loans, vehicles, plants, meterRecords, things, spends, settings.appointments, settings.healthProfiles, settings.vaccines, settings.pharmacy, date, canLoans, canGarage, canPlants, canHome, personName, t]);
 
   const results = useMemo<DomainResult[]>(() => {
     if (normalize(asked).length < MIN_QUERY) return [];

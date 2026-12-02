@@ -1,4 +1,6 @@
 import { expect, type Page, type Request, type Route } from "@playwright/test";
+import { dismissedStorageKey } from "@/hooks/useDismissed";
+import { yearBannerKey } from "@/lib/yearReview";
 
 /**
  * "Mes poches", the first time (a plan with "Mes dépenses"): cash with what
@@ -21,6 +23,23 @@ export async function setUpPockets(page: Page, { cash, mvola }: { cash: string; 
 /** The pockets under "Il te reste", one line each ("Espèces 45 000 Ar"), in their order. */
 export async function expectPockets(page: Page, rows: string[]) {
   await expect(page.getByTestId("pockets-row")).toHaveText(rows.map((row) => new RegExp(`^${row.replace(/ /g, "\\s")}$`)));
+}
+
+/** The key the home banner "Mon année" is closed by (the one its close button writes). */
+const yearBannerStorageKey = (year: number) => dismissedStorageKey(yearBannerKey(year));
+
+/** Closes the "Mon année" banner for these years, before the page loads. */
+export async function closeYearBanner(page: Page, years: number[]) {
+  await page.addInitScript((keys) => keys.forEach((key) => localStorage.setItem(key, "1")), years.map(yearBannerStorageKey));
+}
+
+/** Shows the banner again for these years (once per test: a reload keeps what the person did since). */
+export async function openYearBanner(page: Page, years: number[]) {
+  await page.addInitScript((keys) => {
+    if (sessionStorage.getItem("year-banner-opened")) return;
+    sessionStorage.setItem("year-banner-opened", "1");
+    keys.forEach((key) => localStorage.removeItem(key));
+  }, years.map(yearBannerStorageKey));
 }
 
 /** Starts the app as a returning French user (onboarding done) unless told otherwise. */
@@ -53,6 +72,9 @@ export async function prepare(page: Page, { onboardingDone = true } = {}) {
   // unroute() must be given the function that was registered.
   page.unroute = ((url: Parameters<Page["route"]>[0], handler?: unknown) =>
     unroute(url, handler ? (wrapped.get(handler) ?? handler) : handler)) as unknown as Page["unroute"];
+  // The banner of the year review shows from 1 December: closed, so it never gets in the way of the other tests.
+  const year = new Date().getFullYear();
+  await closeYearBanner(page, [year - 1, year, year + 1]);
   await page.addInitScript((done) => {
     if (!localStorage.getItem("CapacitorStorage.settings.v1")) {
       localStorage.setItem(

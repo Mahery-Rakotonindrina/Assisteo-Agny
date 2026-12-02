@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown, ArrowUp, BookOpen, CalendarDays, Car, FolderLock, HandCoins, HeartPulse, House, Receipt, RotateCcw, Sprout, Store, Wallet, WalletCards, X } from "lucide-react";
+import { ArrowDown, ArrowUp, BookOpen, CalendarDays, CalendarRange, Car, FolderLock, HandCoins, HeartPulse, House, Receipt, RotateCcw, Sprout, Store, Wallet, WalletCards, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Toggle } from "@/components/Toggle";
@@ -30,6 +30,7 @@ const meta: Record<HomeShortcutKey, { title: string; Icon: LucideIcon }> = {
   expenses: { title: "expenses.title", Icon: Wallet },
   pockets: { title: "expenses.pockets.title", Icon: WalletCards },
   loans: { title: "loans.title", Icon: HandCoins },
+  year: { title: "year.title", Icon: CalendarRange },
 };
 
 type Props = { open: boolean; onClose: () => void; entries: HistoryEntry[] };

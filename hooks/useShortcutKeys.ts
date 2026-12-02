@@ -5,6 +5,7 @@ import { usePlan } from "@/hooks/usePlan";
 import { useNow } from "@/hooks/useNow";
 import { listBills } from "@/lib/bills";
 import { availableShortcuts } from "@/lib/homeShortcuts";
+import { isYearSeason } from "@/lib/yearReview";
 import type { HistoryEntry } from "@/types/history";
 
 /** The home shortcuts this plan and these data allow today, in the default order. */
@@ -16,5 +17,5 @@ export function useShortcutKeys(entries: HistoryEntry[]) {
   const keptExpenses = useKeptExpenses(!has("expenses"));
   const keptLoans = useKeptLoans(!has("loans"));
   const hasBills = listBills(entries, now).length > 0;
-  return availableShortcuts({ has, hasBills, inHousehold, keptExpenses, keptLoans });
+  return availableShortcuts({ has, hasBills, inHousehold, keptExpenses, keptLoans, inSeason: isYearSeason(now) });
 }

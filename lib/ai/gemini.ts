@@ -1,9 +1,11 @@
 import { ApiError, createPartFromBase64, FinishReason, GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 import type { AiUsage, EngineOptions } from "./claude";
+import { reportError } from "@/lib/server/reportError";
 import { AnalysisError } from "./errors";
 import {
   askSystemPrompt,
+  buildForwarderPrompt,
   buildLoanScanPrompt,
   buildObjectAdPrompt,
   buildStatementPrompt,
@@ -13,6 +15,7 @@ import {
   buildPlantDiagnosisPrompt,
   PLANT_DIAGNOSIS_SYSTEM_PROMPT,
   isReadTask,
+  FORWARDER_SYSTEM_PROMPT,
   LOAN_SCAN_SYSTEM_PROMPT,
   OBJECT_AD_SYSTEM_PROMPT,
   STATEMENT_SYSTEM_PROMPT,
@@ -26,8 +29,11 @@ import {
   type PlantDiagnosis,
   type PlantDiagnosisRequest,
   imagesOf,
+  ForwarderReadingSchema,
   LoanReadingSchema,
   ObjectAdSchema,
+  type ForwarderReading,
+  type ForwarderScanRequest,
   StatementSchema,
   type Analysis,
   type AnalyzeRequest,
@@ -58,9 +64,19 @@ const ATTEMPT_TIMEOUT_MS = 30_000;
 // A Pro model thinks longer; the route allows 60 s in all.
 const DEEP_TIMEOUT_MS = 55_000;
 
-/** Overloaded, rate-limited, missing or stuck: worth trying the next model. */
-function canFallBack(error: unknown, signal?: AbortSignal) {
+/** A 400 because the model refuses the response schema ("too many states", a constraint): another model may take it. Any other 400 (bad image, bad request) is not. */
+export function isSchemaRefusal(error: unknown) {
+  return error instanceof ApiError && error.status === 400 && /too many states|schema|constraint/i.test(error.message);
+}
+
+/** Overloaded, rate-limited, missing, stuck or refusing the schema: worth trying the next model. */
+export function canFallBack(error: unknown, signal?: AbortSignal) {
   if (signal?.aborted) return false;
+  if (isSchemaRefusal(error)) {
+    // Seen in Sentry: a model that refuses the schema is a fault of ours. Nothing of the user's in it.
+    void reportError(new Error("Gemini refused the response schema"), { route: "gemini", kind: "schema_refused" });
+    return true;
+  }
   if (error instanceof ApiError) return FALLBACK_STATUSES.has(error.status);
   const name = error instanceof Error ? error.name : "";
   const message = error instanceof Error ? error.message : "";
@@ -74,6 +90,7 @@ const loanJsonSchema = { ...z.toJSONSchema(LoanReadingSchema), $schema: undefine
 const plantJsonSchema = { ...z.toJSONSchema(PlantDiagnosisSchema), $schema: undefined };
 const statementJsonSchema = { ...z.toJSONSchema(StatementSchema), $schema: undefined };
 const adJsonSchema = { ...z.toJSONSchema(ObjectAdSchema), $schema: undefined };
+const forwarderJsonSchema = { ...z.toJSONSchema(ForwarderReadingSchema), $schema: undefined };
 
 const blockedReasons = new Set<FinishReason | undefined>([
   FinishReason.SAFETY,
@@ -342,6 +359,40 @@ export async function readLoanWithGemini(input: LoanScanRequest, signal?: AbortS
         throw new AnalysisError("refused", 422, "Gemini blocked this document.");
       }
       const parsed = LoanReadingSchema.safeParse(safeJson(response.text));
+      if (!parsed.success) throw new AnalysisError("upstream_error", 502, `Unusable Gemini reading (finishReason: ${finish}).`);
+      return { reading: parsed.data, model: response.modelVersion ?? candidate, usage: geminiUsage(response.usageMetadata) };
+    } catch (error) {
+      lastError = error;
+      if (!canFallBack(error, signal)) break;
+    }
+  }
+  throw toAnalysisError(lastError);
+}
+
+/** "Mes colis": a forwarder's tracking page read from its screenshot, on Flash first, then Flash-Lite. */
+export async function readForwarderWithGemini(input: ForwarderScanRequest, signal?: AbortSignal): Promise<{ reading: ForwarderReading; model: string; usage?: AiUsage }> {
+  const client = getClient();
+  const chain = [...new Set([GEMINI_MODEL, FALLBACK_MODEL])];
+  let lastError: unknown;
+  for (const candidate of chain) {
+    try {
+      const response = await client.models.generateContent({
+        model: candidate,
+        contents: [createPartFromBase64(input.image, input.mediaType), buildForwarderPrompt(input.locale)],
+        config: {
+          systemInstruction: FORWARDER_SYSTEM_PROMPT,
+          responseMimeType: "application/json",
+          responseJsonSchema: forwarderJsonSchema,
+          abortSignal: signal,
+          httpOptions: { timeout: ATTEMPT_TIMEOUT_MS },
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        },
+      });
+      const finish = response.candidates?.[0]?.finishReason;
+      if (response.promptFeedback?.blockReason || blockedReasons.has(finish)) {
+        throw new AnalysisError("refused", 422, "Gemini blocked this page.");
+      }
+      const parsed = ForwarderReadingSchema.safeParse(safeJson(response.text));
       if (!parsed.success) throw new AnalysisError("upstream_error", 502, `Unusable Gemini reading (finishReason: ${finish}).`);
       return { reading: parsed.data, model: response.modelVersion ?? candidate, usage: geminiUsage(response.usageMetadata) };
     } catch (error) {

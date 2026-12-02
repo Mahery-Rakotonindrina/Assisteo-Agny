@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { locales } from "@/i18n.config";
 import { expenseCategories, incomeKinds } from "@/lib/expenses";
+import { meterUnits } from "@/lib/meters";
 
 // No eval-based fast paths: the web CSP forbids eval, and Zod's probe for it
 // would otherwise log a violation on every page.
@@ -211,6 +212,17 @@ export const AnalysisSchema = z.object({
             .describe(
               "Only when direction is own: withdrawal when cash was taken out of the Mobile Money or bank account (\"Retrait\", at an agent or a counter), deposit when cash was put on it (\"Dépôt\"), transfer when it went from one of the user's accounts to another (Mobile Money to bank, one operator to another); null otherwise or if unclear.",
             ),
+          items: z
+            .array(
+              z.object({
+                product: z.string().describe("Short generic name in the user's language, lower case (rice, oil, sugar…)."),
+                quantity: z.number().nullable().describe("Quantity bought, or null."),
+                unit: z.string().nullable().describe("kg, g, L, cl, piece, kapoaka…, or null."),
+                total: z.number().nullable().describe("The line's price as printed."),
+              }),
+            )
+            .nullable()
+            .describe("The lines of a till receipt or shop invoice, in order; null otherwise."),
         })
         .nullable()
         .describe("Only for proof of a payment already made: a till receipt, a shop invoice or a Mobile Money (MVola, Orange Money, Airtel Money) confirmation, SMS or screen; null otherwise."),
@@ -277,6 +289,11 @@ export const AnalysisSchema = z.object({
         .describe(
           "How it travels to Madagascar when the screen or label says so: sea for sea freight (SEA, 海运, maritime, bateau, conteneur), air for air freight (NORMAL, AIR, 空运, aérien, avion); null if not shown.",
         ),
+      // Optional: older scans and a model that leaves it out simply offer nothing more.
+      forwarderPage: z
+        .boolean()
+        .optional()
+        .describe("True when the screen is a freight forwarder's tracking page (Maritime or Aérien, shipping mark, TC…) or lists several parcels with their own tracking numbers."),
     })
     .nullable()
     .describe("Only for parcels (order, shipping or tracking screens and shipping labels), null otherwise."),
@@ -339,6 +356,20 @@ export const AnalysisSchema = z.object({
     })
     .nullable()
     .describe("Only for a medical prescription (ordonnance) or a medicine box, blister or leaflet; null otherwise."),
+  // Missing from a provider's answer (a personal key, an OpenAI-compatible one): no meter read, the scan still valid.
+  meter: z
+    .object({
+      unit: z.enum(meterUnits).describe("kWh for an electricity meter, m3 for a water meter."),
+      value: z
+        .number()
+        .nullable()
+        .describe("The index shown, as a plain number in the meter's unit: the whole kWh or m3 of the black or white digits, read left to right; ignore the red digits or the last drum in red (fractions). null when a digit cannot be read with certainty: never guess one."),
+      number: z.string().nullable().describe("The meter's serial number printed on it (N°, No, S/N), exactly as written; null if not visible."),
+      unreadable: z.string().nullable().describe("What could not be read with certainty (a blurred or rolling digit, glare), in the user's language; null when everything is legible."),
+    })
+    .nullable()
+    .default(null)
+    .describe("Only for a photo of an electricity or water meter (compteur JIRAMA, Cash Power index); null otherwise."),
   reminder: z
     .object({
       title: z.string(),
@@ -371,6 +402,7 @@ export function normalizeStoredAnalysis(raw: unknown): unknown {
     vehicle: null,
     list: null,
     plant: null,
+    meter: null,
     ...analysis,
     document: document
       ? {
@@ -381,8 +413,8 @@ export function normalizeStoredAnalysis(raw: unknown): unknown {
           registration: null,
           receipt: null,
           ...document,
-          // Read before the direction, the fees and the kind of own move existed: money paid, no fees apart.
-          ...(document.receipt ? { receipt: { direction: null, fees: null, ownKind: null, ...(document.receipt as Record<string, unknown>) } } : {}),
+          // Read before the direction, the fees, the kind of own move and the lines existed: money paid, no fees apart, no lines.
+          ...(document.receipt ? { receipt: { direction: null, fees: null, ownKind: null, items: null, ...(document.receipt as Record<string, unknown>) } } : {}),
         }
       : null,
     parcel: analysis.parcel ? { shippingMode: null, ...(analysis.parcel as Record<string, unknown>) } : null,
@@ -647,6 +679,62 @@ export type LoanScanResponse = {
   model: string;
   demo: boolean;
   /** Scans used this month against the plan's (server's key). */
+  quota?: TrialState;
+};
+
+// ---- "Mes colis": a freight forwarder's tracking page read by the AI ----------
+// Kept apart from the scan's schema (Gemini refuses a schema with too many
+// states): a list of parcels, or one parcel with its dated steps. Never the
+// customer's phone number. The photo is read and forgotten.
+
+export const ForwarderScanRequestSchema = z.strictObject({
+  image: z.string().min(1).max(MAX_IMAGE_BASE64_LENGTH),
+  mediaType: z.enum(imageMediaTypes),
+  locale: z.enum(locales),
+});
+export type ForwarderScanRequest = z.infer<typeof ForwarderScanRequestSchema>;
+
+export const ForwarderReadingSchema = z.object({
+  forwarder: z.string().nullable().describe("The forwarder's name as shown (e.g. Importation Express), or null."),
+  parcels: z
+    .array(
+      z.object({
+        trackingNumber: z.string().describe("The parcel's tracking number, exactly as shown."),
+        status: z.enum(parcelStatuses).nullable().describe("The parcel's current status as shown on the page (its badge or 'Statut'), never a step to come or to confirm: in_transit while on its way, pickup_ready when it can be collected now, delivered once collected; null if not shown."),
+        statusLabel: z.string().nullable().describe("The status as shown, in the user's language, e.g. 'En transit'; null if not shown."),
+        mode: z.enum(shippingModes).nullable().describe("sea for Maritime / SEA / bateau, air for Aérien / NORMAL / avion; null if not shown."),
+        transport: z.string().nullable().describe("The transport or container reference, e.g. 'TC 10-10-26'; null if not shown."),
+        quantity: z.number().nullable().describe("Number of packages (Qté), or null."),
+        weightKg: z.number().nullable().describe("Weight in kilograms, or null."),
+        volumeM3: z.number().nullable().describe("Volume in cubic metres, or null."),
+        estimatedFee: z.number().nullable().describe("The amount to pay the forwarder for this parcel (estimate or final), as a number without spaces; null if not shown."),
+        currency: z.string().nullable().describe("The fee's currency code, e.g. MGA for Ar or ariary; null if not shown."),
+        feeFinal: z.boolean().nullable().describe("True when the fee is the final amount to pay, false when it is an estimate (Estimation, provisoire); null if no fee."),
+        shippingMark: z.string().nullable().describe("The shipping mark (the customer's code or name), or null."),
+        route: z.string().nullable().describe("The route, e.g. 'CHINA → MADAGASCAR', or null."),
+        steps: z
+          .array(
+            z.object({
+              label: z.string().describe("The step's name as shown, in the user's language, e.g. 'Origine', 'Transit'."),
+              status: z.enum(parcelStatuses).describe("The step as a normalised status: shipped for the origin, in_transit for transit, out_for_delivery for the destination, pickup_ready or delivered for the pick-up."),
+              at: day.nullable().describe("The step's date as YYYY-MM-DD; null when it has none yet (to come, to confirm)."),
+            }),
+          )
+          .describe("The dated steps on a parcel's detail page, oldest first; empty on a list."),
+      }),
+    )
+    .describe("Every parcel shown, in the order of the page; empty when the page shows no parcel."),
+});
+export type ForwarderReading = z.infer<typeof ForwarderReadingSchema>;
+export type ForwarderRow = ForwarderReading["parcels"][number];
+
+export type ForwarderScanResponse = {
+  reading: ForwarderReading;
+  model: string;
+  demo: boolean;
+  /** Several parcels on the page but not in the plan: only the first was kept (multiPage). */
+  truncated?: boolean;
+  /** Scans used this month against the plan's, or the free trial's. */
   quota?: TrialState;
 };
 

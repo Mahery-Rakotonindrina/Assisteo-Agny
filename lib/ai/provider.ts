@@ -1,6 +1,6 @@
 import type { IncomingHttpHeaders } from "node:http";
-import { analyzeWithClaude, askWithClaude, CLAUDE_MODEL, diagnosePlantWithClaude, listClaudeModels, readLoanWithClaude, readStatementWithClaude, summarizeWithClaude, verifyClaudeKey, writeAdWithClaude, type AiUsage, type EngineOptions } from "./claude";
-import { analyzeWithGemini, askWithGemini, diagnosePlantWithGemini, GEMINI_DEEP_MODEL, GEMINI_MODEL, listGeminiModels, readLoanWithGemini, readStatementWithGemini, summarizeWithGemini, verifyGeminiKey, writeAdWithGemini } from "./gemini";
+import { analyzeWithClaude, askWithClaude, CLAUDE_MODEL, diagnosePlantWithClaude, listClaudeModels, readForwarderWithClaude, readLoanWithClaude, readStatementWithClaude, summarizeWithClaude, verifyClaudeKey, writeAdWithClaude, type AiUsage, type EngineOptions } from "./claude";
+import { analyzeWithGemini, askWithGemini, diagnosePlantWithGemini, GEMINI_DEEP_MODEL, GEMINI_MODEL, listGeminiModels, readForwarderWithGemini, readLoanWithGemini, readStatementWithGemini, summarizeWithGemini, verifyGeminiKey, writeAdWithGemini } from "./gemini";
 import { analyzeWithOpenAICompatible, askWithOpenAICompatible, listOpenAICompatibleModels, verifyOpenAICompatibleKey } from "./openaiCompatible";
 import {
   AiOverrideSchema,
@@ -13,6 +13,7 @@ import {
   type ExpenseSummaryRequest,
   type ListModelsRequest,
   type PlantDiagnosisRequest,
+  type ForwarderScanRequest,
   type LoanScanRequest,
   type ObjectAdRequest,
   type StatementRequest,
@@ -133,6 +134,13 @@ export function readLoanDocument(input: LoanScanRequest, signal?: AbortSignal) {
   if (activeProvider === "claude") return readLoanWithClaude(input, signal);
   if (activeProvider === "gemini") return readLoanWithGemini(input, signal);
   throw new Error("readLoanDocument called in demo mode.");
+}
+
+/** "Mes colis": a forwarder's tracking page read, always on the server's engine (never an own key). */
+export function readForwarderPage(input: ForwarderScanRequest, signal?: AbortSignal) {
+  if (activeProvider === "claude") return readForwarderWithClaude(input, signal);
+  if (activeProvider === "gemini") return readForwarderWithGemini(input, signal);
+  throw new Error("readForwarderPage called in demo mode.");
 }
 
 /** Selling an object: the classified ad, always on the server's engine (never an own key). */

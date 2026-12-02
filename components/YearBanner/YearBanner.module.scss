@@ -1,0 +1,49 @@
+@use "../../styles/mixins" as *;
+
+.banner {
+  @include card;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.7rem 0.6rem 0.7rem 0.9rem;
+  background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--card);
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+
+  svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--accent-text);
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font-size: 0.95rem;
+  }
+
+  small {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  em {
+    color: var(--accent-text);
+    font-size: 0.88rem;
+    font-style: normal;
+    font-weight: 600;
+  }
+}
