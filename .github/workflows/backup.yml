@@ -4,7 +4,7 @@ name: Database backup
 # parcels, lists, vehicles, home items, expenses, loans and the links shared to borrowers, plants, the shop, the meters, households
 # and their members, codes, shared expenses and loans, subscriptions, features offered for a while and family seats), then a restore test: the file is restored
 # into a throwaway Postgres and every row must read back identical. If the
-# test fails, an issue mentions the owner.
+# test fails, an issue mentions the owner; it closes itself once a backup passes.
 # Needs the repository secrets POSTGRES_URL_NON_POOLING and BACKUP_PASSPHRASE
 # (docs/backups.md). The file is encrypted: the passphrase never leaves the
 # secrets, so the artifact is safe to keep even on a public repository.
@@ -46,11 +46,21 @@ jobs:
       # production database URL and the passphrase, and anyone able to push to
       # develop would otherwise run code of their choice with them. The cost: a
       # migration pasted into production before its feature reaches master is
-      # not in the backup yet (the restore test then names the missing table
-      # and opens the issue): merge develop into master to settle it.
+      # saved, but master's code can't restore it yet: the restore test only
+      # checks it once develop is merged into master.
       - uses: actions/checkout@v7
         if: steps.check.outputs.run == 'true'
         with:
+          persist-credentials: false
+
+      # develop's migrations, read as text and never run: the restore test tells
+      # a migration only waiting for master from a real problem.
+      - uses: actions/checkout@v7
+        if: steps.check.outputs.run == 'true'
+        with:
+          ref: develop
+          path: develop
+          sparse-checkout: supabase/migrations
           persist-credentials: false
 
       - uses: actions/setup-node@v7
@@ -82,6 +92,7 @@ jobs:
         env:
           CHECK_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable
           BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          PENDING_MIGRATIONS_DIR: develop/supabase/migrations
         run: node scripts/db-restore-check.mjs backups/*.agny
 
       - name: Alert the owner
@@ -98,5 +109,22 @@ jobs:
             "" \
             "Détails (sans données personnelles) : $RUN_URL" \
             "" \
-            "Tant que ce n'est pas réglé, la dernière sauvegarde utilisable est peut-être plus ancienne. Relance le workflow « Database backup » une fois corrigé, puis ferme ce ticket.")
-          gh issue create --label backup-failed --title "🔴 Sauvegarde de la base en échec" --body "$body"
+            "Tant que ce n'est pas réglé, la dernière sauvegarde utilisable est peut-être plus ancienne. Relance le workflow « Database backup » une fois corrigé : ce ticket se ferme tout seul quand une sauvegarde passe.")
+          # One ticket at a time: a new failure is added to the one still open.
+          open=$(gh issue list --label backup-failed --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --label backup-failed --title "🔴 Sauvegarde de la base en échec" --body "$body"
+          fi
+
+      - name: Close the alerts
+        if: success() && steps.check.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for number in $(gh issue list --label backup-failed --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "La sauvegarde est repassée, restauration testée : $RUN_URL"
+          done
