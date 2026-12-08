@@ -1870,7 +1870,12 @@
     "estimated": "Total estimé",
     "spent": "Dépensé",
     "unpriced": "{count} article(s) sans prix",
-    "shareTotal": "Total estimé : {total}"
+    "shareTotal": "Total estimé : {total}",
+    "estimateItem": "≈ {price}",
+    "estimateTotal": "Estimation : ≈ {total} pour {known} articles sur {count}",
+    "estimateMissing": "{count} article(s) sans prix connu, pas comptés.",
+    "cheapestShop": "Le moins cher : {shop}, ≈ {cost} pour {items} articles sur {of}, soit environ {save} de moins.",
+    "cheapestLocked": "Voir le magasin le moins cher pour ta liste est compris dans l’offre {plan}."
   },
   "pages": {
     "start": "Plusieurs pages",
