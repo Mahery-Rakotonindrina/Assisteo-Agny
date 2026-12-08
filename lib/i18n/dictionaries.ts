@@ -1,18 +1,21 @@
-import en from "@/locales/en.json";
 import fr from "@/locales/fr.json";
 import type { Locale } from "@/i18n.config";
 
 export type Dictionary = typeof fr;
 
-// French and English are in the app's first load. Malagasy (a plan feature,
-// ~245 KB) is a separate chunk, fetched only when the language is `mg`: the
-// French shows until it is there, and stays if it cannot be loaded.
-const loaded: Partial<Record<Locale, Dictionary>> = { en, fr };
-const loaders: Partial<Record<Locale, () => Promise<Dictionary>>> = { mg: () => import("@/locales/mg.json").then((module) => module.default) };
+// Only French (the default, and the static HTML) is in the app's first load:
+// every other language (~230 KB each, ~60 KB over the network) is a separate
+// chunk, fetched only when it is chosen. The French shows until it is there,
+// and stays if it cannot be loaded.
+const loaded: Partial<Record<Locale, Dictionary>> = { fr };
+const loaders: Partial<Record<Locale, () => Promise<Dictionary>>> = {
+  en: () => import("@/locales/en.json").then((module) => module.default),
+  mg: () => import("@/locales/mg.json").then((module) => module.default),
+};
 const loading = new Set<Locale>();
 const listeners = new Set<() => void>();
 
-/** The dictionary of a language when it is loaded (French and English always are). */
+/** The dictionary of a language when it is loaded (French always is). */
 export const loadedDictionary = (locale: Locale): Dictionary | undefined => loaded[locale];
 
 export function subscribeDictionaries(listener: () => void) {
