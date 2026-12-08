@@ -14,6 +14,7 @@ import { PagesTray } from "@/components/PagesTray";
 import { PendingScans } from "@/components/PendingScans";
 import { Shortcuts } from "@/components/Shortcuts";
 import { WeekCard } from "@/components/WeekCard";
+import { WhatsNewCard } from "@/components/WhatsNew";
 import { YearBanner } from "@/components/YearBanner";
 import { PlanBadge } from "@/components/PlanBadge";
 import { PlanNotice } from "@/components/PlanWelcome";
@@ -310,6 +311,9 @@ export default function ScanPage() {
 
             {/* 1 December to 31 January: the review of the year. */}
             <YearBanner />
+
+            {/* What arrived since the last visit, once (never to a newcomer): under the year banner, both small. */}
+            <WhatsNewCard ready={!historyLoading} hasData={entries.length > 0} />
 
             {!historyLoading && recent.length === 0 && (
               <motion.section variants={rise} className={styles.recent}>

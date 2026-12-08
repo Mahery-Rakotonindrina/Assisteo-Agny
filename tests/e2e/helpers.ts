@@ -1,6 +1,8 @@
 import { expect, type Page, type Request, type Route } from "@playwright/test";
 import { dismissedStorageKey } from "@/hooks/useDismissed";
+import { whatsNew } from "@/lib/whatsNew";
 import { yearBannerKey } from "@/lib/yearReview";
+import { WHATS_NEW_STORAGE_KEY } from "@/services/whatsNewSeen";
 
 /**
  * "Mes poches", the first time (a plan with "Mes dépenses"): cash with what
@@ -75,6 +77,15 @@ export async function prepare(page: Page, { onboardingDone = true } = {}) {
   // The banner of the year review shows from 1 December: closed, so it never gets in the way of the other tests.
   const year = new Date().getFullYear();
   await closeYearBanner(page, [year - 1, year, year + 1]);
+  // "Nouveautés" on the home screen: all seen, once per test (a test that removes it keeps it removed after a reload).
+  await page.addInitScript(
+    ({ key, ids }) => {
+      if (sessionStorage.getItem("whats-new-seeded")) return;
+      sessionStorage.setItem("whats-new-seeded", "1");
+      localStorage.setItem(key, JSON.stringify(ids));
+    },
+    { key: WHATS_NEW_STORAGE_KEY, ids: whatsNew.map((entry) => entry.id) },
+  );
   await page.addInitScript((done) => {
     if (!localStorage.getItem("CapacitorStorage.settings.v1")) {
       localStorage.setItem(
