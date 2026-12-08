@@ -5281,5 +5281,49 @@
       "failed": "La page n’a pas pu être lue. Réessaie avec une autre capture.",
       "save": "Les colis n’ont pas pu être mis à jour."
     }
+  },
+  "whatsNew": {
+    "title": "Nouveautés",
+    "hint": "Ce qui est arrivé dans l’app ces dernières semaines.",
+    "seen": "C’est vu",
+    "seeAll": "Tout voir",
+    "items": {
+      "listPrices": {
+        "title": "Ta liste de courses chiffrée",
+        "body": "Chaque article a son ≈ prix et la liste son total, d’après tes tickets ; le magasin le moins cher à partir de Lite."
+      },
+      "expenses": {
+        "title": "« Mes dépenses » s’ouvre à plus de monde",
+        "body": "Suis ton budget du mois, poche par poche, et vois ce qu’il te reste."
+      },
+      "loans": {
+        "title": "Prêts",
+        "body": "Note qui te doit de l’argent et ce que tu dois, et relance par WhatsApp le moment venu."
+      },
+      "parcels": {
+        "title": "Colis rangés par statut",
+        "body": "En cours, à retirer, livrés : et une capture de la page de ton transitaire met tout à jour."
+      },
+      "prices": {
+        "title": "Historique des prix",
+        "body": "Retrouve combien tu as payé chaque produit, ticket après ticket."
+      },
+      "meters": {
+        "title": "Compteurs JIRAMA",
+        "body": "Note l’index de ton eau et de ton électricité, et vois ta consommation et ta facture estimée."
+      },
+      "agenda": {
+        "title": "À venir",
+        "body": "Tes rendez-vous, rappels et échéances, jour par jour, sur un seul écran."
+      },
+      "search": {
+        "title": "Chercher partout",
+        "body": "Une seule barre pour retrouver un scan, un colis, une dépense ou un papier."
+      },
+      "health": {
+        "title": "Ma santé",
+        "body": "Ordonnances, rendez-vous, vaccins et fiche d’urgence, pour toi et tes proches."
+      }
+    }
   }
 }

@@ -5281,5 +5281,49 @@
       "failed": "The page could not be read. Try again with another screenshot.",
       "save": "The parcels could not be updated."
     }
+  },
+  "whatsNew": {
+    "title": "What’s new",
+    "hint": "What arrived in the app over the last few weeks.",
+    "seen": "Got it",
+    "seeAll": "See all",
+    "items": {
+      "listPrices": {
+        "title": "Your shopping list, with prices",
+        "body": "Each item shows its ≈ price and the list its total, from your receipts; the cheapest shop from Lite."
+      },
+      "expenses": {
+        "title": "“My expenses” opens to more people",
+        "body": "Follow your monthly budget, pocket by pocket, and see what you have left."
+      },
+      "loans": {
+        "title": "Loans",
+        "body": "Note who owes you money and what you owe, and send a WhatsApp reminder when it’s due."
+      },
+      "parcels": {
+        "title": "Parcels sorted by status",
+        "body": "On the way, to collect, delivered: and a screenshot of your forwarder’s page updates them all."
+      },
+      "prices": {
+        "title": "Price history",
+        "body": "See what you paid for each product, receipt after receipt."
+      },
+      "meters": {
+        "title": "JIRAMA meters",
+        "body": "Note your water and electricity readings, and see your use and your estimated bill."
+      },
+      "agenda": {
+        "title": "Coming up",
+        "body": "Your appointments, reminders and due dates, day by day, on one screen."
+      },
+      "search": {
+        "title": "Search everywhere",
+        "body": "One bar to find a scan, a parcel, an expense or a paper."
+      },
+      "health": {
+        "title": "My health",
+        "body": "Prescriptions, appointments, vaccines and the emergency card, for you and your family."
+      }
+    }
   }
 }

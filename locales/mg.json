@@ -5281,5 +5281,49 @@
       "failed": "Tsy voavaky ny pejy. Andramo amin’ny capture hafa.",
       "save": "Tsy voavao ny entana."
     }
+  },
+  "whatsNew": {
+    "title": "Vaovao",
+    "hint": "Ireo zavatra vaovao tonga tao amin’ny app tato anatin’ny herinandro vitsivitsy.",
+    "seen": "Hitako",
+    "seeAll": "Jereo daholo",
+    "items": {
+      "listPrices": {
+        "title": "Lisitry ny fiantsenana misy vidiny",
+        "body": "Samy manana ny ≈ vidiny ny entana tsirairay ary ny totaliny ny lisitra, araka ny tapakila ; ny fivarotana mora indrindra manomboka amin’ny Lite."
+      },
+      "expenses": {
+        "title": "« Fandaniana » misokatra ho an’ny maro kokoa",
+        "body": "Araho ny teti-bolanao isam-bolana, paosy tsirairay, ary jereo izay sisa tavela aminao."
+      },
+      "loans": {
+        "title": "Findramana",
+        "body": "Soraty izay manana trosa aminao sy izay trosanao, miaraka amin’ny fampahatsiahivana amin’ny WhatsApp."
+      },
+      "parcels": {
+        "title": "Entana voalamina araka ny toerana misy azy",
+        "body": "An-dalana, haka, tonga : ary ny sary amin’ny pejin’ny transitaire-nao no manavao azy rehetra."
+      },
+      "prices": {
+        "title": "Tantaran’ny vidiny",
+        "body": "Hitanao indray ny vola nandoavanao ny entana tsirairay, tapakila isaky ny tapakila."
+      },
+      "meters": {
+        "title": "Kaontera JIRAMA",
+        "body": "Soraty ny isa amin’ny kaonteran’ny rano sy ny jiro, ary jereo ny fanjifanao sy ny faktiora tombanana."
+      },
+      "agenda": {
+        "title": "Ho avy",
+        "body": "Ny fotoana, fampahatsiahivana ary daty farany, isan’andro, amin’ny efijery iray."
+      },
+      "search": {
+        "title": "Mikaroka na aiza na aiza",
+        "body": "Bara iray hitadiavana scan, entana, fandaniana na taratasy."
+      },
+      "health": {
+        "title": "Ny fahasalamako",
+        "body": "Taratasim-pitsaboana, fotoana, vaksiny ary karatra vonjy maika, ho anao sy ny havanao."
+      }
+    }
   }
 }
