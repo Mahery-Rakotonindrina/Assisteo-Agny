@@ -335,7 +335,7 @@ describe("statement route", () => {
     expect(signedOut.statusCode).toBe(401);
     expect(signedOut.body.error?.code).toBe("sign_in_required");
     state.account = true;
-    state.plan = "pro";
+    state.plan = "free";
     const other = await call(body);
     expect(other.statusCode).toBe(403);
     expect(other.body.error?.code).toBe("plan_required");

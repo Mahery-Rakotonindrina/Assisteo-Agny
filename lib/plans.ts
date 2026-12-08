@@ -31,9 +31,9 @@ export type PlanFeature =
   | "garage"
   /** Reminders: on a scan (with repetition, snooze, calendar), insurance notices, parcel arrivals, the garage. */
   | "reminders"
-  /** "Mes dépenses": the monthly budget. Admin only while tested; opening it is a change of featureFrom alone. */
+  /** "Mes dépenses": the monthly budget. From Lite (2026-12-07). */
   | "expenses"
-  /** "Prêts": who owes me, whom I owe. Admin only while tested, like "expenses". */
+  /** "Prêts": who owes me, whom I owe. From Premium (2026-12-07). */
   | "loans"
   /** "Ma maison": the home inventory, warranties and their reminders, papers, export for an insurer. */
   | "inventory"
@@ -59,7 +59,7 @@ void everyFeatureListed;
  * default of the Admin settings (`PlansConfig.features`), and what an app
  * goes by until the server sent its settings (an older APK keeps it).
  */
-const featureFrom: Record<PlanFeature, PlanId> = { ownKey: "lite", parcelCosts: "lite", parcelAutoTrack: "premium", reseller: "pro", deepAnalysis: "premium", multiPage: "premium", pdfExport: "lite", garage: "premium", inventory: "premium", reminders: "lite", expenses: "unlimited", loans: "unlimited", plants: "lite", meterAlerts: "lite", priceCompare: "lite", shop: "pro", malagasy: "unlimited" };
+const featureFrom: Record<PlanFeature, PlanId> = { ownKey: "lite", parcelCosts: "lite", parcelAutoTrack: "premium", reseller: "pro", deepAnalysis: "premium", multiPage: "premium", pdfExport: "lite", garage: "premium", inventory: "premium", reminders: "lite", expenses: "lite", loans: "premium", plants: "lite", meterAlerts: "lite", priceCompare: "lite", shop: "pro", malagasy: "unlimited" };
 
 /**
  * What a feature needs to work: it is dropped when one of them is missing.

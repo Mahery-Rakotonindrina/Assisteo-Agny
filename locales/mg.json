@@ -3269,7 +3269,7 @@
       "deleted": "Voafafa ny tokantrano",
       "errors": {
         "sign_in_required": "Midira aloha.",
-        "plan_required": "Kaonty Admin ihany no afaka mamorona tokantrano mandritra ny fitsapana.",
+        "plan_required": "Mila tolotra misy ny « Ny fandaniako » vao afaka mamorona tokantrano.",
         "already_member": "Efa ao amin’ny tokantrano iray ianao. Miala aloha.",
         "not_member": "Tsy ao amin’io tokantrano io intsony ianao.",
         "not_owner": "Ny mpamorona ny tokantrano ihany no afaka manao izany.",

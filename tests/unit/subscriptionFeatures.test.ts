@@ -111,18 +111,18 @@ describe("a subscription's own features and offered ones", () => {
       email: "a@example.com",
       config: settings,
       subscription: { features: { add: ["reseller"], remove: ["garage", "parcelCosts"] } },
-      grants: [{ feature: "multiPage", startsAt: "2026-10-01T00:00:00Z", endsAt: "2026-11-13T00:00:00Z" }, { feature: "expenses", startsAt: "2026-10-01T00:00:00Z", endsAt: "2026-11-13T00:00:00Z" }],
+      grants: [{ feature: "multiPage", startsAt: "2026-10-01T00:00:00Z", endsAt: "2026-11-13T00:00:00Z" }, { feature: "malagasy", startsAt: "2026-10-01T00:00:00Z", endsAt: "2026-11-13T00:00:00Z" }],
       now: NOW,
     });
     const by = Object.fromEntries(lines.map((line) => [line.feature, line]));
     expect(by.reminders).toMatchObject({ kind: "plan", on: true });
     expect(by.garage).toMatchObject({ kind: "removed", on: false });
     expect(by.reseller).toMatchObject({ kind: "missing", on: false, needs: ["parcelCosts"] });
-    expect(by.expenses).toMatchObject({ kind: "grant", on: true, endsAt: "2026-11-13T00:00:00Z" });
+    expect(by.malagasy).toMatchObject({ kind: "grant", on: true, endsAt: "2026-11-13T00:00:00Z" });
     expect(by.multiPage).toMatchObject({ kind: "plan", on: true });
     expect(by.pdfExport).toMatchObject({ kind: "off", on: false });
     expect(by.ownKey).toMatchObject({ kind: "test", on: false });
-    expect(by.loans).toMatchObject({ kind: "notInPlan", on: false });
+    expect(by.shop).toMatchObject({ kind: "notInPlan", on: false });
     expect(featureOrigins({ plan: "lite", config, subscription: { features: { add: ["garage"], remove: [] } } }).find((line) => line.feature === "garage")).toMatchObject({ kind: "added", on: true });
     expect(lines.map((line) => line.feature)).toEqual([...planFeatures]);
   });

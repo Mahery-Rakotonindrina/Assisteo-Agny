@@ -3269,7 +3269,7 @@
       "deleted": "Household deleted",
       "errors": {
         "sign_in_required": "Sign in first.",
-        "plan_required": "Only an Admin account can create a household during the test.",
+        "plan_required": "Creating a household needs a plan with “My expenses”.",
         "already_member": "You're already in a household. Leave it first.",
         "not_member": "You're no longer in this household.",
         "not_owner": "Only the household's creator can do that.",

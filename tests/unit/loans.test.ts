@@ -274,19 +274,19 @@ describe("loan sync", () => {
 });
 
 describe("plan and backups", () => {
-  it("is for the administrators only while tested", () => {
-    expect(planFor("loans")).toBe("unlimited");
-    expect(hasFeature("pro", "loans")).toBe(false);
-    expect(hasFeature("unlimited", "loans")).toBe(true);
+  it("is from Premium", () => {
+    expect(planFor("loans")).toBe("premium");
+    expect(hasFeature("lite", "loans")).toBe(false);
+    expect(hasFeature("premium", "loans")).toBe(true);
   });
 
-  it("is given to the Admin by a record saved before it existed", () => {
+  it("is given to its default plans by a record saved before it existed", () => {
     const old = JSON.parse(JSON.stringify(defaultFeatureSettings)) as FeatureSettings;
     for (const plan of Object.keys(old.features) as Array<keyof FeatureSettings["features"]>) old.features[plan] = old.features[plan].filter((feature) => feature !== "loans");
     delete (old.featureStatus as Partial<FeatureSettings["featureStatus"]>).loans;
     const merged = withFeatureDefaults(old);
-    expect(merged.features.unlimited).toContain("loans");
-    expect(merged.features.pro).not.toContain("loans");
+    expect(merged.features.premium).toContain("loans");
+    expect(merged.features.lite).not.toContain("loans");
     expect(merged.featureStatus.loans).toEqual({ mode: "on", testers: [] });
     // Once the Admin saved it unticked, it stays unticked.
     const saved = withFeatureDefaults({ ...old, featureStatus: { ...old.featureStatus, loans: { mode: "on", testers: [] } } });

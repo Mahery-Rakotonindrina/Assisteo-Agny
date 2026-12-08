@@ -3269,7 +3269,7 @@
       "deleted": "Foyer supprimé",
       "errors": {
         "sign_in_required": "Connecte-toi d’abord.",
-        "plan_required": "Seul un compte Admin peut créer un foyer pendant le test.",
+        "plan_required": "Il faut une offre avec « Mes dépenses » pour créer un foyer.",
         "already_member": "Tu fais déjà partie d’un foyer. Quitte-le d’abord.",
         "not_member": "Tu ne fais plus partie de ce foyer.",
         "not_owner": "Seul le créateur du foyer peut faire ça.",
