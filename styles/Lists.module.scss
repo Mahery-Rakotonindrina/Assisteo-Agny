@@ -398,6 +398,40 @@
   }
 }
 
+// What the articles to buy will cost, from the prices already known.
+.itemText small.estimate {
+  background: transparent;
+  padding-inline: 0;
+  color: var(--text-subtle);
+  font-weight: 600;
+}
+
+.estimateBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+
+  p {
+    margin: 0;
+  }
+
+  small {
+    font-size: 0.78rem;
+    color: var(--text-subtle);
+  }
+
+  .cheapestShop {
+    // Like « moins cher chez … » on the prices screen.
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+}
+
 // Shared with the household: by whom.
 .text .sharedBadge {
   display: inline-flex;

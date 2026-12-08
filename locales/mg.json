@@ -1870,7 +1870,12 @@
     "estimated": "Totaliny tombanana",
     "spent": "Nandaniana",
     "unpriced": "Entana {count} tsy misy vidiny",
-    "shareTotal": "Totaliny tombanana: {total}"
+    "shareTotal": "Totaliny tombanana: {total}",
+    "estimateItem": "≈ {price}",
+    "estimateTotal": "Tombana: ≈ {total} ho an'ny entana {known} amin'ny {count}",
+    "estimateMissing": "Entana {count} tsy fantatra ny vidiny, tsy tafiditra.",
+    "cheapestShop": "Mora indrindra: {shop}, ≈ {cost} ho an'ny entana {items} amin'ny {of}, latsaka ≈ {save} eo ho eo.",
+    "cheapestLocked": "Tafiditra ao amin'ny tolotra {plan} ny fahitana ny fivarotana mora indrindra ho an'ny lisitrao."
   },
   "pages": {
     "start": "Pejy maromaro",
