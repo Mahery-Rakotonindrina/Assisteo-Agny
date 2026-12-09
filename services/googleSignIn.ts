@@ -1,5 +1,5 @@
 import { APP_AUTH_CALLBACK, googleEnabled, safeReturnPath, usedCodes, WEB_AUTH_CALLBACK_PATH, withUsedCode, withoutUsedCode } from "@/lib/googleSignIn";
-import { accountsAvailable, supabase } from "@/lib/supabase";
+import { accountsAvailable, getSupabase } from "@/lib/supabase";
 import { getSession } from "./account";
 import { isNative, openExternal } from "./device";
 
@@ -43,7 +43,10 @@ export async function startGoogleSignIn(returnTo: string) {
     // Private mode: back to the home page.
   }
   const native = isNative();
-  const { data, error } = await supabase().auth.signInWithOAuth({
+  // supabase-js could not be downloaded (offline on the site): could not start.
+  const db = await getSupabase().catch(() => null);
+  if (!db) return false;
+  const { data, error } = await db.auth.signInWithOAuth({
     provider: "google",
     options: {
       redirectTo: native ? APP_AUTH_CALLBACK : `${window.location.origin}${WEB_AUTH_CALLBACK_PATH}`,
@@ -101,7 +104,13 @@ async function exchange(code: string): Promise<Finished> {
   const signedIn = async () => Boolean(await getSession().catch(() => null));
   if (googleCodeUsed(code)) return (await signedIn()) ? { returnTo: "/", alreadySignedIn: true } : { error: true };
   rememberCode(code);
-  const { error } = await supabase().auth.exchangeCodeForSession(code);
+  const db = await getSupabase().catch(() => null);
+  if (!db) {
+    // supabase-js could not be downloaded: the code was not spent, the link can be tried again.
+    forgetCode(code);
+    return { error: true };
+  }
+  const { error } = await db.auth.exchangeCodeForSession(code);
   if (error) {
     // The network cut the exchange: the code was not spent, the link can be tried again.
     if (error.name === "AuthRetryableFetchError") forgetCode(code);

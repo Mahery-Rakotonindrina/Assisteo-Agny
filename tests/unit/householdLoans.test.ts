@@ -8,7 +8,7 @@ import { loanRemaining } from "@/lib/loans";
 type Row = { household_id: string; id: string; user_id: string | null; data: Record<string, unknown>; updated_at: string; deleted_at: string | null };
 const server = vi.hoisted(() => ({ rows: [] as Row[], as: "" }));
 vi.mock("@/lib/supabase", () => ({
-  supabase: () => ({
+  getSupabase: async () => ({
     // household_remove_repayment (0021): the repayment's author or the loan's lender puts the tombstone.
     rpc: async (_name: string, { p_id }: { p_id: string }) => {
       const row = server.rows.find((item) => item.id === p_id && !item.deleted_at && item.data.kind === "repayment");

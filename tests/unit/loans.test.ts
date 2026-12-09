@@ -29,7 +29,7 @@ import { RESTORE_KEYS } from "@/scripts/lib/backup.mjs";
 const server = vi.hoisted(() => ({ rows: [] as Array<Record<string, unknown>>, fail: null as Error | null }));
 vi.mock("@/lib/supabase", () => ({
   accountsAvailable: true,
-  supabase: () => ({
+  getSupabase: async () => ({
     from: () => ({
       select: () => ({
         order: () => ({
