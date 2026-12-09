@@ -20,6 +20,7 @@ export type WhatsNewEntry = {
 
 /** Newest first. Add new ones at the top. */
 export const whatsNew: readonly WhatsNewEntry[] = [
+  { id: "holidays", date: "2026-12-09", text: "whatsNew.items.holidays", href: "/agenda" },
   { id: "list-prices", date: "2026-12-08", text: "whatsNew.items.listPrices", href: "/lists" },
   { id: "expenses-lite", date: "2026-12-07", text: "whatsNew.items.expenses", href: "/expenses", feature: "expenses" },
   { id: "loans-premium", date: "2026-12-07", text: "whatsNew.items.loans", href: "/loans", feature: "loans" },

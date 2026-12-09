@@ -4985,6 +4985,19 @@
       "medicineExpired": "Expired: {name}",
       "meterElectricity": "Read the electricity meter",
       "meterWater": "Read the water meter"
+    },
+    "holiday": "Public holiday · {name}",
+    "holidays": {
+      "newYear": "New Year’s Day",
+      "march29": "29 March Commemoration",
+      "easterMonday": "Easter Monday",
+      "labourDay": "Labour Day",
+      "ascension": "Ascension Day",
+      "whitMonday": "Whit Monday",
+      "independence": "Independence Day",
+      "assumption": "Assumption",
+      "allSaints": "All Saints’ Day",
+      "christmas": "Christmas Day"
     }
   },
   "search": {
@@ -5288,6 +5301,10 @@
     "seen": "Got it",
     "seeAll": "See all",
     "items": {
+      "holidays": {
+        "title": "Public holidays in the agenda",
+        "body": "Madagascar’s public holidays show in “Coming up”, with no connection needed."
+      },
       "listPrices": {
         "title": "Your shopping list, with prices",
         "body": "Each item shows its ≈ price and the list its total, from your receipts; the cheapest shop from Lite."
