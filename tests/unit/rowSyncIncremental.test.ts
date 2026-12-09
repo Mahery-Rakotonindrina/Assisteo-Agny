@@ -6,7 +6,7 @@ import { forgetSyncCursor, readSyncCursor } from "@/services/syncCursor";
 type Row = { id: string; data: Record<string, unknown>; updated_at: string; deleted_at: string | null; server_updated_at: string };
 const server = vi.hoisted(() => ({ rows: [] as Row[], reads: [] as Array<{ after: string | null; count: number }>, swept: [] as string[], asked: [] as string[][], hideFromPages: new Set<string>() }));
 vi.mock("@/lib/supabase", () => ({
-  supabase: () => ({
+  getSupabase: async () => ({
     from: () => ({
       select: () => {
         let after: string | null = null;
