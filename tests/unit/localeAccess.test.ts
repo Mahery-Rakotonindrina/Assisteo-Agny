@@ -61,7 +61,8 @@ describe("formatting in Malagasy", () => {
       const fresh = await import("@/lib/format");
       expect(fresh.formatTag("mg")).toBe("fr-FR");
       expect(fresh.formatTag("en")).toBe("en-GB");
-      expect(fresh.formatDate(0, "mg")).toBe(fresh.formatDate(0, "fr"));
+      // French order and numbers, Malagasy names.
+      expect(fresh.formatDate(new Date(2026, 5, 26).getTime(), "mg")).toBe("26 Jon 2026");
     } finally {
       Intl.DateTimeFormat.supportedLocalesOf = original;
     }
