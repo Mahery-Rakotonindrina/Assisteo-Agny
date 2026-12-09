@@ -51,6 +51,9 @@
   gap: 0.65rem;
   padding: 0.7rem 0.8rem;
   border-radius: var(--radius-md);
+  // Also used by a button (the converter opens a sheet).
+  width: 100%;
+  text-align: left;
 
   > svg {
     flex-shrink: 0;

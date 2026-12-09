@@ -105,7 +105,9 @@ test("a feature switched off for everyone leaves the card; the others fill in", 
   await returningUser(page);
   await expect(page.getByTestId("whats-new")).toBeVisible();
   const ids = await page.getByTestId("whats-new-line").evaluateAll((lines) => lines.map((line) => line.getAttribute("data-id")));
-  expect(ids).toEqual(["holidays", "list-prices", "loans-premium"]);
+  // Whatever arrives next: still three lines, never the one switched off.
+  expect(ids).toHaveLength(3);
+  expect(ids).not.toContain("expenses-lite");
   // Not shown on "Tout voir" either.
   await page.getByTestId("whats-new-all").click();
   await expect(page.getByTestId("whats-new-list")).toBeVisible();
@@ -114,11 +116,11 @@ test("a feature switched off for everyone leaves the card; the others fill in", 
 
 test("Expenses and Loans carry their plan label on a free account", async ({ page }) => {
   await returningUser(page);
-  const card = page.getByTestId("whats-new");
-  // The badge, not the words: the list entry names Lite in its text, without a badge.
-  await expect(card.locator('[data-id="expenses-lite"] [data-plan="lite"]')).toContainText("Lite");
-  // The card keeps the 3 newest (holidays, list-prices, expenses-lite): Loans is on "Tout voir".
-  await expect(card.locator('[data-id="list-prices"] [data-plan]')).toHaveCount(0);
+  // On "Tout voir", which lists every entry: the card only keeps the 3 newest, and new ones keep arriving.
   await page.getByTestId("whats-new-all").click();
-  await expect(page.getByTestId("whats-new-list").locator('[data-id="loans-premium"] [data-plan="premium"]')).toContainText("Premium");
+  const list = page.getByTestId("whats-new-list");
+  await expect(list.locator('[data-id="expenses-lite"] [data-plan="lite"]')).toContainText("Lite");
+  await expect(list.locator('[data-id="loans-premium"] [data-plan="premium"]')).toContainText("Premium");
+  // The badge, not the words: the list entry names Lite in its text, without a badge.
+  await expect(list.locator('[data-id="list-prices"] [data-plan]')).toHaveCount(0);
 });
