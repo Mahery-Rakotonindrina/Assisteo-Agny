@@ -12,7 +12,7 @@ import { useNow } from "@/hooks/useNow";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useYearReview } from "@/hooks/useYearReview";
 import { config } from "@/lib/config";
-import { formatAriary, formatTag } from "@/lib/format";
+import { formatAriary, formatDateWith } from "@/lib/format";
 import { rise, stagger } from "@/lib/motion";
 import { reviewYear, yearEnded, yearLines, type YearFormat, type YearLineId } from "@/lib/yearReview";
 import { shareYearPicture } from "@/services/yearPicture";
@@ -59,7 +59,7 @@ export default function MonAnnee() {
   const format = useMemo<YearFormat>(
     () => ({
       money: (amountMga) => formatAriary(amountMga, locale),
-      month: (month) => new Intl.DateTimeFormat(formatTag(locale), { month: "long" }).format(new Date(year, month, 15)),
+      month: (month) => formatDateWith(new Date(year, month, 15), locale, { month: "long" }),
       scanCategory: (category) => t(`categories.${category}`),
       spendCategory: categoryName,
     }),
