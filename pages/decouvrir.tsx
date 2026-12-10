@@ -5,6 +5,7 @@ import { Apple, ArrowRight, HeartPulse, LifeBuoy, BellRing, Briefcase, Camera, C
 import { Button } from "@/components/Button";
 import { PlanBadge } from "@/components/PlanBadge";
 import { Seo } from "@/components/Seo";
+import { WhatsNewList } from "@/components/WhatsNew";
 import { useAndroidDownload } from "@/hooks/useAndroidDownload";
 import { usePlan } from "@/hooks/usePlan";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -127,6 +128,13 @@ export default function DiscoverPage() {
               );
             })}
           </ul>
+        </motion.section>
+
+        {/* Where the home card's "Tout voir" leads. */}
+        <motion.section variants={rise} className={styles.section} id="nouveautes">
+          <h2>{t("whatsNew.title")}</h2>
+          <p className={styles.hint}>{t("whatsNew.hint")}</p>
+          <WhatsNewList />
         </motion.section>
 
         <motion.section variants={rise} className={styles.section}>

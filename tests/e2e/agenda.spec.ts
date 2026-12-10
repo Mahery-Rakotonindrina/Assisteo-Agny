@@ -12,6 +12,10 @@ async function pretendPlan(page: Page, plan: string) {
   });
 }
 
+// Public holidays (Christmas, New Year...) are days of their own in the agenda, with no entry: the days counted here are the ones with entries.
+// Only the "nothing planned" checks pin the page's clock to a time with no holiday in the next 30 days (the pinned clock slows the page's animations: not for the forms).
+const NO_HOLIDAY = new Date(2026, 8, 1, 10, 0, 0);
+
 const day = (offset: number) => {
   const date = new Date();
   date.setDate(date.getDate() + offset);
@@ -65,7 +69,7 @@ test("agenda: a reminder and an appointment on their day, chips, 30 more days", 
 
   await page.goto("/agenda");
   await expect(page.getByRole("heading", { level: 1, name: "À venir" })).toBeVisible();
-  const sections = page.locator("section[aria-label]");
+  const sections = page.locator("section[aria-label]:has(li)");
   await expect(sections).toHaveCount(2);
   const reminderDay = sections.nth(0);
   const appointmentDay = sections.nth(1);
@@ -101,6 +105,7 @@ test("agenda: a reminder and an appointment on their day, chips, 30 more days", 
 
 test("agenda: empty, reachable from the side bar, English", async ({ page, isMobile }) => {
   await prepare(page);
+  await page.clock.setFixedTime(NO_HOLIDAY);
   await page.goto("/agenda");
   await expect(page.getByText("Rien de prévu dans les 30 prochains jours.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Voir 30 jours de plus" })).toBeVisible();
@@ -113,6 +118,7 @@ test("agenda: empty, reachable from the side bar, English", async ({ page, isMob
 
 test("agenda: free plan has no reminders; « Tout voir » on the home page", async ({ page }) => {
   await prepare(page);
+  await page.clock.setFixedTime(NO_HOLIDAY);
   await pretendPlan(page, "unlimited");
   await scanWithReminder(page, 1);
   await page.goto("/");
@@ -120,7 +126,7 @@ test("agenda: free plan has no reminders; « Tout voir » on the home page", asy
   await expect(all).toBeVisible();
   await all.click();
   await expect(page).toHaveURL(/\/agenda/);
-  await expect(page.locator("section[aria-label]")).toHaveCount(1);
+  await expect(page.locator("section[aria-label]:has(li)")).toHaveCount(1);
 
   // Back to free: the reminders source is off.
   await page.unrouteAll({ behavior: "ignoreErrors" });
@@ -145,6 +151,7 @@ test("agenda: in English", async ({ page }) => {
     localStorage.setItem("CapacitorStorage.settings.v1", JSON.stringify({ locale: "en", theme: "dark", notifyOnResult: false, haptics: true, onboardingDone: true, updatedAt: 0 })),
   );
   await prepare(page);
+  await page.clock.setFixedTime(NO_HOLIDAY);
   await page.goto("/agenda");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Coming up");
   await expect(page.getByText(/Nothing planned in the next 30 days/)).toBeVisible();

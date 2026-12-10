@@ -1870,7 +1870,12 @@
     "estimated": "Estimated total",
     "spent": "Spent",
     "unpriced": "{count} item(s) without a price",
-    "shareTotal": "Estimated total: {total}"
+    "shareTotal": "Estimated total: {total}",
+    "estimateItem": "≈ {price}",
+    "estimateTotal": "Estimate: ≈ {total} for {known} items out of {count}",
+    "estimateMissing": "{count} item(s) without a known price, not counted.",
+    "cheapestShop": "Cheapest: {shop}, ≈ {cost} for {items} items out of {of}, about {save} less.",
+    "cheapestLocked": "Seeing the cheapest shop for your list comes with the {plan} plan."
   },
   "pages": {
     "start": "Several pages",
@@ -1985,7 +1990,8 @@
     "allHidden": "All your shortcuts are hidden. Tap “Edit” to bring them back.",
     "editAria": "Edit the shortcuts",
     "agendaHint": "Reminders, appointments, due dates",
-    "yearHint": "Your year in review"
+    "yearHint": "Your year in review",
+    "converterHint": "Yuan, dollar, euro, ariary"
   },
   "food": {
     "title": "Food journal",
@@ -3269,7 +3275,7 @@
       "deleted": "Household deleted",
       "errors": {
         "sign_in_required": "Sign in first.",
-        "plan_required": "Only an Admin account can create a household during the test.",
+        "plan_required": "Creating a household needs a plan with “My expenses”.",
         "already_member": "You're already in a household. Leave it first.",
         "not_member": "You're no longer in this household.",
         "not_owner": "Only the household's creator can do that.",
@@ -4980,6 +4986,19 @@
       "medicineExpired": "Expired: {name}",
       "meterElectricity": "Read the electricity meter",
       "meterWater": "Read the water meter"
+    },
+    "holiday": "Public holiday · {name}",
+    "holidays": {
+      "newYear": "New Year’s Day",
+      "march29": "29 March Commemoration",
+      "easterMonday": "Easter Monday",
+      "labourDay": "Labour Day",
+      "ascension": "Ascension Day",
+      "whitMonday": "Whit Monday",
+      "independence": "Independence Day",
+      "assumption": "Assumption",
+      "allSaints": "All Saints’ Day",
+      "christmas": "Christmas Day"
     }
   },
   "search": {
@@ -5275,6 +5294,80 @@
       "busy": "Too many requests right now: try again in a moment.",
       "failed": "The page could not be read. Try again with another screenshot.",
       "save": "The parcels could not be updated."
+    }
+  },
+  "whatsNew": {
+    "title": "What’s new",
+    "hint": "What arrived in the app over the last few weeks.",
+    "seen": "Got it",
+    "seeAll": "See all",
+    "items": {
+      "converter": {
+        "title": "A currency converter",
+        "body": "Quickly convert yuan, dollars, euros and ariary, both ways, from “My parcels” or the home screen."
+      },
+      "listPrices": {
+        "title": "Your shopping list, with prices",
+        "body": "Each item shows its ≈ price and the list its total, from your receipts; the cheapest shop from Lite."
+      },
+      "expenses": {
+        "title": "“My expenses” opens to more people",
+        "body": "Follow your monthly budget, pocket by pocket, and see what you have left."
+      },
+      "loans": {
+        "title": "Loans",
+        "body": "Note who owes you money and what you owe, and send a WhatsApp reminder when it’s due."
+      },
+      "parcels": {
+        "title": "Parcels sorted by status",
+        "body": "On the way, to collect, delivered: and a screenshot of your forwarder’s page updates them all."
+      },
+      "prices": {
+        "title": "Price history",
+        "body": "See what you paid for each product, receipt after receipt."
+      },
+      "meters": {
+        "title": "JIRAMA meters",
+        "body": "Note your water and electricity readings, and see your use and your estimated bill."
+      },
+      "agenda": {
+        "title": "Coming up",
+        "body": "Your appointments, reminders and due dates, day by day, on one screen."
+      },
+      "search": {
+        "title": "Search everywhere",
+        "body": "One bar to find a scan, a parcel, an expense or a paper."
+      },
+      "health": {
+        "title": "My health",
+        "body": "Prescriptions, appointments, vaccines and the emergency card, for you and your family."
+      },
+      "holidays": {
+        "title": "Public holidays in the agenda",
+        "body": "Madagascar’s public holidays show in “Coming up”, with no connection needed."
+      }
+    }
+  },
+  "converter": {
+    "title": "Currency converter",
+    "open": "Convert a currency",
+    "amount": "Amount",
+    "from": "From",
+    "to": "To",
+    "swap": "Swap the two currencies",
+    "resultHint": "Type an amount",
+    "loading": "Looking for today’s rate…",
+    "noRate": "No rate yet. Connect to the Internet once to get it: it is then kept on your phone.",
+    "rate": "Rate: {from} = {to}",
+    "asOf": "Rate of {date}",
+    "source": "Source: ExchangeRate-API",
+    "offline": "No connection: this is the last known rate.",
+    "stale": "This rate is several days old: it may have moved.",
+    "currencies": {
+      "MGA": "Ariary (MGA)",
+      "CNY": "Yuan (CNY)",
+      "USD": "Dollar (USD)",
+      "EUR": "Euro (EUR)"
     }
   }
 }

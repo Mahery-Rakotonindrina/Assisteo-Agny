@@ -295,14 +295,14 @@ describe("household route", () => {
     expect(response.body.error?.code).toBe("sign_in_required");
   });
 
-  it("lets only the Admin plan create a household, any account join one", async () => {
-    state.plan = "premium";
+  it("lets only a plan with the expenses create a household, any account join one", async () => {
+    state.plan = "free";
     expect((await call({ action: "create", name: "Famille" })).body.error?.code).toBe("plan_required");
     expect(state.calls.some((entry) => entry.fn === "create_household")).toBe(false);
     expect((await call({ action: "join", code: "4k7-p2q" })).statusCode).toBe(200);
     expect(state.calls.find((entry) => entry.fn === "join_household")?.args).toEqual({ p_user: me, p_code: "4K7P2Q" });
 
-    state.plan = "unlimited";
+    state.plan = "lite";
     expect((await call({ action: "create", name: "Famille" })).statusCode).toBe(200);
     expect(state.calls.find((entry) => entry.fn === "create_household")?.args).toEqual({ p_user: me, p_name: "Famille" });
   });

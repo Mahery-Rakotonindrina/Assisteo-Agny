@@ -307,14 +307,14 @@ describe("the share route", () => {
     state.account = false;
     expect((await call({ method: "POST", body: { action: "status" } })).body.error?.code).toBe("sign_in_required");
     state.account = true;
-    state.plan = "premium";
+    state.plan = "lite";
     expect((await call({ method: "POST", body: { action: "create", person: "rakoto", snapshot } })).body.error?.code).toBe("plan_required");
     expect(state.rows).toHaveLength(0);
   });
 
   it("lets a link be seen and stopped without « Prêts » (signed in), never changed", async () => {
     const created = await call({ method: "POST", body: { action: "create", person: "rakoto", snapshot } });
-    state.plan = "premium";
+    state.plan = "lite";
     expect((await call({ method: "POST", body: { action: "update", person: "rakoto", snapshot } })).body.error?.code).toBe("plan_required");
     expect((await call({ method: "POST", body: { action: "status" } })).body).toEqual({ ready: true, household: true, shares: [{ person: "rakoto", lender: "Anna" }] });
     expect((await call({ method: "POST", body: { action: "revoke", person: "rakoto" } })).body.found).toBe(true);

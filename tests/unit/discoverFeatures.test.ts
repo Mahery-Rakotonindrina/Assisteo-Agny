@@ -10,6 +10,12 @@ function withMode(feature: PlanFeature, mode: "on" | "test" | "off"): FeatureSet
   return { ...defaultFeatureSettings, featureStatus: { ...defaultFeatureSettings.featureStatus, [feature]: { mode, testers: ["a@b.mg"] } } };
 }
 
+/** The default settings, with a feature kept for the Admin. */
+function adminOnly(feature: PlanFeature): FeatureSettings {
+  const features = Object.fromEntries(Object.entries(defaultFeatureSettings.features).map(([plan, list]) => [plan, plan === "unlimited" ? list : list.filter((item) => item !== feature)])) as FeatureSettings["features"];
+  return { ...defaultFeatureSettings, features };
+}
+
 /** The default settings, with a feature ticked from `plan` up. */
 function openFrom(feature: PlanFeature, from: "lite" | "premium"): FeatureSettings {
   const ladder = ["lite", "premium", "pro", "unlimited"] as const;
@@ -19,12 +25,12 @@ function openFrom(feature: PlanFeature, from: "lite" | "premium"): FeatureSettin
 }
 
 describe("discoverCards", () => {
-  it("before the settings: the built-in ladder, unlabelled, without the Admin-only features", () => {
+  it("before the settings: the built-in ladder, unlabelled", () => {
     const cards = discoverCards(null);
     expect(cards.every((card) => card.from === null)).toBe(true);
     expect(shown(cards)).toContain("garage");
-    expect(shown(cards)).not.toContain("expenses");
-    expect(shown(cards)).not.toContain("loans");
+    expect(shown(cards)).toContain("expenses");
+    expect(shown(cards)).toContain("loans");
   });
 
   it("with the default settings: the same cards, each with its lowest plan", () => {
@@ -34,6 +40,8 @@ describe("discoverCards", () => {
     expect(labelOf(cards, "reminders")).toBe("lite");
     expect(labelOf(cards, "reseller")).toBe("pro");
     expect(labelOf(cards, "plants")).toBe("lite");
+    expect(labelOf(cards, "expenses")).toBe("lite");
+    expect(labelOf(cards, "loans")).toBe("premium");
   });
 
   it("hides a feature switched off or in test", () => {
@@ -41,10 +49,9 @@ describe("discoverCards", () => {
     expect(shown(discoverCards(featureFromConfig(withMode("pdfExport", "test"))))).not.toContain("pdfExport");
   });
 
-  it("shows an Admin-only feature once a sold plan has it", () => {
-    const cards = discoverCards(featureFromConfig(openFrom("loans", "premium")));
-    expect(labelOf(cards, "loans")).toBe("premium");
-    expect(shown(cards)).not.toContain("expenses");
+  it("hides an Admin-only feature, and shows it once a sold plan has it", () => {
+    expect(shown(discoverCards(featureFromConfig(adminOnly("loans"))))).not.toContain("loans");
+    expect(labelOf(discoverCards(featureFromConfig(openFrom("loans", "lite"))), "loans")).toBe("lite");
   });
 
   it("keeps the page order, and the built-in plan for a feature an older server leaves out", () => {

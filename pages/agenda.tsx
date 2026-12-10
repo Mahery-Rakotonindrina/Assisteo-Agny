@@ -18,7 +18,8 @@ import { addDays, daysBetween, groupByDay, localDay } from "@/lib/agenda/days";
 import { collectAgenda } from "@/lib/agenda/sources";
 import type { AgendaItem, AgendaText } from "@/lib/agenda/types";
 import type { PlanFeature } from "@/lib/plans";
-import { formatAriary, formatTag, formatTime } from "@/lib/format";
+import { formatAriary, formatDateWith, formatTime } from "@/lib/format";
+import { holidaysBetween, withHolidayDays } from "@/lib/holidays";
 import { rise, stagger } from "@/lib/motion";
 import { useSettings } from "@/lib/settings/SettingsProvider";
 import styles from "@/styles/Agenda.module.scss";
@@ -94,16 +95,21 @@ export default function AgendaPage() {
   const domains = useMemo(() => [...new Set(items.map((item) => item.domain))], [items]);
   const shown = filter ? items.filter((item) => item.domain === filter) : items;
   const late = shown.filter((item) => item.late).sort((a, b) => a.at - b.at);
-  const coming = groupByDay(shown.filter((item) => !item.late));
+  // Madagascar's public holidays, worked out here: a mention on their day, and a day of their own when nothing else is planned (not while a subject is filtered).
+  const holidays = useMemo(() => holidaysBetween(from, to), [from, to]);
+  // The first one names the day when two fall together.
+  const holidayOf = new Map([...holidays].reverse().map((holiday) => [holiday.day, holiday.key]));
+  const grouped = groupByDay(shown.filter((item) => !item.late));
+  const coming = filter ? grouped : withHolidayDays(grouped, holidays, (day) => ({ day, items: [] }));
 
   const text = (value: AgendaText) => t(value.key, value.params);
   const dayLabel = (day: number) => {
     const gap = daysBetween(now, day);
     if (gap === 0) return t("agenda.today");
     if (gap === 1) return t("agenda.tomorrow");
-    return new Intl.DateTimeFormat(formatTag(locale), { weekday: "long", day: "numeric", month: "long" }).format(day);
+    return formatDateWith(day, locale, { weekday: "long", day: "numeric", month: "long" });
   };
-  const until = new Intl.DateTimeFormat(formatTag(locale), { day: "numeric", month: "long" }).format(to - 1);
+  const until = formatDateWith(to - 1, locale, { day: "numeric", month: "long" });
 
   const row = (item: AgendaItem) => {
     const { icon: Icon, tone } = domainStyle[item.domain] ?? fallbackStyle;
@@ -165,7 +171,12 @@ export default function AgendaPage() {
           coming.map((group) => (
             <motion.section key={group.day} variants={rise} className={styles.day} aria-label={dayLabel(group.day)}>
               <h2 data-today={daysBetween(now, group.day) === 0 || undefined}>{dayLabel(group.day)}</h2>
-              <ul className={styles.list}>{group.items.map(row)}</ul>
+              {holidayOf.has(group.day) && (
+                <p className={styles.holiday} data-testid="agenda-holiday">
+                  {t("agenda.holiday", { name: t(`agenda.holidays.${holidayOf.get(group.day)}`) })}
+                </p>
+              )}
+              {group.items.length > 0 && <ul className={styles.list}>{group.items.map(row)}</ul>}
             </motion.section>
           ))
         )}

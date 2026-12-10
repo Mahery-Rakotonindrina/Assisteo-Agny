@@ -251,7 +251,7 @@ Budget du mois du foyer. Réservé à l'offre Admin pendant le test, ouvert aux 
 - [x] Objectifs d’épargne (« Rentrée scolaire : 120 000 / 300 000 Ar ») et suivi d’une tontine ou de cotisations — « Mis de côté » sous les poches : ni dépense ni revenu, l’argent sort de sa poche ; tontine avec mon tour, prochain versement et rappel la veille
 - [x] Recherche dans toutes les dépenses et tous les revenus (ex. tout ce qui a été payé à la JIRAMA cette année) — loupe de l’en-tête, tous les mois, sans accents ni majuscules, montant compris ; un résultat ouvre son mois et sa ligne
 - [x] Revendeurs : l’activité séparée de la maison (achats de colis à revendre et ventes à part, bénéfice du mois), pour ne pas gonfler le budget de la maison — réglage dans la feuille « Mon activité » (sous « Il te reste », outils revendeur), désactivé par défaut ; activé, une seule ligne « Bénéfice de mon activité » par mois, poches inchangées ; bascule « Pour moi / Pour revendre » sur le colis ; confirmation avant de supprimer un objectif ou une tontine
-- [ ] Ouvrir « Mes dépenses » à d’autres offres que l’Admin — une case à cocher dans Admin → Offres ; reste à choisir les offres
+- [x] Ouvrir « Mes dépenses » à d’autres offres que l’Admin — fait (#189) : à partir de Lite
 
 ## 17. Prêts (offre Admin, en test)
 
@@ -278,7 +278,7 @@ L’argent prêté ou emprunté, par personne. Ni dépense ni revenu : rien n’
 - [x] Statistiques : total prêté sur l’année, qui rembourse en retard — section repliable « En chiffres », pour « On me doit » et « Je dois »
 - [x] Prêts partagés en famille (foyer) — bascule « Moi / Foyer » pour un membre avec « Prêts », option « Prêt du foyer » sur un nouveau prêt ; chaque membre note un remboursement, seul l’auteur modifie le prêt ; hors des poches, sans rappel ; rendus en perso à qui quitte le foyer (migration 0012)
 - [x] Écran Prêts plus simple, et le compte avec chaque personne (relevé avec le reste après chaque ligne) — carte « On te doit · Tu dois » qui filtre la liste, un seul « + Nouveau » (prêté, emprunté, scanner), cartes par personne avec pastille d’état, « Foyer » en pastille ; l’ajout en 4 gestes (« Pour quoi ? » en pastilles, le reste dans « Plus d’options ») ; « Compte avec … » : « + Il me doit encore… », « Il m’a rendu… » (réparti sur ses prêts), « Relancer », relevé par mois avec la colonne « Reste », aussi dans l’export PDF et Excel de la personne
-- [ ] Ouvrir « Prêts » à d’autres offres que l’Admin — une case à cocher dans Admin → Offres ; reste à choisir les offres
+- [x] Ouvrir « Prêts » à d’autres offres que l’Admin — fait (#189) : à partir de Premium
 
 ## 18. Retour des clients sur l'UX
 
@@ -314,7 +314,7 @@ Par ordre d’intérêt. Effort : petit, moyen, important.
 - [x] Statut d’un colis envoyé au client par WhatsApp en un toucher, déjà au § 9 — petit — fait (#132)
 - [x] « Ma boutique » pour les petits commerçants : ventes du jour, stock, crédit des clients (qui doit combien) — important — fait : ventes, stock, crédit des clients, totaux (Pro, #135)
 - [x] Aide intégrée : questions fréquentes et courtes vidéos « Comment ça marche », pour les gens peu habitués aux applis — petit — fait : page /aide, guides et 21 questions (#129) ; pas de vidéos
-- [ ] Sans code, à décider par le propriétaire : ouvrir « Mes dépenses » et « Prêts » à des offres payantes (cases à cocher dans Admin → Offres), déjà aux § 16 et § 17
+- [x] Ouvrir « Mes dépenses » et « Prêts » à des offres payantes — fait (#189) : « Mes dépenses » à partir de Lite, « Prêts » à partir de Premium
 
 ## 21. Ma santé (2026-11-10 au 2026-11-12)
 
@@ -350,3 +350,26 @@ Par ordre d’intérêt. Effort : petit, moyen, important.
 - [x] Historique des prix : les prix lus sur les tickets de caisse et les listes de courses, leur évolution, le prix au kilo — fait (#180) : « moins cher chez … » à partir de Lite
 - [ ] Faire relire le malgache des nouveaux écrans (Mon année, compteurs, prix) avec le reste
 - [ ] Essayer sur téléphone : un vrai compteur photographié, et un vrai ticket de caisse dans « Historique des prix »
+
+## 24. Propositions du 2026-12-07, faites du 2026-12-07 au 2026-12-08
+
+- [x] Sauvegardes : plus de fausse alerte quand la production a une migration de develop que master n’a pas encore — fait (#186) : le fichier gardait tout ; le test reste vert avec un avertissement, un échec s’ajoute au ticket ouvert, les tickets se ferment tout seuls
+- [x] Ouvrir « Mes dépenses » et « Prêts » à des offres payantes — fait (#189) : « Mes dépenses » à partir de Lite, « Prêts » à partir de Premium
+- [x] Failles hautes des dépendances (dompurify, ws) — fait (#190) : restent des failles moyennes dans la chaîne d’exceljs, sans correction possible
+- [x] App plus légère en 3G — fait (#191) : l’anglais n’est chargé que si on le choisit, 58 Ko de moins au premier chargement
+- [x] Combien va coûter ma liste de courses — fait (#192) : ≈ prix par article et total d’après les tickets ; le magasin le moins cher à partir de Lite
+- [x] « Nouveautés » : une carte sur l’accueil après une mise à jour, et la liste sur Découvrir — fait (#193) : pas pour les nouveaux venus
+- [ ] Après la mise en production : vérifier dans Admin → Offres que « Mes dépenses » est coché pour Lite, Premium et Pro, et « Prêts » pour Premium et Pro
+- [ ] Faire relire le malgache des nouveaux textes (liste chiffrée, Nouveautés) avec le reste
+- [ ] Essayer sur téléphone : une liste de courses avec des articles déjà lus sur un ticket de caisse
+
+## 25. Propositions du 2026-12-09, faites du 2026-12-09 au 2026-12-10
+
+- [x] Relecture du malgache dans un fichier Excel, corrections appliquées d’une commande — fait (#196) : `scripts/mg-review.mjs export|import`, `docs/malgache.md`
+- [x] App encore plus légère au premier lancement — fait (#197) : supabase-js n’est chargé que s’il y a une session ou une connexion, 63 Ko de moins à l’accueil
+- [x] Jours fériés de Madagascar dans l’agenda — fait (#198) : les 10 fêtes, Pâques et les dates mobiles calculées sur l’appareil, annoncés dans « Nouveautés »
+- [x] Convertisseur de devises (yuan, dollar, euro ↔ ariary) — fait (#199) : depuis « Mes colis » et un raccourci de l’accueil, dernier taux gardé hors ligne, pour tout le monde
+- [x] Jours et mois en malgache même quand le navigateur ne connaît pas le malgache — fait (#200) : « Zoma 26 Jona » partout
+- [ ] Essayer sur téléphone : suppression du compte et « Continuer avec Google » (pas testables en local après #197), le convertisseur, les jours fériés dans l’agenda
+- [ ] Faire relire le malgache des nouveaux textes (convertisseur, jours fériés, Nouveautés) avec le reste
+- [ ] Quand le malgache sera ouvert : les notifications envoyées par le serveur (rappels, offres) ne sont qu’en français ou en anglais

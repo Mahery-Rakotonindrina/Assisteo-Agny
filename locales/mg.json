@@ -1870,7 +1870,12 @@
     "estimated": "Totaliny tombanana",
     "spent": "Nandaniana",
     "unpriced": "Entana {count} tsy misy vidiny",
-    "shareTotal": "Totaliny tombanana: {total}"
+    "shareTotal": "Totaliny tombanana: {total}",
+    "estimateItem": "≈ {price}",
+    "estimateTotal": "Tombana: ≈ {total} ho an'ny entana {known} amin'ny {count}",
+    "estimateMissing": "Entana {count} tsy fantatra ny vidiny, tsy tafiditra.",
+    "cheapestShop": "Mora indrindra: {shop}, ≈ {cost} ho an'ny entana {items} amin'ny {of}, latsaka ≈ {save} eo ho eo.",
+    "cheapestLocked": "Tafiditra ao amin'ny tolotra {plan} ny fahitana ny fivarotana mora indrindra ho an'ny lisitrao."
   },
   "pages": {
     "start": "Pejy maromaro",
@@ -1985,7 +1990,8 @@
     "allHidden": "Nafenina daholo ny lalana fohy rehetra. Tsindrio ny « Ovay » mba havaly.",
     "editAria": "Ovay ny lalana fohy",
     "agendaHint": "Fampahatsiahivana, fotoam-pivoriana, daty tokony hodoavina",
-    "yearHint": "Ny famintinan'ny taonanao"
+    "yearHint": "Ny famintinan'ny taonanao",
+    "converterHint": "Yuan, dolara, eoro, ariary"
   },
   "food": {
     "title": "Gazetim-pisakafoana",
@@ -3269,7 +3275,7 @@
       "deleted": "Voafafa ny tokantrano",
       "errors": {
         "sign_in_required": "Midira aloha.",
-        "plan_required": "Kaonty Admin ihany no afaka mamorona tokantrano mandritra ny fitsapana.",
+        "plan_required": "Mila tolotra misy ny « Ny fandaniako » vao afaka mamorona tokantrano.",
         "already_member": "Efa ao amin’ny tokantrano iray ianao. Miala aloha.",
         "not_member": "Tsy ao amin’io tokantrano io intsony ianao.",
         "not_owner": "Ny mpamorona ny tokantrano ihany no afaka manao izany.",
@@ -4980,6 +4986,19 @@
       "medicineExpired": "Lany daty : {name}",
       "meterElectricity": "Vakio ny kaonteran’ny jiro",
       "meterWater": "Vakio ny kaonteran’ny rano"
+    },
+    "holiday": "Andro tsy iasana · {name}",
+    "holidays": {
+      "newYear": "Taom-baovao",
+      "march29": "Fahatsiarovana ny 29 Martsa",
+      "easterMonday": "Alatsinain’ny Paska",
+      "labourDay": "Fetin’ny Mpiasa",
+      "ascension": "Fiakaran’i Jesosy any an-danitra",
+      "whitMonday": "Alatsinain’ny Pentekosta",
+      "independence": "Fetin’ny Fahaleovantena",
+      "assumption": "Fiakaran’i Maria an-danitra",
+      "allSaints": "Fetin’ny Olomasina",
+      "christmas": "Noely"
     }
   },
   "search": {
@@ -5275,6 +5294,80 @@
       "busy": "Be loatra ny fangatahana amin’izao: andramo indray afaka kelikely.",
       "failed": "Tsy voavaky ny pejy. Andramo amin’ny capture hafa.",
       "save": "Tsy voavao ny entana."
+    }
+  },
+  "whatsNew": {
+    "title": "Vaovao",
+    "hint": "Ireo zavatra vaovao tonga tao amin’ny app tato anatin’ny herinandro vitsivitsy.",
+    "seen": "Hitako",
+    "seeAll": "Jereo daholo",
+    "items": {
+      "converter": {
+        "title": "Mpanova vola vahiny",
+        "body": "Ovay haingana ny yuan, dolara, eoro ary ariary, amin’ny lafiny roa, avy ao amin’ny « Entana nalefa » na ny pejy fandraisana."
+      },
+      "listPrices": {
+        "title": "Lisitry ny fiantsenana misy vidiny",
+        "body": "Samy manana ny ≈ vidiny ny entana tsirairay ary ny totaliny ny lisitra, araka ny tapakila ; ny fivarotana mora indrindra manomboka amin’ny Lite."
+      },
+      "expenses": {
+        "title": "« Fandaniana » misokatra ho an’ny maro kokoa",
+        "body": "Araho ny teti-bolanao isam-bolana, paosy tsirairay, ary jereo izay sisa tavela aminao."
+      },
+      "loans": {
+        "title": "Findramana",
+        "body": "Soraty izay manana trosa aminao sy izay trosanao, miaraka amin’ny fampahatsiahivana amin’ny WhatsApp."
+      },
+      "parcels": {
+        "title": "Entana voalamina araka ny toerana misy azy",
+        "body": "An-dalana, haka, tonga : ary ny sary amin’ny pejin’ny transitaire-nao no manavao azy rehetra."
+      },
+      "prices": {
+        "title": "Tantaran’ny vidiny",
+        "body": "Hitanao indray ny vola nandoavanao ny entana tsirairay, tapakila isaky ny tapakila."
+      },
+      "meters": {
+        "title": "Kaontera JIRAMA",
+        "body": "Soraty ny isa amin’ny kaonteran’ny rano sy ny jiro, ary jereo ny fanjifanao sy ny faktiora tombanana."
+      },
+      "agenda": {
+        "title": "Ho avy",
+        "body": "Ny fotoana, fampahatsiahivana ary daty farany, isan’andro, amin’ny efijery iray."
+      },
+      "search": {
+        "title": "Mikaroka na aiza na aiza",
+        "body": "Bara iray hitadiavana scan, entana, fandaniana na taratasy."
+      },
+      "health": {
+        "title": "Ny fahasalamako",
+        "body": "Taratasim-pitsaboana, fotoana, vaksiny ary karatra vonjy maika, ho anao sy ny havanao."
+      },
+      "holidays": {
+        "title": "Ny andro tsy iasana ao amin’ny kajy",
+        "body": "Miseho ao amin’ny « Ho avy » ny andro tsy iasana eto Madagasikara, tsy mila fifandraisana."
+      }
+    }
+  },
+  "converter": {
+    "title": "Mpanova vola vahiny",
+    "open": "Ovay ny vola vahiny",
+    "amount": "Vola",
+    "from": "Avy amin’ny",
+    "to": "Ho any amin’ny",
+    "swap": "Avadiho ireo vola roa",
+    "resultHint": "Soraty ny vola",
+    "loading": "Mitady ny vidin’ny andro…",
+    "noRate": "Tsy mbola misy vidiny. Mifandray amin’ny Internet indray mandeha mba haka azy: hotazonina ao amin’ny findainao avy eo.",
+    "rate": "Vidiny: {from} = {to}",
+    "asOf": "Vidin’ny {date}",
+    "source": "Loharano: ExchangeRate-API",
+    "offline": "Tsy misy fifandraisana: ity no vidiny fantatra farany.",
+    "stale": "Efa andro maromaro ity vidiny ity: mety niova izy.",
+    "currencies": {
+      "MGA": "Ariary (MGA)",
+      "CNY": "Yuan (CNY)",
+      "USD": "Dolara (USD)",
+      "EUR": "Eoro (EUR)"
     }
   }
 }

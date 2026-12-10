@@ -1,22 +1,26 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { Check, ChevronDown, ClipboardList, ListChecks, Pencil, Plus, RotateCcw, ScanLine, Share2, ShoppingBasket, Trash2, TrendingUp, Users, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { EmptyState } from "@/components/EmptyState";
 import { CountedLink } from "@/components/Expenses/CountedLink";
+import { PlanLock } from "@/components/PlanLock";
 import { Seo } from "@/components/Seo";
 import { useToast } from "@/components/Toast";
 import { useHistory } from "@/hooks/useHistory";
 import { useHousehold } from "@/hooks/useHousehold";
 import { useLists, useSharedLists } from "@/hooks/useLists";
+import { usePlan } from "@/hooks/usePlan";
 import { useTranslation } from "@/hooks/useTranslation";
 import { listKinds } from "@/lib/ai/schema";
 import { formatAriary } from "@/lib/format";
 import { isOwnShare, LIST_SHARE_PREFIX } from "@/lib/householdShares";
 import { parseNumber } from "@/lib/money";
+import { estimateList } from "@/lib/listEstimate";
 import { easeOut, rise, stagger } from "@/lib/motion";
+import { productsFrom, type Product } from "@/lib/priceHistory";
 import { haptics, shareText } from "@/services/device";
 import { compareLists, listProgress, listStore, listTotals, sharedListStore, type ListKind, type SavedList } from "@/services/listStore";
 import { shareList, unshareList } from "@/services/sharedLists";
@@ -43,6 +47,8 @@ export default function ListsPage() {
   };
   const { entries, isLoading: historyLoading } = useHistory();
   const [creating, setCreating] = useState(false);
+  // What the device knows of prices (receipts and own lists), to estimate the shopping lists.
+  const products = useMemo(() => productsFrom(entries, personal), [entries, personal]);
   // A list opened from a scan ("?open=…").
   const opened = typeof router.query.open === "string" ? router.query.open : null;
   const sorted = [...lists].sort(compareLists);
@@ -94,7 +100,7 @@ export default function ListsPage() {
             </motion.div>
             <motion.div variants={rise} className={styles.lists}>
               {sorted.map((list) => (
-                <ListCard key={list.id} list={list} initiallyOpen={list.id === opened} hasScan={hasScan} sharing={sharing} />
+                <ListCard key={list.id} list={list} initiallyOpen={list.id === opened} hasScan={hasScan} sharing={sharing} products={products} />
               ))}
             </motion.div>
           </>
@@ -145,8 +151,9 @@ function NewList({ onDone }: { onDone: () => void }) {
 /** The household the lists can be shared with, and who is who. */
 type Sharing = { householdId: string | null; me: string | null; nameOf: (userId: string | undefined) => string | null };
 
-function ListCard({ list, initiallyOpen, hasScan, sharing }: { list: SavedList; initiallyOpen: boolean; hasScan: (id: string) => boolean; sharing: Sharing }) {
+function ListCard({ list, initiallyOpen, hasScan, sharing, products }: { list: SavedList; initiallyOpen: boolean; hasScan: (id: string) => boolean; sharing: Sharing; products: Product[] }) {
   const { t, locale } = useTranslation();
+  const { plan, has, planFor, name: planName } = usePlan();
   const toast = useToast();
   // A list shared with the household lives in its own store; only its author stops sharing it or removes it.
   const isShared = list.id.startsWith(LIST_SHARE_PREFIX);
@@ -167,6 +174,8 @@ function ListCard({ list, initiallyOpen, hasScan, sharing }: { list: SavedList; 
   const shopping = list.kind === "shopping";
   const totals = listTotals(list);
   const finished = total > 0 && done === total;
+  // What the articles still to buy will cost, from the prices already known (local, nothing sent).
+  const estimate = useMemo(() => (shopping ? estimateList(list.items, products) : null), [shopping, list.items, products]);
   const KindIcon = kindIcons[list.kind];
 
   const add = async (event: FormEvent) => {
@@ -295,6 +304,11 @@ function ListCard({ list, initiallyOpen, hasScan, sharing }: { list: SavedList; 
                           <span>{item.text}</span>
                           {item.quantity && <small>{item.quantity}</small>}
                           {shopping && item.priceMga && <small className={styles.price}>{formatAriary(item.priceMga, locale)}</small>}
+                          {estimate?.lines[item.id] !== undefined && (
+                            <small className={styles.estimate} data-testid="item-estimate">
+                              {t("lists.estimateItem", { price: formatAriary(estimate.lines[item.id], locale) })}
+                            </small>
+                          )}
                         </button>
                       )}
                       <button type="button" className={styles.iconButton} onClick={() => void store.removeItem(list.id, item.id)} aria-label={t("lists.removeItem", { item: item.text })}>
@@ -316,6 +330,20 @@ function ListCard({ list, initiallyOpen, hasScan, sharing }: { list: SavedList; 
                     <strong>{formatAriary(totals.spent, locale)}</strong>
                   </span>
                   {totals.unpriced > 0 && <small>{t("lists.unpriced", { count: totals.unpriced })}</small>}
+                </div>
+              )}
+              {estimate && estimate.priced > 0 && (
+                <div className={styles.estimateBox} data-testid="list-estimate">
+                  <p>{t("lists.estimateTotal", { total: formatAriary(estimate.total, locale), known: estimate.priced, count: estimate.open })}</p>
+                  {estimate.priced < estimate.open && <small>{t("lists.estimateMissing", { count: estimate.open - estimate.priced })}</small>}
+                  {estimate.shop &&
+                    (has("priceCompare") ? (
+                      <p className={styles.cheapestShop} data-testid="list-cheapest-shop">
+                        {t("lists.cheapestShop", { shop: estimate.shop.merchant, cost: formatAriary(estimate.shop.cost, locale), items: estimate.shop.items, of: estimate.shop.of, save: formatAriary(estimate.shop.save, locale) })}
+                      </p>
+                    ) : (
+                      plan !== null && <PlanLock plan={planFor("priceCompare")} text={t("lists.cheapestLocked", { plan: planName(planFor("priceCompare") ?? "lite") })} />
+                    ))}
                 </div>
               )}
               {/* A shared list counts in nobody's own expenses. */}

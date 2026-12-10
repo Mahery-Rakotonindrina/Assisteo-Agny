@@ -24,7 +24,7 @@ type Params = Record<string, string | number>;
 export function useTranslation() {
   const { settings } = useSettings();
   const locale = settings.locale;
-  // A language fetched on demand (Malagasy) shows in French until it is loaded.
+  // A language fetched on demand (English, Malagasy) shows in French until it is loaded.
   const wanted = useSyncExternalStore(subscribeDictionaries, () => loadedDictionary(locale), () => undefined);
   const dictionary = wanted ?? loadedDictionary(defaultLocale);
   useEffect(() => {

@@ -76,6 +76,7 @@ export const EXPORT_DEVICE_SOURCES: Record<string, CopyFile | `left out: ${strin
   "services/webPushTakeover.ts": "left out: a technical switch",
   "services/googleSignIn.ts": "left out: the page to go back to after signing in with Google",
   "hooks/useDismissed.ts": "left out: the tips closed",
+  "services/whatsNewSeen.ts": "left out: which news of the app were seen",
   "components/UpdateGate/UpdateGate.tsx": "left out: the update notice closed",
   "pages/history.tsx": "left out: a tip shown",
 };

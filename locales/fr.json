@@ -1870,7 +1870,12 @@
     "estimated": "Total estimé",
     "spent": "Dépensé",
     "unpriced": "{count} article(s) sans prix",
-    "shareTotal": "Total estimé : {total}"
+    "shareTotal": "Total estimé : {total}",
+    "estimateItem": "≈ {price}",
+    "estimateTotal": "Estimation : ≈ {total} pour {known} articles sur {count}",
+    "estimateMissing": "{count} article(s) sans prix connu, pas comptés.",
+    "cheapestShop": "Le moins cher : {shop}, ≈ {cost} pour {items} articles sur {of}, soit environ {save} de moins.",
+    "cheapestLocked": "Voir le magasin le moins cher pour ta liste est compris dans l’offre {plan}."
   },
   "pages": {
     "start": "Plusieurs pages",
@@ -1985,7 +1990,8 @@
     "allHidden": "Tous tes raccourcis sont cachés. Appuie sur « Modifier » pour les remettre.",
     "editAria": "Modifier les raccourcis",
     "agendaHint": "Rappels, rendez-vous, échéances",
-    "yearHint": "Ton bilan de l’année"
+    "yearHint": "Ton bilan de l’année",
+    "converterHint": "Yuan, dollar, euro, ariary"
   },
   "food": {
     "title": "Journal alimentaire",
@@ -3269,7 +3275,7 @@
       "deleted": "Foyer supprimé",
       "errors": {
         "sign_in_required": "Connecte-toi d’abord.",
-        "plan_required": "Seul un compte Admin peut créer un foyer pendant le test.",
+        "plan_required": "Il faut une offre avec « Mes dépenses » pour créer un foyer.",
         "already_member": "Tu fais déjà partie d’un foyer. Quitte-le d’abord.",
         "not_member": "Tu ne fais plus partie de ce foyer.",
         "not_owner": "Seul le créateur du foyer peut faire ça.",
@@ -4980,6 +4986,19 @@
       "medicineExpired": "Périmé : {name}",
       "meterElectricity": "Relever le compteur d’électricité",
       "meterWater": "Relever le compteur d’eau"
+    },
+    "holiday": "Férié · {name}",
+    "holidays": {
+      "newYear": "Nouvel An",
+      "march29": "Commémoration du 29 mars",
+      "easterMonday": "Lundi de Pâques",
+      "labourDay": "Fête du Travail",
+      "ascension": "Ascension",
+      "whitMonday": "Lundi de Pentecôte",
+      "independence": "Fête de l’Indépendance",
+      "assumption": "Assomption",
+      "allSaints": "Toussaint",
+      "christmas": "Noël"
     }
   },
   "search": {
@@ -5275,6 +5294,80 @@
       "busy": "Trop de demandes en ce moment : réessaie dans un instant.",
       "failed": "La page n’a pas pu être lue. Réessaie avec une autre capture.",
       "save": "Les colis n’ont pas pu être mis à jour."
+    }
+  },
+  "whatsNew": {
+    "title": "Nouveautés",
+    "hint": "Ce qui est arrivé dans l’app ces dernières semaines.",
+    "seen": "C’est vu",
+    "seeAll": "Tout voir",
+    "items": {
+      "converter": {
+        "title": "Un convertisseur de devises",
+        "body": "Convertis vite des yuans, dollars, euros et ariary, dans les deux sens, depuis « Mes colis » ou l’accueil."
+      },
+      "listPrices": {
+        "title": "Ta liste de courses chiffrée",
+        "body": "Chaque article a son ≈ prix et la liste son total, d’après tes tickets ; le magasin le moins cher à partir de Lite."
+      },
+      "expenses": {
+        "title": "« Mes dépenses » s’ouvre à plus de monde",
+        "body": "Suis ton budget du mois, poche par poche, et vois ce qu’il te reste."
+      },
+      "loans": {
+        "title": "Prêts",
+        "body": "Note qui te doit de l’argent et ce que tu dois, et relance par WhatsApp le moment venu."
+      },
+      "parcels": {
+        "title": "Colis rangés par statut",
+        "body": "En cours, à retirer, livrés : et une capture de la page de ton transitaire met tout à jour."
+      },
+      "prices": {
+        "title": "Historique des prix",
+        "body": "Retrouve combien tu as payé chaque produit, ticket après ticket."
+      },
+      "meters": {
+        "title": "Compteurs JIRAMA",
+        "body": "Note l’index de ton eau et de ton électricité, et vois ta consommation et ta facture estimée."
+      },
+      "agenda": {
+        "title": "À venir",
+        "body": "Tes rendez-vous, rappels et échéances, jour par jour, sur un seul écran."
+      },
+      "search": {
+        "title": "Chercher partout",
+        "body": "Une seule barre pour retrouver un scan, un colis, une dépense ou un papier."
+      },
+      "health": {
+        "title": "Ma santé",
+        "body": "Ordonnances, rendez-vous, vaccins et fiche d’urgence, pour toi et tes proches."
+      },
+      "holidays": {
+        "title": "Les jours fériés dans l’agenda",
+        "body": "Les jours fériés de Madagascar apparaissent dans « À venir », sans connexion."
+      }
+    }
+  },
+  "converter": {
+    "title": "Convertisseur de devises",
+    "open": "Convertir une devise",
+    "amount": "Montant",
+    "from": "De",
+    "to": "Vers",
+    "swap": "Inverser les deux devises",
+    "resultHint": "Tape un montant",
+    "loading": "Je cherche le taux du jour…",
+    "noRate": "Aucun taux pour le moment. Connecte-toi à Internet une première fois pour le récupérer : il sera gardé ensuite sur ton téléphone.",
+    "rate": "Taux : {from} = {to}",
+    "asOf": "Taux du {date}",
+    "source": "Source : ExchangeRate-API",
+    "offline": "Pas de connexion : c’est le dernier taux connu.",
+    "stale": "Ce taux a plusieurs jours : il a peut-être bougé.",
+    "currencies": {
+      "MGA": "Ariary (MGA)",
+      "CNY": "Yuan (CNY)",
+      "USD": "Dollar (USD)",
+      "EUR": "Euro (EUR)"
     }
   }
 }
