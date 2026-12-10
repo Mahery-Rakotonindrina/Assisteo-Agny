@@ -362,3 +362,14 @@ Par ordre d’intérêt. Effort : petit, moyen, important.
 - [ ] Après la mise en production : vérifier dans Admin → Offres que « Mes dépenses » est coché pour Lite, Premium et Pro, et « Prêts » pour Premium et Pro
 - [ ] Faire relire le malgache des nouveaux textes (liste chiffrée, Nouveautés) avec le reste
 - [ ] Essayer sur téléphone : une liste de courses avec des articles déjà lus sur un ticket de caisse
+
+## 25. Propositions du 2026-12-09, faites du 2026-12-09 au 2026-12-10
+
+- [x] Relecture du malgache dans un fichier Excel, corrections appliquées d’une commande — fait (#196) : `scripts/mg-review.mjs export|import`, `docs/malgache.md`
+- [x] App encore plus légère au premier lancement — fait (#197) : supabase-js n’est chargé que s’il y a une session ou une connexion, 63 Ko de moins à l’accueil
+- [x] Jours fériés de Madagascar dans l’agenda — fait (#198) : les 10 fêtes, Pâques et les dates mobiles calculées sur l’appareil, annoncés dans « Nouveautés »
+- [x] Convertisseur de devises (yuan, dollar, euro ↔ ariary) — fait (#199) : depuis « Mes colis » et un raccourci de l’accueil, dernier taux gardé hors ligne, pour tout le monde
+- [x] Jours et mois en malgache même quand le navigateur ne connaît pas le malgache — fait (#200) : « Zoma 26 Jona » partout
+- [ ] Essayer sur téléphone : suppression du compte et « Continuer avec Google » (pas testables en local après #197), le convertisseur, les jours fériés dans l’agenda
+- [ ] Faire relire le malgache des nouveaux textes (convertisseur, jours fériés, Nouveautés) avec le reste
+- [ ] Quand le malgache sera ouvert : les notifications envoyées par le serveur (rappels, offres) ne sont qu’en français ou en anglais
