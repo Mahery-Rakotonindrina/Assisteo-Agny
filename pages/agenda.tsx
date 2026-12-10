@@ -19,6 +19,7 @@ import { collectAgenda } from "@/lib/agenda/sources";
 import type { AgendaItem, AgendaText } from "@/lib/agenda/types";
 import type { PlanFeature } from "@/lib/plans";
 import { formatAriary, formatDateWith, formatTime } from "@/lib/format";
+import { holidaysBetween, withHolidayDays } from "@/lib/holidays";
 import { rise, stagger } from "@/lib/motion";
 import { useSettings } from "@/lib/settings/SettingsProvider";
 import styles from "@/styles/Agenda.module.scss";
@@ -94,7 +95,12 @@ export default function AgendaPage() {
   const domains = useMemo(() => [...new Set(items.map((item) => item.domain))], [items]);
   const shown = filter ? items.filter((item) => item.domain === filter) : items;
   const late = shown.filter((item) => item.late).sort((a, b) => a.at - b.at);
-  const coming = groupByDay(shown.filter((item) => !item.late));
+  // Madagascar's public holidays, worked out here: a mention on their day, and a day of their own when nothing else is planned (not while a subject is filtered).
+  const holidays = useMemo(() => holidaysBetween(from, to), [from, to]);
+  // The first one names the day when two fall together.
+  const holidayOf = new Map([...holidays].reverse().map((holiday) => [holiday.day, holiday.key]));
+  const grouped = groupByDay(shown.filter((item) => !item.late));
+  const coming = filter ? grouped : withHolidayDays(grouped, holidays, (day) => ({ day, items: [] }));
 
   const text = (value: AgendaText) => t(value.key, value.params);
   const dayLabel = (day: number) => {
@@ -165,7 +171,12 @@ export default function AgendaPage() {
           coming.map((group) => (
             <motion.section key={group.day} variants={rise} className={styles.day} aria-label={dayLabel(group.day)}>
               <h2 data-today={daysBetween(now, group.day) === 0 || undefined}>{dayLabel(group.day)}</h2>
-              <ul className={styles.list}>{group.items.map(row)}</ul>
+              {holidayOf.has(group.day) && (
+                <p className={styles.holiday} data-testid="agenda-holiday">
+                  {t("agenda.holiday", { name: t(`agenda.holidays.${holidayOf.get(group.day)}`) })}
+                </p>
+              )}
+              {group.items.length > 0 && <ul className={styles.list}>{group.items.map(row)}</ul>}
             </motion.section>
           ))
         )}

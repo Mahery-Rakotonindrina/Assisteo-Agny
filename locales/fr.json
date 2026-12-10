@@ -4985,6 +4985,19 @@
       "medicineExpired": "Périmé : {name}",
       "meterElectricity": "Relever le compteur d’électricité",
       "meterWater": "Relever le compteur d’eau"
+    },
+    "holiday": "Férié · {name}",
+    "holidays": {
+      "newYear": "Nouvel An",
+      "march29": "Commémoration du 29 mars",
+      "easterMonday": "Lundi de Pâques",
+      "labourDay": "Fête du Travail",
+      "ascension": "Ascension",
+      "whitMonday": "Lundi de Pentecôte",
+      "independence": "Fête de l’Indépendance",
+      "assumption": "Assomption",
+      "allSaints": "Toussaint",
+      "christmas": "Noël"
     }
   },
   "search": {
@@ -5288,6 +5301,10 @@
     "seen": "C’est vu",
     "seeAll": "Tout voir",
     "items": {
+      "holidays": {
+        "title": "Les jours fériés dans l’agenda",
+        "body": "Les jours fériés de Madagascar apparaissent dans « À venir », sans connexion."
+      },
       "listPrices": {
         "title": "Ta liste de courses chiffrée",
         "body": "Chaque article a son ≈ prix et la liste son total, d’après tes tickets ; le magasin le moins cher à partir de Lite."

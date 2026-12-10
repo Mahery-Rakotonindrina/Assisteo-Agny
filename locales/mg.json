@@ -4985,6 +4985,19 @@
       "medicineExpired": "Lany daty : {name}",
       "meterElectricity": "Vakio ny kaonteran’ny jiro",
       "meterWater": "Vakio ny kaonteran’ny rano"
+    },
+    "holiday": "Andro tsy iasana · {name}",
+    "holidays": {
+      "newYear": "Taom-baovao",
+      "march29": "Fahatsiarovana ny 29 Martsa",
+      "easterMonday": "Alatsinain’ny Paska",
+      "labourDay": "Fetin’ny Mpiasa",
+      "ascension": "Fiakaran’i Jesosy any an-danitra",
+      "whitMonday": "Alatsinain’ny Pentekosta",
+      "independence": "Fetin’ny Fahaleovantena",
+      "assumption": "Fiakaran’i Maria an-danitra",
+      "allSaints": "Fetin’ny Olomasina",
+      "christmas": "Noely"
     }
   },
   "search": {
@@ -5288,6 +5301,10 @@
     "seen": "Hitako",
     "seeAll": "Jereo daholo",
     "items": {
+      "holidays": {
+        "title": "Ny andro tsy iasana ao amin’ny kajy",
+        "body": "Miseho ao amin’ny « Ho avy » ny andro tsy iasana eto Madagasikara, tsy mila fifandraisana."
+      },
       "listPrices": {
         "title": "Lisitry ny fiantsenana misy vidiny",
         "body": "Samy manana ny ≈ vidiny ny entana tsirairay ary ny totaliny ny lisitra, araka ny tapakila ; ny fivarotana mora indrindra manomboka amin’ny Lite."
