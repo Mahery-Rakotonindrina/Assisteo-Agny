@@ -1990,7 +1990,8 @@
     "allHidden": "All your shortcuts are hidden. Tap “Edit” to bring them back.",
     "editAria": "Edit the shortcuts",
     "agendaHint": "Reminders, appointments, due dates",
-    "yearHint": "Your year in review"
+    "yearHint": "Your year in review",
+    "converterHint": "Yuan, dollar, euro, ariary"
   },
   "food": {
     "title": "Food journal",
@@ -5301,9 +5302,9 @@
     "seen": "Got it",
     "seeAll": "See all",
     "items": {
-      "holidays": {
-        "title": "Public holidays in the agenda",
-        "body": "Madagascar’s public holidays show in “Coming up”, with no connection needed."
+      "converter": {
+        "title": "A currency converter",
+        "body": "Quickly convert yuan, dollars, euros and ariary, both ways, from “My parcels” or the home screen."
       },
       "listPrices": {
         "title": "Your shopping list, with prices",
@@ -5340,7 +5341,33 @@
       "health": {
         "title": "My health",
         "body": "Prescriptions, appointments, vaccines and the emergency card, for you and your family."
+      },
+      "holidays": {
+        "title": "Public holidays in the agenda",
+        "body": "Madagascar’s public holidays show in “Coming up”, with no connection needed."
       }
+    }
+  },
+  "converter": {
+    "title": "Currency converter",
+    "open": "Convert a currency",
+    "amount": "Amount",
+    "from": "From",
+    "to": "To",
+    "swap": "Swap the two currencies",
+    "resultHint": "Type an amount",
+    "loading": "Looking for today’s rate…",
+    "noRate": "No rate yet. Connect to the Internet once to get it: it is then kept on your phone.",
+    "rate": "Rate: {from} = {to}",
+    "asOf": "Rate of {date}",
+    "source": "Source: ExchangeRate-API",
+    "offline": "No connection: this is the last known rate.",
+    "stale": "This rate is several days old: it may have moved.",
+    "currencies": {
+      "MGA": "Ariary (MGA)",
+      "CNY": "Yuan (CNY)",
+      "USD": "Dollar (USD)",
+      "EUR": "Euro (EUR)"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ExternalLink, Plus, Scale, X } from "lucide-react";
+import { ArrowDown, Coins, ExternalLink, Plus, Scale, X } from "lucide-react";
 import { CountedLink } from "@/components/Expenses/CountedLink";
+import { CurrencyConverter } from "@/components/CurrencyConverter";
 import { PlanLock } from "@/components/PlanLock";
 import { SegmentedControl } from "@/components/SegmentedControl";
 import { useParcels } from "@/hooks/useParcels";
@@ -53,6 +54,7 @@ export function ParcelCosts({ parcel }: { parcel: Parcel }) {
 function Costs({ parcel, reseller, resellerFrom }: { parcel: Parcel; reseller: boolean; resellerFrom: AnyPlanId | null }) {
   const { t, locale } = useTranslation();
   const { name: planName } = usePlan();
+  const [converting, setConverting] = useState(false);
   const [price, setPrice] = useState(parcel.priceMga ? String(parcel.priceMga) : "");
   // The freight by the kilo has its own fields (resellers), not a fee line.
   const [fees, setFees] = useState<DraftFee[]>(() =>
@@ -189,7 +191,11 @@ function Costs({ parcel, reseller, resellerFrom }: { parcel: Parcel; reseller: b
             <Plus size={13} /> {t(`parcels.fees.${preset}`)}
           </button>
         ))}
+        <button type="button" onClick={() => setConverting(true)} data-testid="parcel-convert-open">
+          <Coins size={13} /> {t("converter.open")}
+        </button>
       </div>
+      <CurrencyConverter open={converting} onClose={() => setConverting(false)} from={foreign?.currency ?? "CNY"} />
 
       <div className={styles.total}>
         <span>

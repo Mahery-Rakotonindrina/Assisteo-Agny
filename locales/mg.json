@@ -1990,7 +1990,8 @@
     "allHidden": "Nafenina daholo ny lalana fohy rehetra. Tsindrio ny « Ovay » mba havaly.",
     "editAria": "Ovay ny lalana fohy",
     "agendaHint": "Fampahatsiahivana, fotoam-pivoriana, daty tokony hodoavina",
-    "yearHint": "Ny famintinan'ny taonanao"
+    "yearHint": "Ny famintinan'ny taonanao",
+    "converterHint": "Yuan, dolara, eoro, ariary"
   },
   "food": {
     "title": "Gazetim-pisakafoana",
@@ -5301,9 +5302,9 @@
     "seen": "Hitako",
     "seeAll": "Jereo daholo",
     "items": {
-      "holidays": {
-        "title": "Ny andro tsy iasana ao amin’ny kajy",
-        "body": "Miseho ao amin’ny « Ho avy » ny andro tsy iasana eto Madagasikara, tsy mila fifandraisana."
+      "converter": {
+        "title": "Mpanova vola vahiny",
+        "body": "Ovay haingana ny yuan, dolara, eoro ary ariary, amin’ny lafiny roa, avy ao amin’ny « Entana nalefa » na ny pejy fandraisana."
       },
       "listPrices": {
         "title": "Lisitry ny fiantsenana misy vidiny",
@@ -5340,7 +5341,33 @@
       "health": {
         "title": "Ny fahasalamako",
         "body": "Taratasim-pitsaboana, fotoana, vaksiny ary karatra vonjy maika, ho anao sy ny havanao."
+      },
+      "holidays": {
+        "title": "Ny andro tsy iasana ao amin’ny kajy",
+        "body": "Miseho ao amin’ny « Ho avy » ny andro tsy iasana eto Madagasikara, tsy mila fifandraisana."
       }
+    }
+  },
+  "converter": {
+    "title": "Mpanova vola vahiny",
+    "open": "Ovay ny vola vahiny",
+    "amount": "Vola",
+    "from": "Avy amin’ny",
+    "to": "Ho any amin’ny",
+    "swap": "Avadiho ireo vola roa",
+    "resultHint": "Soraty ny vola",
+    "loading": "Mitady ny vidin’ny andro…",
+    "noRate": "Tsy mbola misy vidiny. Mifandray amin’ny Internet indray mandeha mba haka azy: hotazonina ao amin’ny findainao avy eo.",
+    "rate": "Vidiny: {from} = {to}",
+    "asOf": "Vidin’ny {date}",
+    "source": "Loharano: ExchangeRate-API",
+    "offline": "Tsy misy fifandraisana: ity no vidiny fantatra farany.",
+    "stale": "Efa andro maromaro ity vidiny ity: mety niova izy.",
+    "currencies": {
+      "MGA": "Ariary (MGA)",
+      "CNY": "Yuan (CNY)",
+      "USD": "Dolara (USD)",
+      "EUR": "Eoro (EUR)"
     }
   }
 }

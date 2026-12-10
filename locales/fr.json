@@ -1990,7 +1990,8 @@
     "allHidden": "Tous tes raccourcis sont cachés. Appuie sur « Modifier » pour les remettre.",
     "editAria": "Modifier les raccourcis",
     "agendaHint": "Rappels, rendez-vous, échéances",
-    "yearHint": "Ton bilan de l’année"
+    "yearHint": "Ton bilan de l’année",
+    "converterHint": "Yuan, dollar, euro, ariary"
   },
   "food": {
     "title": "Journal alimentaire",
@@ -5301,9 +5302,9 @@
     "seen": "C’est vu",
     "seeAll": "Tout voir",
     "items": {
-      "holidays": {
-        "title": "Les jours fériés dans l’agenda",
-        "body": "Les jours fériés de Madagascar apparaissent dans « À venir », sans connexion."
+      "converter": {
+        "title": "Un convertisseur de devises",
+        "body": "Convertis vite des yuans, dollars, euros et ariary, dans les deux sens, depuis « Mes colis » ou l’accueil."
       },
       "listPrices": {
         "title": "Ta liste de courses chiffrée",
@@ -5340,7 +5341,33 @@
       "health": {
         "title": "Ma santé",
         "body": "Ordonnances, rendez-vous, vaccins et fiche d’urgence, pour toi et tes proches."
+      },
+      "holidays": {
+        "title": "Les jours fériés dans l’agenda",
+        "body": "Les jours fériés de Madagascar apparaissent dans « À venir », sans connexion."
       }
+    }
+  },
+  "converter": {
+    "title": "Convertisseur de devises",
+    "open": "Convertir une devise",
+    "amount": "Montant",
+    "from": "De",
+    "to": "Vers",
+    "swap": "Inverser les deux devises",
+    "resultHint": "Tape un montant",
+    "loading": "Je cherche le taux du jour…",
+    "noRate": "Aucun taux pour le moment. Connecte-toi à Internet une première fois pour le récupérer : il sera gardé ensuite sur ton téléphone.",
+    "rate": "Taux : {from} = {to}",
+    "asOf": "Taux du {date}",
+    "source": "Source : ExchangeRate-API",
+    "offline": "Pas de connexion : c’est le dernier taux connu.",
+    "stale": "Ce taux a plusieurs jours : il a peut-être bougé.",
+    "currencies": {
+      "MGA": "Ariary (MGA)",
+      "CNY": "Yuan (CNY)",
+      "USD": "Dollar (USD)",
+      "EUR": "Euro (EUR)"
     }
   }
 }
