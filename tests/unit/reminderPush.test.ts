@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mockAnalysis } from "@/lib/ai/mock";
-import { holdsReminder, isPending, nextReminderAt, planPushes, type DueRow, type PushDevice } from "@/lib/server/reminderPush";
+import { holdsReminder, isPending, nextReminderAt, planPushes, pushLocaleOf, reminderMessage, type DueRow, type PushDevice } from "@/lib/server/reminderPush";
 
 const row = (id: string, user: string, patch: Partial<DueRow> = {}): DueRow => ({
   user_id: user,
@@ -27,6 +27,13 @@ describe("planPushes", () => {
     expect(plan[0].body).toContain("19 October");
   });
 
+  it("writes insurance reminders in Malagasy, with the Malagasy month", () => {
+    const base = mockAnalysis("document", "en");
+    const insurance = { ...base, title: "Car policy", document: { ...base.document!, isInsurance: true, expiresOn: "2026-10-19" } };
+    expect(reminderMessage(insurance, "mg")).toEqual({ title: "Fiantohana: Car policy", body: "Ho tapitra amin’ny 19 Oktobra ny fiantohanao. Aza adino ny manavao azy." });
+    expect(reminderMessage({ ...base, reminder: null }, "mg").body).toBe("Nangataka ahy hampahatsiahy anao ianao.");
+  });
+
   it("skips reminders already pushed for this time, but not ones moved since", () => {
     expect(isPending(row("a", "u1", { reminder_pushed_at: "2026-10-07T09:05:00+00:00" }))).toBe(false);
     expect(isPending(row("a", "u1", { reminder_pushed_at: "2026-10-06T09:05:00+00:00" }))).toBe(true);
@@ -34,6 +41,16 @@ describe("planPushes", () => {
 
   it("ignores rows whose analysis can't be read", () => {
     expect(planPushes([row("bad", "u1", { analysis: { nope: true } })], [device("u1", "phone")], new Map())).toEqual([]);
+  });
+});
+
+describe("pushLocaleOf", () => {
+  it("gives Malagasy only with the feature, and French otherwise (as the app does)", () => {
+    expect(pushLocaleOf("mg", true)).toBe("mg");
+    expect(pushLocaleOf("mg", false)).toBe("fr");
+    expect(pushLocaleOf("en", false)).toBe("en");
+    expect(pushLocaleOf("fr", true)).toBe("fr");
+    expect(pushLocaleOf(null, true)).toBe("fr");
   });
 });
 
