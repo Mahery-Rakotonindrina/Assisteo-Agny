@@ -6,7 +6,8 @@ import { getPlansConfig } from "@/lib/server/planConfig";
 import { dueNotices, noticeKey, noticeMessage, type PlanNotice } from "@/lib/server/planReminders";
 import { redis } from "@/lib/server/redis";
 import { sendToDevice } from "@/lib/server/pushSend";
-import { reachableDevices, type PushDevice, type PushLocale } from "@/lib/server/reminderPush";
+import { pushLocalesFor } from "@/lib/server/pushLocales";
+import { reachableDevices, type PushDevice } from "@/lib/server/reminderPush";
 import { reportError } from "@/lib/server/reportError";
 import { listSubscriptions } from "@/lib/server/subscriptions";
 import { accountsEnabled, supabaseAdmin } from "@/lib/server/supabaseAdmin";
@@ -76,9 +77,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         ])
       : [{ data: [], error: null }, { data: [] }];
     if (devices.error) throw devices.error;
-    const locales = new Map<string, PushLocale>(
-      (settings.data ?? []).map((row) => [row.user_id as string, (row as { locale?: string | null }).locale === "en" ? "en" : "fr"]),
-    );
+    const locales = await pushLocalesFor(db, (settings.data ?? []) as Array<{ user_id: string; locale?: string | null }>, Date.now());
 
     let sent = 0;
     let retried = 0;

@@ -52,4 +52,16 @@ describe("plan reminders", () => {
     });
     expect(noticeMessage({ ...notice, stage: "ended" }, "en").title).toBe("Your Premium plan has ended");
   });
+
+  it("words it in Malagasy, and a plan created without a Malagasy name keeps its French one", () => {
+    const notice = { email: "a@x.mg", plan: "premium" as const, endsAt: Date.UTC(2026, 10, 12, 21), stage: "soon" as const };
+    expect(noticeMessage(notice, "mg")).toEqual({
+      title: "Efa ho lasa ny tolotrao Premium",
+      body: "Hijanona aorian’ny 12 Novambra izy. Havaozy mba hitazonana ny tombontsoanao.",
+    });
+    expect(noticeMessage({ ...notice, stage: "ended" }, "mg").title).toBe("Lasa ny tolotrao Premium");
+    const created = { ...notice, name: { fr: "Famille", en: "Family" } };
+    expect(noticeMessage(created, "mg").title).toContain("Famille");
+    expect(noticeMessage(created, "en").title).toContain("Family");
+  });
 });
