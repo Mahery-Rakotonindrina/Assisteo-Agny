@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { CloudOff, LoaderCircle, RotateCcw, TriangleAlert, X } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -46,14 +46,14 @@ export function PendingScans() {
   };
 
   return (
-    <motion.section variants={rise} className={styles.pending} aria-live="polite">
+    <m.section variants={rise} className={styles.pending} aria-live="polite">
       <h2>
         <CloudOff size={16} /> {t("queue.title", { count: items.length })}
       </h2>
       <ul>
         <AnimatePresence initial={false}>
           {items.map((item) => (
-            <motion.li key={item.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
+            <m.li key={item.id} layout initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- local data URL */}
               <img src={item.first.thumbnail.dataUrl} alt="" />
               <div className={styles.text}>
@@ -85,10 +85,10 @@ export function PendingScans() {
                   <X size={16} />
                 </button>
               )}
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
       </ul>
-    </motion.section>
+    </m.section>
   );
 }

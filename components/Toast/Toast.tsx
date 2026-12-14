@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { spring } from "@/lib/motion";
@@ -34,7 +34,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div className={styles.viewport} aria-live="polite">
         <AnimatePresence>
           {toast && (
-            <motion.div
+            <m.div
               key={toast.id}
               className={`${styles.toast} ${styles[toast.tone]}`}
               initial={{ opacity: 0, y: -24, scale: 0.92 }}
@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   {toast.action.label}
                 </button>
               )}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

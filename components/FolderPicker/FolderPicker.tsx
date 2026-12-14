@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { Check, Folder, FolderPlus, Star, X } from "lucide-react";
 import { useHistory } from "@/hooks/useHistory";
@@ -54,7 +54,7 @@ export function FolderPicker({ entry }: { entry: HistoryEntry }) {
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             className={styles.panel}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -84,7 +84,7 @@ export function FolderPicker({ entry }: { entry: HistoryEntry }) {
                 </button>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

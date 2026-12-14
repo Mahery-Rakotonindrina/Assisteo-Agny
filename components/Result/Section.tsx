@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { rise } from "@/lib/motion";
 import styles from "./Result.module.scss";
@@ -14,12 +14,12 @@ type SectionProps = {
 /** A titled card that rises in as part of its parent's stagger. */
 export function Section({ title, icon, className, children }: SectionProps) {
   return (
-    <motion.section variants={rise} className={className ? `${styles.section} ${className}` : styles.section}>
+    <m.section variants={rise} className={className ? `${styles.section} ${className}` : styles.section}>
       <h2 className={styles.sectionTitle}>
         {icon}
         {title}
       </h2>
       {children}
-    </motion.section>
+    </m.section>
   );
 }

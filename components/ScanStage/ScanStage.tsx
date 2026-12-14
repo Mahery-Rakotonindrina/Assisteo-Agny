@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { easeOut, spring } from "@/lib/motion";
 import styles from "./ScanStage.module.scss";
@@ -28,7 +28,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
 
   return (
     <div className={styles.stage}>
-      <motion.div
+      <m.div
         className={styles.frame}
         initial={{ opacity: 0, scale: 0.92, rotate: -1.5 }}
         animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -40,7 +40,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
         {scanning && (
           <>
             <div className={styles.grid} aria-hidden />
-            <motion.div
+            <m.div
               className={styles.laser}
               aria-hidden
               initial={{ top: "0%" }}
@@ -48,7 +48,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
               transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
             />
             {hotspots.map((spot) => (
-              <motion.span
+              <m.span
                 key={`${spot.x}-${spot.y}`}
                 className={styles.hotspot}
                 style={{ left: spot.x, top: spot.y }}
@@ -62,7 +62,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
         )}
 
         {(["tl", "tr", "bl", "br"] as const).map((corner, index) => (
-          <motion.span
+          <m.span
             key={corner}
             className={`${styles.corner} ${styles[corner]}`}
             initial={{ opacity: 0, scale: 1.4 }}
@@ -75,7 +75,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
             aria-hidden
           />
         ))}
-      </motion.div>
+      </m.div>
 
       {scanning && (
         <div className={styles.status} aria-live="polite">
@@ -85,7 +85,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
             ))}
           </div>
           <AnimatePresence mode="wait">
-            <motion.p
+            <m.p
               key={step}
               className={styles.step}
               initial={{ opacity: 0, y: 10 }}
@@ -99,7 +99,7 @@ export function ScanStage({ src, steps, scanning }: ScanStageProps) {
                 <span />
                 <span />
               </span>
-            </motion.p>
+            </m.p>
           </AnimatePresence>
         </div>
       )}

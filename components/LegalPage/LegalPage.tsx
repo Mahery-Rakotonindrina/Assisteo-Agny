@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { ArrowLeft, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Logo } from "@/components/Logo";
@@ -28,8 +28,8 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
   return (
     <>
       <Seo title={`${doc.title} · Assisteo Agny`} description={t(`meta.${kind}`)} path={`/${kind}`} />
-      <motion.article className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.article className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <div className={styles.topRow}>
             <Button variant="secondary" size="icon" onClick={back} aria-label={t("nav.back")}>
               <ArrowLeft />
@@ -39,10 +39,10 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
           <h1>{doc.title}</h1>
           <p className={styles.updated}>{t("legal.updated", { date: updated })}</p>
           <p className={styles.intro}>{doc.intro}</p>
-        </motion.header>
+        </m.header>
 
         {doc.sections.map((section) => (
-          <motion.section key={section.heading} variants={rise} className={styles.section}>
+          <m.section key={section.heading} variants={rise} className={styles.section}>
             <h2>{section.heading}</h2>
             {section.body.map((block, index) =>
               typeof block === "string" ? (
@@ -55,11 +55,11 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
                 </ul>
               ),
             )}
-          </motion.section>
+          </m.section>
         ))}
 
         {(config.publisher || config.contactEmail) && (
-          <motion.section variants={rise} className={styles.section}>
+          <m.section variants={rise} className={styles.section}>
             <h2>{config.publisher ? t("legal.publisherTitle") : t("legal.contactTitle")}</h2>
             {config.publisher && <p>{t("legal.publishedBy", { name: config.publisher })}</p>}
             {config.contactEmail && (
@@ -67,13 +67,13 @@ export function LegalPage({ kind }: { kind: LegalKind }) {
                 <Mail size={16} /> {config.contactEmail}
               </a>
             )}
-          </motion.section>
+          </m.section>
         )}
 
-        <motion.footer variants={rise} className={styles.footer}>
+        <m.footer variants={rise} className={styles.footer}>
           <Link href={`/${other}`}>{t(`legal.${other}`)}</Link>
-        </motion.footer>
-      </motion.article>
+        </m.footer>
+      </m.article>
     </>
   );
 }

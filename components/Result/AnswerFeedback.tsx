@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import { Check, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -50,15 +50,15 @@ export function AnswerFeedback({ entry }: { entry: HistoryEntry }) {
   };
 
   return (
-    <motion.section variants={rise} className={styles.feedback} aria-live="polite">
+    <m.section variants={rise} className={styles.feedback} aria-live="polite">
       <AnimatePresence mode="wait" initial={false}>
         {given ? (
-          <motion.p key="thanks" className={styles.feedbackThanks} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: easeOut }}>
+          <m.p key="thanks" className={styles.feedbackThanks} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: easeOut }}>
             <Check size={16} strokeWidth={3} />
             {t("feedback.thanks")}
-          </motion.p>
+          </m.p>
         ) : choosingReason ? (
-          <motion.div key="reasons" className={styles.feedbackBody} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: easeOut }}>
+          <m.div key="reasons" className={styles.feedbackBody} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: easeOut }}>
             <strong>{t("feedback.why")}</strong>
             <div className={styles.feedbackReasons}>
               {reasons.map((reason) => (
@@ -70,9 +70,9 @@ export function AnswerFeedback({ entry }: { entry: HistoryEntry }) {
             <button type="button" className={styles.feedbackSkip} disabled={sending} onClick={() => void send("down")}>
               {t("feedback.skip")}
             </button>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div key="ask" className={styles.feedbackAsk} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+          <m.div key="ask" className={styles.feedbackAsk} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
             <strong>{t("feedback.title")}</strong>
             <div className={styles.feedbackVotes}>
               <button type="button" disabled={sending} onClick={() => void send("up")} aria-label={t("feedback.yes")}>
@@ -90,10 +90,10 @@ export function AnswerFeedback({ entry }: { entry: HistoryEntry }) {
                 <ThumbsDown size={17} /> {t("feedback.no")}
               </button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       {failed && <p className={styles.feedbackError}>{t("feedback.error")}</p>}
-    </motion.section>
+    </m.section>
   );
 }

@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { ChevronRight, FileDown, FileSpreadsheet, House, Plus, ScanLine } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -73,37 +73,37 @@ export default function InventoryPage() {
   return (
     <>
       <Seo title={`${t("inventory.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("inventory.title")}</h1>
           <p>{t("inventory.subtitle")}</p>
-        </motion.header>
+        </m.header>
 
         {known && readOnly && items.length > 0 && (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <PlanLock plan={planFor("inventory")} text={t("inventory.readOnly", { plan: planName })} />
-          </motion.div>
+          </m.div>
         )}
 
         {!known || (readOnly && isLoading) ? null : readOnly && items.length === 0 ? (
-          <motion.div variants={rise} className={styles.locked}>
+          <m.div variants={rise} className={styles.locked}>
             <PlanLock plan={planFor("inventory")} text={t("inventory.locked", { plan: planName })} />
             <ul>
               {(["list", "warranty", "papers", "export"] as const).map((key) => (
                 <li key={key}>{t(`inventory.pitch.${key}`)}</li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         ) : opened ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <ItemDetail key={opened.id} item={opened} readOnly={readOnly} canRemind={canRemind} onBack={() => open(null)} />
-          </motion.div>
+          </m.div>
         ) : creating && !readOnly ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <ItemForm canRemind={canRemind} onDone={(id) => open(id ?? null)} />
-          </motion.div>
+          </m.div>
         ) : !isLoading && items.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("inventory.emptyTitle")}
               body={t("inventory.emptyBody")}
@@ -118,10 +118,10 @@ export default function InventoryPage() {
                 </div>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.div variants={rise} className={styles.stats} data-testid="inventory-totals">
+            <m.div variants={rise} className={styles.stats} data-testid="inventory-totals">
               <span>
                 <small>{t("inventory.export.count")}</small>
                 <strong>{totals.count}</strong>
@@ -130,10 +130,10 @@ export default function InventoryPage() {
                 <small>{t("inventory.export.total")}</small>
                 <strong>{formatAriary(totals.totalMga, locale)}</strong>
               </span>
-            </motion.div>
+            </m.div>
 
             {rooms.map((group) => (
-              <motion.section key={group.room} variants={rise} className={styles.room}>
+              <m.section key={group.room} variants={rise} className={styles.room}>
                 <h2>
                   {t(`inventory.rooms.${group.room}`)} <span>{formatAriary(group.totalMga, locale)}</span>
                 </h2>
@@ -159,10 +159,10 @@ export default function InventoryPage() {
                     );
                   })}
                 </ul>
-              </motion.section>
+              </m.section>
             ))}
 
-            <motion.div variants={rise} className={styles.row}>
+            <m.div variants={rise} className={styles.row}>
               {!readOnly && (
                 <>
                   <Button variant="secondary" icon={<Plus />} onClick={() => go({ new: "1" })}>
@@ -173,8 +173,8 @@ export default function InventoryPage() {
                   </Button>
                 </>
               )}
-            </motion.div>
-            <motion.div variants={rise} className={styles.section}>
+            </m.div>
+            <m.div variants={rise} className={styles.section}>
               <h3>{t("inventory.export.heading")}</h3>
               <p className={styles.hint}>{t("inventory.export.hint")}</p>
               <div className={styles.row}>
@@ -185,10 +185,10 @@ export default function InventoryPage() {
                   {t("inventory.export.xlsx")}
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

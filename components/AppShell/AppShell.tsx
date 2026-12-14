@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { FamilyInvitation } from "@/components/FamilyInvitation";
 import { PlanTheme } from "@/components/PlanTheme";
@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
       {/* Enter-only page transition: exit animations would outlive the
           previous page's CSS module, which Next unloads on navigation. */}
-      <motion.main
+      <m.main
         key={router.pathname}
         className={`${styles.main} ${showTabBar ? styles.withTabBar : ""}`}
         initial={hasNavigated ? { opacity: 0, y: 14, filter: "blur(6px)" } : false}
@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         transition={{ duration: 0.45, ease: easeOut }}
       >
         {children}
-      </motion.main>
+      </m.main>
       {showTabBar && <TabBar />}
       <PlanTheme />
       <PlanWelcome />

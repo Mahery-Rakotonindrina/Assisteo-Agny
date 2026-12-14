@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { ArrowUp, Mic, RotateCcw, Share2, Sparkles, Square, Trash2, Volume2 } from "lucide-react";
 import { useToast } from "@/components/Toast";
@@ -217,7 +217,7 @@ export function ScanChat({ entry, initialQuestion, onInitialQuestion }: ScanChat
         <div className={styles.thread} aria-live="polite">
           <AnimatePresence initial={false}>
             {chat.map((message, index) => (
-              <motion.div
+              <m.div
                 key={message.at}
                 className={`${styles.bubble} ${message.role === "user" ? styles.user : styles.assistant}`}
                 initial={{ opacity: 0, y: 10, scale: 0.97 }}
@@ -239,15 +239,15 @@ export function ScanChat({ entry, initialQuestion, onInitialQuestion }: ScanChat
                     </button>
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
           {sending && (
-            <motion.div className={`${styles.bubble} ${styles.assistant} ${styles.typing}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} aria-label={t("chat.thinking")}>
+            <m.div className={`${styles.bubble} ${styles.assistant} ${styles.typing}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} aria-label={t("chat.thinking")}>
               <span />
               <span />
               <span />
-            </motion.div>
+            </m.div>
           )}
           {!sending && !awaitingAnswer && suggestions.length > 0 && (
             <div className={styles.more}>

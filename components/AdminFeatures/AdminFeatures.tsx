@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { ListChecks, Power, PowerOff, Save, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -146,7 +146,7 @@ export function AdminFeatures({ token, plansVersion = 0 }: { token: string; plan
   };
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card} aria-labelledby="admin-features-title">
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card} aria-labelledby="admin-features-title">
       <div>
         <h2 className={styles.title} id="admin-features-title">
           <ListChecks size={18} /> {t("admin.features.title")}
@@ -327,6 +327,6 @@ export function AdminFeatures({ token, plansVersion = 0 }: { token: string; plan
           {t("admin.features.review")}
         </Button>
       )}
-    </motion.section>
+    </m.section>
   );
 }

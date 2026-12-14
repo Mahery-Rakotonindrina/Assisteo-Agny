@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CalendarClock, ChevronDown, Copy, IdCard, Mail, Pencil, Plus, RefreshCw, Save, Search, Square, Trash2, Users, X } from "lucide-react";
@@ -215,10 +215,10 @@ export function AdminSubscriptions({ token, owner }: { token: string; owner: boo
 
   if (failure) {
     return (
-      <motion.section variants={rise} initial="hidden" animate="show" className={styles.card}>
+      <m.section variants={rise} initial="hidden" animate="show" className={styles.card}>
         <Header />
         <p className={styles.error}>{failure === "disabled" ? t("admin.subs.disabled") : t("admin.error")}</p>
-      </motion.section>
+      </m.section>
     );
   }
   if (!rows) return <div className={styles.card} aria-busy />;
@@ -297,7 +297,7 @@ export function AdminSubscriptions({ token, owner }: { token: string; owner: boo
   };
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card}>
       <Header />
 
       <div className={styles.summary}>
@@ -386,7 +386,7 @@ export function AdminSubscriptions({ token, owner }: { token: string; owner: boo
               </button>
               <AnimatePresence initial={false}>
                 {open && (
-                  <motion.div
+                  <m.div
                     className={styles.more}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
@@ -463,7 +463,7 @@ export function AdminSubscriptions({ token, owner }: { token: string; owner: boo
                         ))}
                       </ol>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </li>
@@ -489,7 +489,7 @@ export function AdminSubscriptions({ token, owner }: { token: string; owner: boo
         }}
       />
       <AdminAccountCard token={token} email={cardEmail} onClose={() => setCardEmail(null)} />
-    </motion.section>
+    </m.section>
   );
 }
 
@@ -643,8 +643,8 @@ function SheetForm({
   };
 
   return (
-    <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.form
+    <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.form
         className={styles.sheet}
         data-plan={draft.plan}
         data-plan-color={chosen?.color}
@@ -782,8 +782,8 @@ function SheetForm({
             {emails.length > 1 && !editing ? t("admin.subs.saveMany", { count: emails.length }) : t("admin.save")}
           </Button>
         </div>
-      </motion.form>
-    </motion.div>
+      </m.form>
+    </m.div>
   );
 }
 

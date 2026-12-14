@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { AlertTriangle, MessageCircle, PackagePlus, Pencil, Plus, Trash2, Wallet } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -55,19 +55,19 @@ export default function ShopPage() {
   return (
     <>
       <Seo title={`${t("shop.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("shop.title")}</h1>
           <p>{t("shop.subtitle")}</p>
-        </motion.header>
+        </m.header>
 
         {!known ? null : !has("shop") ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <PlanLock plan={planFor("shop")} text={t("shop.locked", { plan: planName })} />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.section variants={rise} className={styles.totals} aria-label={t("shop.totals.label")} data-testid="shop-totals">
+            <m.section variants={rise} className={styles.totals} aria-label={t("shop.totals.label")} data-testid="shop-totals">
               <div className={styles.total}>
                 <small>{t("shop.totals.today")}</small>
                 <strong data-testid="day-sold">{money(day.soldMga)}</strong>
@@ -83,18 +83,18 @@ export default function ShopPage() {
                 <strong data-testid="total-owed">{money(totalOwed(debts))}</strong>
                 <span>{t("shop.totals.owedBy", { count: debts.length })}</span>
               </div>
-            </motion.section>
+            </m.section>
 
             {low.length > 0 && (
-              <motion.div variants={rise} className={styles.alert} role="status" data-testid="low-stock">
+              <m.div variants={rise} className={styles.alert} role="status" data-testid="low-stock">
                 <strong>
                   <AlertTriangle size={16} aria-hidden /> {t("shop.stock.lowTitle", { count: low.length })}
                 </strong>
                 <span>{low.map((product) => `${product.name} (${product.stock})`).join(", ")}</span>
-              </motion.div>
+              </m.div>
             )}
 
-            <motion.div variants={rise}>
+            <m.div variants={rise}>
               <SegmentedControl
                 ariaLabel={t("shop.title")}
                 value={tab}
@@ -105,10 +105,10 @@ export default function ShopPage() {
                   { value: "credit", label: t("shop.tabs.credit") },
                 ]}
               />
-            </motion.div>
+            </m.div>
 
             {tab === "sales" && (
-              <motion.section variants={rise} className={styles.group}>
+              <m.section variants={rise} className={styles.group}>
                 <div className={styles.row}>
                   <Button icon={<Plus />} onClick={() => setSheet({ kind: "sale" })} data-testid="sale-new">
                     {t("shop.sale.new")}
@@ -158,11 +158,11 @@ export default function ShopPage() {
                     ))}
                   </ul>
                 )}
-              </motion.section>
+              </m.section>
             )}
 
             {tab === "stock" && (
-              <motion.section variants={rise} className={styles.group}>
+              <m.section variants={rise} className={styles.group}>
                 <div className={styles.row}>
                   <Button icon={<PackagePlus />} onClick={() => setSheet({ kind: "product" })} data-testid="product-new">
                     {t("shop.product.add")}
@@ -190,11 +190,11 @@ export default function ShopPage() {
                     ))}
                   </ul>
                 )}
-              </motion.section>
+              </m.section>
             )}
 
             {tab === "credit" && (
-              <motion.section variants={rise} className={styles.group}>
+              <m.section variants={rise} className={styles.group}>
                 {debts.length === 0 ? (
                   <EmptyState title={t("shop.credit.emptyTitle")} body={t("shop.credit.emptyBody")} />
                 ) : (
@@ -219,7 +219,7 @@ export default function ShopPage() {
                     ))}
                   </ul>
                 )}
-              </motion.section>
+              </m.section>
             )}
 
             <ExpenseSheet open={sheet !== null} title={sheetTitle} onClose={close}>
@@ -229,7 +229,7 @@ export default function ShopPage() {
             </ExpenseSheet>
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

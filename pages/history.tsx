@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import { scanMatcher } from "@/lib/globalSearch";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useDeferredValue, useMemo, useState, useSyncExternalStore } from "react";
 import { CalendarDays, CheckCheck, FileDown, Folder, ScanLine, Search, Star, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -182,8 +182,8 @@ export default function HistoryPage() {
     <>
       <Seo title={`${t("history.title")} · ${t("meta.title")}`} noindex />
 
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <div className={styles.headerRow}>
             <h1>{t("history.title")}</h1>
             {entries.length > 0 &&
@@ -199,10 +199,10 @@ export default function HistoryPage() {
               ))}
           </div>
           {entries.length > 0 && <p>{t("history.count", { count: entries.length })}</p>}
-        </motion.header>
+        </m.header>
 
         {!isLoading && entries.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("history.emptyTitle")}
               body={t(email ? "history.emptyBodySignedIn" : "history.emptyBody")}
@@ -213,10 +213,10 @@ export default function HistoryPage() {
                 </Button>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.div variants={rise} className={styles.tools}>
+            <m.div variants={rise} className={styles.tools}>
               <label className={styles.search}>
                 <Search size={18} />
                 <input
@@ -243,7 +243,7 @@ export default function HistoryPage() {
                         setFilter(value);
                       }}
                     >
-                      {active && <motion.span layoutId="history-filter" className={styles.chipPill} transition={spring} />}
+                      {active && <m.span layoutId="history-filter" className={styles.chipPill} transition={spring} />}
                       <span className={styles.chipLabel}>
                         {value !== "all" && <span className={styles.dot} />}
                         {value === "all" ? t("history.all") : t(`categories.${value}`)}
@@ -301,7 +301,7 @@ export default function HistoryPage() {
                 </div>
               )}
               {showSwipeHint && <p className={styles.hint}>{t("history.swipeHint")}</p>}
-            </motion.div>
+            </m.div>
 
             {selecting && (
               <div className={styles.selectBar} role="toolbar" aria-label={t("historyPdf.export")}>
@@ -329,7 +329,7 @@ export default function HistoryPage() {
               <div className={styles.groups}>
                 <AnimatePresence initial={false}>
                   {groups.map((group) => (
-                    <motion.section
+                    <m.section
                       key={group.day}
                       layout
                       className={styles.group}
@@ -341,7 +341,7 @@ export default function HistoryPage() {
                       <div className={styles.items}>
                         <AnimatePresence initial={false}>
                           {group.items.map((entry, index) => (
-                            <motion.div
+                            <m.div
                               key={entry.id}
                               layout
                               initial={{ opacity: 0, y: 12 }}
@@ -360,18 +360,18 @@ export default function HistoryPage() {
                                 onToggle={selecting ? toggle : undefined}
                                 selected={selected.has(entry.id)}
                               />
-                            </motion.div>
+                            </m.div>
                           ))}
                         </AnimatePresence>
                       </div>
-                    </motion.section>
+                    </m.section>
                   ))}
                 </AnimatePresence>
               </div>
             )}
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

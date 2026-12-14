@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { Car, Lightbulb, TriangleAlert, Wrench } from "lucide-react";
 import type { Analysis } from "@/lib/ai/schema";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -64,7 +64,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           </h4>
           <ul className={styles.maintenance}>
             {vehicle.maintenance.map((item, index) => (
-              <motion.li
+              <m.li
                 key={`${item.task}-${index}`}
                 initial={{ opacity: 0, x: -10 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -73,7 +73,7 @@ export function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
               >
                 <span>{item.task}</span>
                 <span className={styles.interval}>{item.interval}</span>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
         </div>

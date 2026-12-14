@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Check, MailPlus } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -65,8 +65,8 @@ export function FamilyInvitation() {
   return (
     <AnimatePresence>
       {shown && (
-        <motion.div className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <motion.div
+        <m.div className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <m.div
             className={styles.sheet}
             role="dialog"
             aria-modal="true"
@@ -92,8 +92,8 @@ export function FamilyInvitation() {
                 {t("plans.family.later")}
               </Button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

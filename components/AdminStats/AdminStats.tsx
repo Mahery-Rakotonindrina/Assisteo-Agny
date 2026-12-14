@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { MessageCircle, RefreshCw, ScanLine, Smartphone, ThumbsDown, ThumbsUp, Timer } from "lucide-react";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -58,7 +58,7 @@ export function AdminStats({ token }: { token: string }) {
   const dayLabel = (date: string) => formatDateWith(new Date(`${date}T12:00:00Z`), locale, { day: "numeric", month: "short" });
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card}>
       <div className={styles.head}>
         <div>
           <h2>{t("admin.stats.title")}</h2>
@@ -88,7 +88,7 @@ export function AdminStats({ token }: { token: string }) {
             return (
               <div key={day.date} className={styles.bar} title={`${dayLabel(day.date)} : ${count}`}>
                 <span className={styles.barValue}>{count > 0 ? count : ""}</span>
-                <motion.span
+                <m.span
                   className={styles.barFill}
                   initial={{ height: 0 }}
                   animate={{ height: `${(count / maxDay) * 100}%` }}
@@ -164,7 +164,7 @@ export function AdminStats({ token }: { token: string }) {
           </ul>
         )}
       </div>
-    </motion.section>
+    </m.section>
   );
 }
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useMemo, useState } from "react";
 import { BellRing, CalendarDays, Car, FolderLock, Gauge, HandCoins, HeartPulse, House, Package, Pill, Plus, Sprout, Syringe, Wallet, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
@@ -134,14 +134,14 @@ export default function AgendaPage() {
   return (
     <>
       <Seo title={`${t("agenda.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("agenda.title")}</h1>
           <p>{t("agenda.lead")}</p>
-        </motion.header>
+        </m.header>
 
         {domains.length > 1 && (
-          <motion.div variants={rise} className={styles.chips} role="group" aria-label={t("agenda.filter")}>
+          <m.div variants={rise} className={styles.chips} role="group" aria-label={t("agenda.filter")}>
             <button type="button" aria-pressed={filter === null} onClick={() => setFilter(null)}>
               {t("agenda.all")}
             </button>
@@ -153,23 +153,23 @@ export default function AgendaPage() {
                 </button>
               );
             })}
-          </motion.div>
+          </m.div>
         )}
 
         {late.length > 0 && (
-          <motion.section variants={rise} className={styles.late} aria-labelledby="agenda-late">
+          <m.section variants={rise} className={styles.late} aria-labelledby="agenda-late">
             <h2 id="agenda-late">{t("agenda.late")}</h2>
             <ul className={styles.list}>{late.map(row)}</ul>
-          </motion.section>
+          </m.section>
         )}
 
         {coming.length === 0 && late.length === 0 ? (
-          <motion.p variants={rise} className={styles.empty}>
+          <m.p variants={rise} className={styles.empty}>
             {t("agenda.empty", { days })}
-          </motion.p>
+          </m.p>
         ) : (
           coming.map((group) => (
-            <motion.section key={group.day} variants={rise} className={styles.day} aria-label={dayLabel(group.day)}>
+            <m.section key={group.day} variants={rise} className={styles.day} aria-label={dayLabel(group.day)}>
               <h2 data-today={daysBetween(now, group.day) === 0 || undefined}>{dayLabel(group.day)}</h2>
               {holidayOf.has(group.day) && (
                 <p className={styles.holiday} data-testid="agenda-holiday">
@@ -177,19 +177,19 @@ export default function AgendaPage() {
                 </p>
               )}
               {group.items.length > 0 && <ul className={styles.list}>{group.items.map(row)}</ul>}
-            </motion.section>
+            </m.section>
           ))
         )}
 
-        <motion.div variants={rise} className={styles.more}>
+        <m.div variants={rise} className={styles.more}>
           <small>{t("agenda.until", { date: until })}</small>
           {days < MAX_DAYS && (
             <button type="button" onClick={() => setDays(days + STEP_DAYS)}>
               <Plus size={16} aria-hidden /> {t("agenda.more", { days: STEP_DAYS })}
             </button>
           )}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </>
   );
 }

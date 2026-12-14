@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type FormEvent } from "react";
 import { Download, Gauge, Gift, KeyRound, LockKeyhole, Smartphone, LogOut, MessageCircle, Minus, Plus, Save, ShieldAlert, UserRound, Wifi } from "lucide-react";
 import { AdminAccounts } from "@/components/AdminAccounts";
@@ -182,8 +182,8 @@ export default function AdminPage() {
     <>
       <Seo title={`${t("admin.title")} · ${t("meta.title")}`} noindex />
 
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("admin.title")}</h1>
           <p>{t("admin.subtitle")}</p>
           {config && actor && (
@@ -191,7 +191,7 @@ export default function AdminPage() {
               <UserRound size={14} /> {owner ? t("admin.signedInOwner") : t("admin.signedInAs", { email: actor })}
             </p>
           )}
-        </motion.header>
+        </m.header>
 
         {config && <AdminSubscriptions token={token} owner={owner} />}
         {config && <AdminAccounts token={token} />}
@@ -202,7 +202,7 @@ export default function AdminPage() {
         {config && <AdminStats token={token} />}
 
         {!config ? (
-          <motion.form
+          <m.form
             variants={rise}
             className={styles.card}
             onSubmit={(event) => {
@@ -249,9 +249,9 @@ export default function AdminPage() {
                 {t("admin.unlockAccount")}
               </Button>
             )}
-          </motion.form>
+          </m.form>
         ) : (
-          <motion.form variants={rise} className={styles.card} onSubmit={(event) => void save(event)}>
+          <m.form variants={rise} className={styles.card} onSubmit={(event) => void save(event)}>
             {!config.durable && (
               <p className={styles.warning}>
                 <ShieldAlert size={16} /> {t("admin.notDurable")}
@@ -303,7 +303,7 @@ export default function AdminPage() {
             <Button variant="ghost" block icon={<LogOut />} onClick={logout}>
               {t("admin.logout")}
             </Button>
-          </motion.form>
+          </m.form>
         )}
 
         {config && <AppVersionCard token={token} owner={owner} />}
@@ -311,7 +311,7 @@ export default function AdminPage() {
         {config && <AdminReports token={token} />}
         {config && owner && <AdminLog token={token} />}
         {config && owner && <AdminTwoFactor token={token} onSession={keepSession} />}
-      </motion.div>
+      </m.div>
     </>
   );
 }
@@ -413,7 +413,7 @@ function AppVersionCard({ token, owner }: { token: string; owner: boolean }) {
   );
 
   return (
-    <motion.form variants={rise} initial="hidden" animate="show" className={styles.card} onSubmit={(event) => void save(event)}>
+    <m.form variants={rise} initial="hidden" animate="show" className={styles.card} onSubmit={(event) => void save(event)}>
       <div>
         <h2 className={styles.cardTitle}>{t("admin.appTitle")}</h2>
         <p className={styles.cardSubtitle}>{t("admin.appSubtitle")}</p>
@@ -430,6 +430,6 @@ function AppVersionCard({ token, owner }: { token: string; owner: boolean }) {
       ) : (
         <p className={styles.hint}>{t("admin.ownerEdits")}</p>
       )}
-    </motion.form>
+    </m.form>
   );
 }
