@@ -5369,5 +5369,12 @@
       "USD": "Dollar (USD)",
       "EUR": "Euro (EUR)"
     }
+  },
+  "backupReminder": {
+    "title": "Tes données ne sont que sur ce téléphone",
+    "body": "Si tu le perds ou le changes, tout part avec. Télécharge une copie, ou crée un compte pour tout retrouver.",
+    "download": "Télécharger une copie",
+    "signUp": "Créer un compte",
+    "later": "Plus tard"
   }
 }

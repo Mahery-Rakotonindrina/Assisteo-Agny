@@ -59,6 +59,7 @@ export const EXPORT_DEVICE_SOURCES: Record<string, CopyFile | `left out: ${strin
   "services/recentSearches.ts": "left out: the last five words searched, kept for convenience on this device",
   "services/pendingReferral.ts": "left out: a referral code received by a link, not the person's data",
   "services/weeklySummary.ts": "left out: only the id of a scheduled notification, a technical identifier",
+  "services/backupReminder.ts": "left out: when the last copy was made, a bookmark for the home card",
   "services/syncCursor.ts": "left out: where a sync stopped, a technical bookmark",
   "services/aiKeyStore.ts": "left out: the personal AI key is a secret",
   "lib/supabase.ts": "left out: the session's tokens are secrets",
