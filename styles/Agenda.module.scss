@@ -74,6 +74,18 @@
   color: var(--accent-text);
 }
 
+// A public holiday: a discreet chip under the day.
+.holiday {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .list {
   display: flex;
   flex-direction: column;

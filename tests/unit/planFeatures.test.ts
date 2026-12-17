@@ -40,12 +40,12 @@ vi.mock("@/lib/server/subscriptions", () => ({
  */
 const ladder: Record<PlanId, PlanFeature[]> = {
   free: [],
-  lite: ["reminders", "parcelCosts", "pdfExport", "ownKey", "plants", "meterAlerts", "priceCompare"],
-  premium: ["reminders", "parcelCosts", "pdfExport", "ownKey", "plants", "meterAlerts", "priceCompare", "deepAnalysis", "multiPage", "parcelAutoTrack", "garage", "inventory"],
-  pro: ["reminders", "parcelCosts", "pdfExport", "ownKey", "plants", "meterAlerts", "priceCompare", "deepAnalysis", "multiPage", "parcelAutoTrack", "garage", "inventory", "reseller", "shop"],
+  lite: ["reminders", "parcelCosts", "pdfExport", "ownKey", "plants", "meterAlerts", "priceCompare", "expenses"],
+  premium: ["reminders", "parcelCosts", "pdfExport", "ownKey", "plants", "meterAlerts", "priceCompare", "deepAnalysis", "multiPage", "parcelAutoTrack", "garage", "inventory", "expenses", "loans"],
+  pro: ["reminders", "parcelCosts", "pdfExport", "ownKey", "plants", "meterAlerts", "priceCompare", "deepAnalysis", "multiPage", "parcelAutoTrack", "garage", "inventory", "reseller", "shop", "expenses", "loans"],
   unlimited: ["reminders", "parcelCosts", "pdfExport", "ownKey", "deepAnalysis", "multiPage", "parcelAutoTrack", "garage", "inventory", "reseller", "expenses", "loans", "plants", "meterAlerts", "priceCompare", "shop", "malagasy"],
 };
-const ladderFrom: Record<PlanFeature, PlanId> = { ownKey: "lite", parcelCosts: "lite", parcelAutoTrack: "premium", reseller: "pro", deepAnalysis: "premium", multiPage: "premium", pdfExport: "lite", garage: "premium", inventory: "premium", reminders: "lite", expenses: "unlimited", loans: "unlimited", plants: "lite", meterAlerts: "lite", priceCompare: "lite", shop: "pro", malagasy: "unlimited" };
+const ladderFrom: Record<PlanFeature, PlanId> = { ownKey: "lite", parcelCosts: "lite", parcelAutoTrack: "premium", reseller: "pro", deepAnalysis: "premium", multiPage: "premium", pdfExport: "lite", garage: "premium", inventory: "premium", reminders: "lite", expenses: "lite", loans: "premium", plants: "lite", meterAlerts: "lite", priceCompare: "lite", shop: "pro", malagasy: "unlimited" };
 
 const clone = (settings: FeatureSettings): FeatureSettings => JSON.parse(JSON.stringify(settings)) as FeatureSettings;
 const sorted = (features: Iterable<PlanFeature>) => [...features].sort();
@@ -81,12 +81,12 @@ describe("features by plan: nothing changes until the owner changes something", 
       const settings = planFeatureList(plan, defaultPlansConfig);
       expect(planPerks(plan, limits, t, "fr", (feature) => settings.includes(feature))).toEqual(planPerks(plan, limits, t, "fr"));
     }
-    expect(planPerks("lite", limits, t, "fr").slice(3)).toEqual(["plans.features.reminders", "plans.features.parcelCosts", "plans.features.pdfExport", "plans.features.ownKey", "plans.features.plants", "plans.features.meterAlerts", "plans.features.priceCompare"]);
+    expect(planPerks("lite", limits, t, "fr").slice(3)).toEqual(["plans.features.reminders", "plans.features.parcelCosts", "plans.features.pdfExport", "plans.features.ownKey", "plans.features.plants", "plans.features.meterAlerts", "plans.features.priceCompare", "plans.features.expenses"]);
     const lines = (id: "lite" | "premium" | "pro", below: "lite" | "premium" | null) =>
       offerLines({ id, features: ladder[id], deepPerMonth: 60 }, below && { id: below, features: ladder[below] }, ["limits"], t, "fr");
     expect(lines("pro", "premium")).toEqual([{ text: "plans.features.allPremium", inherit: true }, { text: "limits" }, { text: 'plans.features.deep {"count":"60"}' }, { text: "plans.features.clients" }, { text: "plans.features.reseller" }, { text: "parcelLots.perk" }, { text: "plans.features.shop" }]);
-    expect(lines("premium", "lite").map((line) => line.text)).toEqual(["plans.features.allLite", "limits", 'plans.features.deep {"count":"60"}', "plans.features.priority", "plans.features.multiPage", "forwarder.perk", "plans.features.parcelAutoTrack", "plans.features.garage", "plans.features.inventory"]);
-    expect(lines("lite", null).map((line) => line.text)).toEqual(["limits", "plans.features.reminders", "plans.features.parcelCosts", "plans.features.pdfExport", "plans.features.ownKey", "plans.features.plants", "plans.features.meterAlerts", "plans.features.priceCompare"]);
+    expect(lines("premium", "lite").map((line) => line.text)).toEqual(["plans.features.allLite", "limits", 'plans.features.deep {"count":"60"}', "plans.features.priority", "plans.features.multiPage", "forwarder.perk", "plans.features.parcelAutoTrack", "plans.features.garage", "plans.features.inventory", "plans.features.loans"]);
+    expect(lines("lite", null).map((line) => line.text)).toEqual(["limits", "plans.features.reminders", "plans.features.parcelCosts", "plans.features.pdfExport", "plans.features.ownKey", "plans.features.plants", "plans.features.meterAlerts", "plans.features.priceCompare", "plans.features.expenses"]);
   });
 
   it("falls back on the ladder in the app until the server sent its list", () => {
@@ -97,7 +97,7 @@ describe("features by plan: nothing changes until the owner changes something", 
     expect(planSuggested({ featureFrom: { garage: "pro" } }, "garage")).toBe("pro");
     expect(planSuggested({ featureFrom: { garage: null } }, "garage")).toBeNull();
     // A feature the server doesn't know yet (an app newer than it): the ladder.
-    expect(planSuggested({ featureFrom: {} }, "expenses")).toBe("unlimited");
+    expect(planSuggested({ featureFrom: {} }, "malagasy")).toBe("unlimited");
   });
 });
 
@@ -186,14 +186,14 @@ describe("stored settings", () => {
   it("gives a feature added after the save its default plans, and cleans the rest", () => {
     const stored = clone(defaultFeatureSettings);
     stored.features.premium = ["garage", "garage", "nope" as PlanFeature];
-    delete (stored.featureStatus as Partial<FeatureSettings["featureStatus"]>).expenses;
+    delete (stored.featureStatus as Partial<FeatureSettings["featureStatus"]>).malagasy;
     stored.featureStatus.garage = { mode: "weird" as "on", testers: ["A@b.co", "a@b.co"] };
     const merged = withFeatureDefaults(stored);
     expect(merged.features.premium).toEqual(["garage"]);
-    expect(merged.features.unlimited).toContain("expenses");
-    expect(merged.features.pro).not.toContain("expenses");
+    expect(merged.features.unlimited).toContain("malagasy");
+    expect(merged.features.pro).not.toContain("malagasy");
     expect(merged.featureStatus.garage).toEqual({ mode: "on", testers: ["a@b.co"] });
-    expect(merged.featureStatus.expenses).toEqual({ mode: "on", testers: [] });
+    expect(merged.featureStatus.malagasy).toEqual({ mode: "on", testers: [] });
   });
 
   it("validates what the Admin sends", async () => {

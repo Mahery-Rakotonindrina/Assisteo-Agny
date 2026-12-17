@@ -1,3 +1,4 @@
+import { formatDateWith } from "@/lib/format";
 import { AnalysisSchema, normalizeStoredAnalysis, type Analysis } from "@/lib/ai/schema";
 import { seatLive, seatWins, shareableSeats } from "@/lib/familySeats";
 import { activePlan, activeSubscription, defaultFeatureSettings, defaultPlansConfig, effectiveFeatures, type CustomPlan, type FeatureDiff, type FeatureGrant, type FeatureSettings, type PlanFeature, type PlansConfig, type SubscriptionPlanId } from "@/lib/plans";
@@ -28,7 +29,16 @@ export function pushChannel(device: Pick<PushDevice, "platform">): PushChannel {
 export function reachableDevices<T extends Pick<PushDevice, "platform">>(devices: T[], enabled: Record<PushChannel, boolean>) {
   return devices.filter((device) => enabled[pushChannel(device)]);
 }
-export type PushLocale = "fr" | "en";
+export type PushLocale = "fr" | "en" | "mg";
+
+/**
+ * The language of a push from the language the user chose (synced settings): like the app, which shows
+ * Malagasy only with the plan feature "malagasy", a user without it gets French.
+ */
+export function pushLocaleOf(stored: string | null | undefined, hasMalagasy: boolean): PushLocale {
+  if (stored === "en") return "en";
+  return stored === "mg" && hasMalagasy ? "mg" : "fr";
+}
 export type PlannedPush = { device: PushDevice; entryId: string; title: string; body: string };
 
 const texts = {
@@ -42,17 +52,18 @@ const texts = {
     insuranceTitle: (name: string) => `Insurance: ${name}`,
     insuranceBody: (date: string) => `Your insurance expires on ${date}. Remember to renew it.`,
   },
+  mg: {
+    body: "Nangataka ahy hampahatsiahy anao ianao.",
+    insuranceTitle: (name: string) => `Fiantohana: ${name}`,
+    insuranceBody: (date: string) => `Ho tapitra amin’ny ${date} ny fiantohanao. Aza adino ny manavao azy.`,
+  },
 };
 
 export function reminderMessage(analysis: Analysis, locale: PushLocale) {
   const t = texts[locale];
   const expires = analysis.document?.isInsurance ? analysis.document.expiresOn : null;
   if (expires) {
-    const date = new Date(`${expires}T12:00:00Z`).toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", {
-      day: "numeric",
-      month: "long",
-      timeZone: "UTC",
-    });
+    const date = formatDateWith(new Date(`${expires}T12:00:00Z`), locale, { day: "numeric", month: "long", timeZone: "UTC" });
     return { title: t.insuranceTitle(analysis.title), body: t.insuranceBody(date) };
   }
   return { title: analysis.reminder?.title ?? analysis.title, body: analysis.reminder?.body ?? t.body };

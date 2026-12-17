@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { History, ListChecks, Package, ScanLine, Settings2, ShieldCheck } from "lucide-react";
 import { usePlan } from "@/hooks/usePlan";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -42,10 +42,10 @@ export function TabBar() {
               aria-label={t(`nav.${key}`)}
               onClick={() => !active && haptics.tap()}
             >
-              {active && <motion.span layoutId="tab-pill" className={styles.pill} transition={spring} />}
-              <motion.span className={styles.icon} animate={{ scale: active ? 1.08 : 1 }} transition={spring}>
+              {active && <m.span layoutId="tab-pill" className={styles.pill} transition={spring} />}
+              <m.span className={styles.icon} animate={{ scale: active ? 1.08 : 1 }} transition={spring}>
                 <Icon size={20} strokeWidth={active ? 2.4 : 2} />
-              </motion.span>
+              </m.span>
               <span className={styles.label}>{barLabel(t(`nav.bar.${key}`))}</span>
             </Link>
           );

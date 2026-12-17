@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type FormEvent } from "react";
 import { Gift, Save } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -53,7 +53,7 @@ export function AdminReferral({ token }: { token: string }) {
   };
 
   return (
-    <motion.form variants={rise} initial="hidden" animate="show" className={shared.card} onSubmit={(event) => void save(event)} data-testid="admin-referral">
+    <m.form variants={rise} initial="hidden" animate="show" className={shared.card} onSubmit={(event) => void save(event)} data-testid="admin-referral">
       <div>
         <h2 className={shared.title}>
           <Gift size={18} /> {t("referralBonus.admin.title")}
@@ -77,6 +77,6 @@ export function AdminReferral({ token }: { token: string }) {
           </Button>
         </>
       )}
-    </motion.form>
+    </m.form>
   );
 }

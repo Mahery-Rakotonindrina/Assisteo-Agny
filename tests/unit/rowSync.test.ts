@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createRowSync, type SyncedRecord, type SyncedStore } from "@/services/rowSync";
 
-// What the server got and how it answers (services/rowSync.ts writes through supabase()).
+// What the server got and how it answers (services/rowSync.ts writes through getSupabase()).
 const server = vi.hoisted(() => ({ upserts: [] as string[][], refuse: new Set<string>(), offline: false }));
 vi.mock("@/lib/supabase", () => ({
-  supabase: () => ({
+  getSupabase: async () => ({
     from: () => ({
       select: () => ({ order: () => ({ range: async () => ({ data: [], error: null }) }) }),
       upsert: async (rows: { id: string } | { id: string }[]) => {

@@ -1,7 +1,7 @@
 import { clear, createStore, del, get, set, values } from "idb-keyval";
 import { acceptHouseholdLoanRow, gatherHouseholdLoans, GONE_AUTHOR, isMineRow, personalCopy, type HouseholdLoan, type HouseholdLoanRecord, type HouseholdLoanRow, type HouseholdRepaymentRow } from "@/lib/householdLoans";
 import { cappedRepayment, loanRemaining } from "@/lib/loans";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { createId } from "./historyStore";
 import { cleanLoanFields, loanStore, type LoanFields } from "./loanStore";
 import { createRowSync } from "./rowSync";
@@ -122,7 +122,7 @@ export const householdLoanStore = {
       return true;
     }
     if (!asLender) return false;
-    const { data, error } = await supabase().rpc("household_remove_repayment", { p_id: repaymentId });
+    const { data, error } = await (await getSupabase()).rpc("household_remove_repayment", { p_id: repaymentId });
     if (error || data !== true) return false;
     // The other members drop it on their next sync; here, at once.
     await del(repaymentId, db());

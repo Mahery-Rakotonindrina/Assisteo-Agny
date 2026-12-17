@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { BookOpen, CalendarDays, CalendarRange, Car, Download, HeartPulse, Sprout, FolderLock, HandCoins, History, House, Search, ListChecks, Package, ScanLine, Settings2, ShieldCheck, Smartphone, Store, UserRound, Wallet, WalletCards } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { useAiStatus } from "@/hooks/useAiStatus";
@@ -85,7 +85,7 @@ export function Sidebar() {
           const active = pathname === href || (href === "/history" && pathname === "/result");
           return (
             <Link key={key} href={href} className={`${styles.link} ${active ? styles.active : ""}`} aria-current={active ? "page" : undefined}>
-              {active && <motion.span layoutId="sidebar-pill" className={styles.pill} transition={spring} />}
+              {active && <m.span layoutId="sidebar-pill" className={styles.pill} transition={spring} />}
               <Icon size={19} />
               <span>{t(`nav.${key}`)}</span>
             </Link>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Apple, ArrowRight, Box, Car, Check, CloudOff, FileText, Files, FlaskConical, ImageUp, Lightbulb, LogIn, Package, QrCode, RotateCcw, Search, Sparkles, X } from "lucide-react";
 import { AccountSheet } from "@/components/AccountSheet";
@@ -14,6 +14,8 @@ import { PagesTray } from "@/components/PagesTray";
 import { PendingScans } from "@/components/PendingScans";
 import { Shortcuts } from "@/components/Shortcuts";
 import { WeekCard } from "@/components/WeekCard";
+import { BackupReminder } from "@/components/BackupReminder";
+import { WhatsNewCard } from "@/components/WhatsNew";
 import { YearBanner } from "@/components/YearBanner";
 import { PlanBadge } from "@/components/PlanBadge";
 import { PlanNotice } from "@/components/PlanWelcome";
@@ -145,7 +147,7 @@ export default function ScanPage() {
 
       <AnimatePresence mode="wait" initial={false}>
         {state.phase === "idle" ? (
-          <motion.div
+          <m.div
             key="idle"
             className={`${styles.idle} ${hasReminder ? styles.idleWithReminder : ""}`}
             variants={stagger}
@@ -154,7 +156,7 @@ export default function ScanPage() {
             exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
           >
             <div className={styles.intro}>
-              <motion.header variants={rise} className={styles.header}>
+              <m.header variants={rise} className={styles.header}>
                 <div className={styles.greetingRow}>
                   <p className={styles.greeting} suppressHydrationWarning>
                     {t(`scan.greeting.${greetingKey()}`)}
@@ -194,20 +196,20 @@ export default function ScanPage() {
                   </div>
                 )}
                 <PlanNotice />
-              </motion.header>
+              </m.header>
 
               {aiStatus.status === "demo" && (
                 // One line: the details (for whoever runs the server) open on a tap.
-                <motion.div variants={rise} className={styles.demoBanner} role="note">
+                <m.div variants={rise} className={styles.demoBanner} role="note">
                   <FlaskConical size={16} />
                   <details>
                     <summary>{t("scan.demoTitle")}</summary>
                     <p>{t("scan.demoBody")}</p>
                   </details>
-                </motion.div>
+                </m.div>
               )}
 
-              <motion.div variants={rise} className={`${styles.modes} ${picking ? styles.modesPick : ""}`}>
+              <m.div variants={rise} className={`${styles.modes} ${picking ? styles.modesPick : ""}`}>
                 <SegmentedControl
                   size="lg"
                   ariaLabel="Mode"
@@ -222,7 +224,7 @@ export default function ScanPage() {
                   })}
                 />
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.p
+                  <m.p
                     key={picking ? "pick" : mode}
                     className={`${styles.modeHint} ${picking ? styles.modeHintPick : ""}`}
                     initial={{ opacity: 0, y: 6 }}
@@ -231,11 +233,11 @@ export default function ScanPage() {
                     transition={{ duration: 0.22, ease: easeOut }}
                   >
                     {picking ? t("scan.pickHint") : t(`scan.modeHints.${mode}`)}
-                  </motion.p>
+                  </m.p>
                 </AnimatePresence>
                 {/* How to frame the photo for this mode, before taking it. */}
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.p
+                  <m.p
                     key={`framing-${mode}`}
                     className={styles.framing}
                     initial={{ opacity: 0 }}
@@ -245,21 +247,21 @@ export default function ScanPage() {
                   >
                     <Lightbulb aria-hidden />
                     {t(`scan.framing.${mode}`)}
-                  </motion.p>
+                  </m.p>
                 </AnimatePresence>
-              </motion.div>
+              </m.div>
 
-              <motion.ol variants={rise} className={styles.how} aria-label={t("scan.how")}>
+              <m.ol variants={rise} className={styles.how} aria-label={t("scan.how")}>
                 {(["how1", "how2", "how3"] as const).map((key, index) => (
                   <li key={key}>
                     <span>{index + 1}</span>
                     {t(`scan.${key}`)}
                   </li>
                 ))}
-              </motion.ol>
+              </m.ol>
             </div>
 
-            <motion.div variants={rise} className={styles.capture}>
+            <m.div variants={rise} className={styles.capture}>
               {trial.exhausted && trial.limit !== null ? (
                 <TrialOver limit={trial.limit} kind={trial.kind} plan={trial.plan} canUseOwnKey={trial.canUseOwnKey} />
               ) : (
@@ -288,31 +290,40 @@ export default function ScanPage() {
                   </div>
                 </>
               )}
-            </motion.div>
+            </m.div>
 
             <PendingScans />
 
             {hasReminder && (
-              <motion.div variants={rise} className={styles.reminderSlot}>
+              <m.div variants={rise} className={styles.reminderSlot}>
                 <NextReminder entries={entries} />
-              </motion.div>
+              </m.div>
             )}
 
             {/* "Mes dépenses" and "Prêts" have no other way in on a phone: their shortcuts show even before the first scan. */}
             {(recent.length > 0 || has("expenses") || inHousehold || keptExpenses || has("loans") || keptLoans) && (
-              <motion.div variants={rise}>
+              <m.div variants={rise}>
                 <Shortcuts entries={entries} />
-              </motion.div>
+              </m.div>
             )}
 
             {/* Sundays only, under the shortcuts: it never pushes the scan buttons down. */}
             <WeekCard />
 
-            {/* 1 December to 31 January: the review of the year. */}
-            <YearBanner />
+            {/* The year review and the news show together; the reminder to copy the data only when alone (see .homeCards). */}
+            <div className={styles.homeCards}>
+              {/* 1 December to 31 January: the review of the year. */}
+              <YearBanner />
+
+              {/* What arrived since the last visit, once (never to a newcomer): under the year banner, both small. */}
+              <WhatsNewCard ready={!historyLoading} hasData={entries.length > 0} />
+
+              {/* No account, data on the phone, no copy for 30 days. */}
+              <BackupReminder onSignIn={() => setSigningIn(true)} />
+            </div>
 
             {!historyLoading && recent.length === 0 && (
-              <motion.section variants={rise} className={styles.recent}>
+              <m.section variants={rise} className={styles.recent}>
                 <div className={styles.sectionHead}>
                   <h2>{t("examples.title")}</h2>
                 </div>
@@ -329,11 +340,11 @@ export default function ScanPage() {
                 <Link href="/decouvrir" className={styles.discoverMore}>
                   {t("scan.discover")} <ArrowRight size={14} />
                 </Link>
-              </motion.section>
+              </m.section>
             )}
 
             {recent.length > 0 && (
-              <motion.section variants={rise} className={styles.recent}>
+              <m.section variants={rise} className={styles.recent}>
                 <div className={styles.sectionHead}>
                   <h2>{t("scan.recent")}</h2>
                   <Link href="/history" className={styles.seeAll}>
@@ -345,11 +356,11 @@ export default function ScanPage() {
                     <HistoryItem key={entry.id} entry={entry} variant={isDesktop ? "tile" : "row"} />
                   ))}
                 </div>
-              </motion.section>
+              </m.section>
             )}
-          </motion.div>
+          </m.div>
         ) : state.phase === "collecting" ? (
-          <motion.div key="pages" className={styles.working} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+          <m.div key="pages" className={styles.working} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
             <PagesTray
               pages={pages.list}
               adding={pages.adding}
@@ -360,9 +371,9 @@ export default function ScanPage() {
               onAnalyzeEach={() => void pages.analyzeEach().then((outcomes) => outcomes && reportParcels(outcomes))}
               onCancel={reset}
             />
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="stage"
             className={styles.working}
             initial={{ opacity: 0 }}
@@ -395,25 +406,25 @@ export default function ScanPage() {
             )}
 
             {state.phase === "codes" && (
-              <motion.div className={styles.codes} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: easeOut }}>
+              <m.div className={styles.codes} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: easeOut }}>
                 <h2>
                   <QrCode size={18} /> {t("codes.found", { count: state.codes.length })}
                 </h2>
                 <p>{t("codes.free")}</p>
                 <CodeList codes={state.codes} />
-              </motion.div>
+              </m.div>
             )}
 
             {state.phase === "queued" && (
-              <motion.div className={styles.queued} role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: easeOut }}>
+              <m.div className={styles.queued} role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: easeOut }}>
                 <CloudOff size={22} />
                 <h2>{t("queue.queuedTitle")}</h2>
                 <p>{t("queue.queuedBody")}</p>
-              </motion.div>
+              </m.div>
             )}
 
             {state.phase === "error" && (
-              <motion.div
+              <m.div
                 className={styles.error}
                 role="alert"
                 initial={{ opacity: 0, y: 16 }}
@@ -422,7 +433,7 @@ export default function ScanPage() {
               >
                 <h2>{t("errors.title")}</h2>
                 <p>{t(`errors.${state.error}`)}</p>
-              </motion.div>
+              </m.div>
             )}
 
             <div className={styles.actions}>
@@ -465,7 +476,7 @@ export default function ScanPage() {
                 </Button>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

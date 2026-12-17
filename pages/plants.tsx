@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { ChevronRight, Droplets, Plus, ScanLine, Sprout } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -81,42 +81,42 @@ export default function PlantsPage() {
   return (
     <>
       <Seo title={`${t("plants.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("plants.title")}</h1>
           <p>{t("plants.subtitle")}</p>
-        </motion.header>
+        </m.header>
 
         {known && readOnly && plants.length > 0 && (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <PlanLock plan={planFor("plants")} text={t("plants.readOnly", { plan: planName })} />
-          </motion.div>
+          </m.div>
         )}
 
         {!known || (readOnly && isLoading) ? null : readOnly && plants.length === 0 ? (
-          <motion.div variants={rise} className={styles.locked}>
+          <m.div variants={rise} className={styles.locked}>
             <PlanLock plan={planFor("plants")} text={t("plants.locked", { plan: planName })} />
             <ul>
               {(["watering", "reminder", "check"] as const).map((key) => (
                 <li key={key}>{t(`plants.pitch.${key}`)}</li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         ) : opened ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <PlantDetail key={opened.id} plant={opened} onBack={() => open(null)} readOnly={readOnly} />
-          </motion.div>
+          </m.div>
         ) : creating ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <PlantForm
               onDone={(id) => {
                 setCreating(false);
                 if (id) open(id);
               }}
             />
-          </motion.div>
+          </m.div>
         ) : !isLoading && plants.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("plants.emptyTitle")}
               body={t("plants.emptyBody")}
@@ -131,34 +131,34 @@ export default function PlantsPage() {
                 </div>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
             {toWater.length > 0 && (
-              <motion.section variants={rise} className={styles.group}>
+              <m.section variants={rise} className={styles.group}>
                 <h2 className={styles.subTitle}>{t("plants.toWaterToday")}</h2>
                 <ul className={styles.plants}>{toWater.map(row)}</ul>
-              </motion.section>
+              </m.section>
             )}
             {later.length > 0 && (
-              <motion.section variants={rise} className={styles.group}>
+              <m.section variants={rise} className={styles.group}>
                 {toWater.length > 0 && <h2 className={styles.subTitle}>{t("plants.later")}</h2>}
                 <ul className={styles.plants}>{later.map(row)}</ul>
-              </motion.section>
+              </m.section>
             )}
             {!readOnly && (
-              <motion.div variants={rise} className={styles.row}>
+              <m.div variants={rise} className={styles.row}>
                 <Button variant="secondary" icon={<Plus />} onClick={() => setCreating(true)}>
                   {t("plants.add")}
                 </Button>
                 <Button variant="ghost" href="/?mode=object" icon={<ScanLine />}>
                   {t("plants.scan")}
                 </Button>
-              </motion.div>
+              </m.div>
             )}
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

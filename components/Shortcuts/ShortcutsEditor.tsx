@@ -1,7 +1,7 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { ArrowDown, ArrowUp, BookOpen, CalendarDays, CalendarRange, Car, FolderLock, HandCoins, HeartPulse, House, Receipt, RotateCcw, Sprout, Store, Wallet, WalletCards, X } from "lucide-react";
+import { ArrowDown, ArrowUp, BookOpen, CalendarDays, CalendarRange, Car, Coins, FolderLock, HandCoins, HeartPulse, House, Receipt, RotateCcw, Sprout, Store, Wallet, WalletCards, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Toggle } from "@/components/Toggle";
@@ -31,6 +31,7 @@ const meta: Record<HomeShortcutKey, { title: string; Icon: LucideIcon }> = {
   pockets: { title: "expenses.pockets.title", Icon: WalletCards },
   loans: { title: "loans.title", Icon: HandCoins },
   year: { title: "year.title", Icon: CalendarRange },
+  converter: { title: "converter.title", Icon: Coins },
 };
 
 type Props = { open: boolean; onClose: () => void; entries: HistoryEntry[] };
@@ -79,8 +80,8 @@ function Sheet({ onClose, entries }: Omit<Props, "open">) {
   };
 
   return (
-    <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.div
+    <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.div
         className={styles.sheet}
         role="dialog"
         aria-modal="true"
@@ -131,8 +132,8 @@ function Sheet({ onClose, entries }: Omit<Props, "open">) {
           </Button>
           <Button onClick={onClose}>{t("shortcuts.done")}</Button>
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { Lightbulb, Timer } from "lucide-react";
 import { useNow } from "@/hooks/useNow";
@@ -32,7 +32,7 @@ export function ScanWait({ mode, modeIcon, startedAt }: ScanWaitProps) {
   }, [tips.length]);
 
   return (
-    <motion.div
+    <m.div
       className={styles.wait}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -55,7 +55,7 @@ export function ScanWait({ mode, modeIcon, startedAt }: ScanWaitProps) {
         <div className={styles.tip}>
           <Lightbulb className={styles.tipIcon} />
           <AnimatePresence mode="wait" initial={false}>
-            <motion.p
+            <m.p
               key={tip}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -63,10 +63,10 @@ export function ScanWait({ mode, modeIcon, startedAt }: ScanWaitProps) {
               transition={{ duration: 0.25, ease: easeOut }}
             >
               {tips[tip % tips.length]}
-            </motion.p>
+            </m.p>
           </AnimatePresence>
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }

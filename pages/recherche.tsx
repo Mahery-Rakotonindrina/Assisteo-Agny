@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, BookOpen, Car, FolderLock, Gauge, HandCoins, HeartPulse, History, House, ListChecks, Package, Search, Sprout, TrendingUp, Wallet, X, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
@@ -171,13 +171,13 @@ export default function SearchPage() {
   return (
     <>
       <Seo title={`${t("search.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("search.title")}</h1>
           <p>{t("search.lead")}</p>
-        </motion.header>
+        </m.header>
 
-        <motion.form variants={rise} role="search" className={styles.bar} onSubmit={submit}>
+        <m.form variants={rise} role="search" className={styles.bar} onSubmit={submit}>
           <Search size={20} aria-hidden />
           <input
             ref={input}
@@ -203,10 +203,10 @@ export default function SearchPage() {
               <X size={16} />
             </button>
           )}
-        </motion.form>
+        </m.form>
 
         {!ready ? (
-          <motion.div variants={rise} className={styles.start}>
+          <m.div variants={rise} className={styles.start}>
             {recent.length > 0 ? (
               <section aria-labelledby="recent-title">
                 <div className={styles.recentHead}>
@@ -242,11 +242,11 @@ export default function SearchPage() {
               <p className={styles.hint}>{t("search.hint")}</p>
             )}
             <p className={styles.hint}>{t("search.hintAmount")}</p>
-          </motion.div>
+          </m.div>
         ) : results.length === 0 ? (
-          <motion.p variants={rise} className={styles.none} role="status">
+          <m.p variants={rise} className={styles.none} role="status">
             {t("search.none", { query: asked.trim() })}
-          </motion.p>
+          </m.p>
         ) : (
           <div className={styles.results}>
             <p className="visually-hidden" role="status">
@@ -255,7 +255,7 @@ export default function SearchPage() {
             {results.map((result) => {
               const Icon = icons[result.domain] ?? BookOpen;
               return (
-                <motion.section key={result.domain} variants={rise} className={styles.group} aria-labelledby={`search-${result.domain}`}>
+                <m.section key={result.domain} variants={rise} className={styles.group} aria-labelledby={`search-${result.domain}`}>
                   <div className={styles.groupHead}>
                     <Icon size={18} aria-hidden />
                     <h2 id={`search-${result.domain}`}>{t(`search.domains.${result.domain}`)}</h2>
@@ -277,12 +277,12 @@ export default function SearchPage() {
                       {t("search.seeAll", { count: result.count })} <ArrowRight size={14} aria-hidden />
                     </Link>
                   )}
-                </motion.section>
+                </m.section>
               );
             })}
           </div>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

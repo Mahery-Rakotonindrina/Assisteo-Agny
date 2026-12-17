@@ -241,7 +241,7 @@ describe("the debt acknowledgment route", () => {
     state.account = false;
     expect((await call(body)).statusCode).toBe(401);
     state.account = true;
-    state.plan = "pro";
+    state.plan = "lite";
     const refused = await call(body);
     expect(refused.statusCode).toBe(403);
     expect(refused.body.error?.code).toBe("plan_required");

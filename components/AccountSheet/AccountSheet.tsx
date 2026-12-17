@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowLeft, ClipboardPaste, Cloud, Loader2, Mail, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -152,7 +152,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           ref={backdrop}
           className={styles.backdrop}
           initial={{ opacity: 0 }}
@@ -160,7 +160,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
           exit={{ opacity: 0 }}
           onClick={close}
         >
-          <motion.div
+          <m.div
             className={styles.sheet}
             role="dialog"
             aria-modal
@@ -186,7 +186,7 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
 
             <AnimatePresence mode="wait" initial={false}>
               {step === "email" ? (
-                <motion.form
+                <m.form
                   key="email"
                   className={styles.step}
                   onSubmit={(event) => void sendCode(event)}
@@ -233,9 +233,9 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
                   </Button>
                   <p className={styles.small}>{t("account.noPassword")}</p>
                   <LegalConsent onNavigate={close} />
-                </motion.form>
+                </m.form>
               ) : (
-                <motion.div
+                <m.div
                   key="code"
                   className={styles.step}
                   initial={{ opacity: 0, x: 30 }}
@@ -281,11 +281,11 @@ export function AccountSheet({ open, onClose }: AccountSheetProps) {
                     {resendIn > 0 ? t("account.resendIn", { seconds: resendIn }) : t("account.resend")}
                   </button>
                   <p className={styles.small}>{t("account.checkSpam")}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -347,10 +347,10 @@ describe("export", () => {
 });
 
 describe("plan and backups", () => {
-  it("is for the Admin plan only while tested", () => {
-    expect(planFor("expenses")).toBe("unlimited");
-    expect(hasFeature("pro", "expenses")).toBe(false);
-    expect(hasFeature("unlimited", "expenses")).toBe(true);
+  it("is from Lite", () => {
+    expect(planFor("expenses")).toBe("lite");
+    expect(hasFeature("free", "expenses")).toBe(false);
+    expect(hasFeature("lite", "expenses")).toBe(true);
   });
 
   it("backs up the expenses table", () => {

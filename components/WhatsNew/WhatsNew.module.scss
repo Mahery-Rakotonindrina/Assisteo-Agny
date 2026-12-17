@@ -1,0 +1,139 @@
+@use "../../styles/mixins" as *;
+
+// Discreet: a small card under the shortcuts, never above the scan buttons.
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.55rem 0.5rem 0.5rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 0.4rem;
+
+  svg {
+    flex: none;
+    color: var(--accent-text);
+  }
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+
+.seen {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0 0.7rem;
+  font-size: 0.85rem;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+}
+
+.line {
+  @include pressable;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.4rem;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+
+  & + & {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  strong {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  small {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 0.3rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  color: var(--accent-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+// The Discover page: every entry, two columns on a computer.
+.list {
+  @include card;
+  padding: 0.4rem;
+}
+
+@include desktop {
+  .card {
+    padding: 0.65rem 0.6rem 0.55rem;
+  }
+
+  .line:hover {
+    background: var(--accent-soft);
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5rem;
+
+    .line + .line {
+      border-top: none;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Check, Gift, Minus, Square, X } from "lucide-react";
@@ -142,8 +142,8 @@ function CardSheet({ token, email, onClose }: { token: string; email: string; on
   };
 
   return (
-    <motion.div ref={backdrop} className={shared.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.div
+    <m.div ref={backdrop} className={shared.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.div
         className={`${shared.sheet} ${shared.sheetPadded}`}
         data-plan={card?.plan === "free" ? undefined : (card?.customPlan?.id ?? card?.plan)}
         data-plan-color={card?.customPlan?.color}
@@ -282,7 +282,7 @@ function CardSheet({ token, email, onClose }: { token: string; email: string; on
             </ol>
           </>
         )}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

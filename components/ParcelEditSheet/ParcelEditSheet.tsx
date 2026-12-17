@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Plus, Save, X } from "lucide-react";
@@ -137,8 +137,8 @@ function Form({ parcel, onClose, clients, phoneOf }: Omit<Props, "open">) {
   };
 
   return (
-    <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.form
+    <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.form
         className={styles.sheet}
         role="dialog"
         aria-modal="true"
@@ -317,8 +317,8 @@ function Form({ parcel, onClose, clients, phoneOf }: Omit<Props, "open">) {
             {t("parcels.save")}
           </Button>
         </div>
-      </motion.form>
-    </motion.div>
+      </m.form>
+    </m.div>
   );
 }
 

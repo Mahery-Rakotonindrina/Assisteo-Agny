@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { BellRing, Camera, Check, ShieldCheck, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -92,7 +92,7 @@ function Walkthrough({ steps, onFinish }: { steps: Step[]; onFinish: () => void 
   const permissionSteps = steps.filter((item): item is PermissionKind => item === "camera" || item === "notifications");
 
   return (
-    <motion.div
+    <m.div
       className={styles.overlay}
       role="dialog"
       aria-modal
@@ -110,7 +110,7 @@ function Walkthrough({ steps, onFinish }: { steps: Step[]; onFinish: () => void 
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={step}
           className={styles.step}
           initial={{ opacity: 0, x: 40 }}
@@ -169,9 +169,9 @@ function Walkthrough({ steps, onFinish }: { steps: Step[]; onFinish: () => void 
               </div>
             </>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -252,19 +252,19 @@ function Illustration({ children, pulse, wiggle, badge }: IllustrationProps) {
           <span className={`${styles.ring} ${styles.ringDelayed}`} />
         </>
       )}
-      <motion.div
+      <m.div
         className={styles.disc}
         initial={{ scale: 0.6, rotate: -10 }}
         animate={wiggle ? { scale: 1, rotate: [0, -12, 10, -6, 4, 0] } : { scale: 1, rotate: 0 }}
         transition={wiggle ? { scale: spring, rotate: { duration: 1.2, delay: 0.3, repeat: Infinity, repeatDelay: 2.2 } } : spring}
       >
         {children}
-      </motion.div>
+      </m.div>
       <AnimatePresence>
         {badge && (
-          <motion.span className={styles.badge} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}>
+          <m.span className={styles.badge} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}>
             <Check size={18} strokeWidth={3} />
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
     </div>

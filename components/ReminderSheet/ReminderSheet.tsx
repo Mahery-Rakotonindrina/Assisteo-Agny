@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useMemo, useState } from "react";
 import { Bell, BellOff, CalendarPlus, Repeat, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -92,8 +92,8 @@ export function ReminderSheet({ open, current, repeat: currentRepeat, suggestedH
   return (
     <AnimatePresence>
       {open && (
-        <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-          <motion.div
+        <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+          <m.div
             className={styles.sheet}
             role="dialog"
             aria-modal
@@ -199,8 +199,8 @@ export function ReminderSheet({ open, current, repeat: currentRepeat, suggestedH
                 </div>
               </div>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

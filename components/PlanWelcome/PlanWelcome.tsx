@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Check } from "lucide-react";
@@ -84,11 +84,11 @@ function Welcome({ id, current, endsAt, limits, familySeats, onClose }: { id: So
   const name = planName(current);
 
   return (
-    <motion.div className={styles.backdrop} data-plan={current} data-plan-color={color(current)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <m.div className={styles.backdrop} data-plan={current} data-plan-color={color(current)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       {!reduceMotion && (
         <div className={styles.confetti} aria-hidden>
           {pieces.map((piece, index) => (
-            <motion.i
+            <m.i
               key={index}
               data-tone={piece.tone}
               style={{ left: `${piece.x}%`, width: piece.size, height: piece.size * 0.45 }}
@@ -99,7 +99,7 @@ function Welcome({ id, current, endsAt, limits, familySeats, onClose }: { id: So
           ))}
         </div>
       )}
-      <motion.div
+      <m.div
         className={styles.card}
         role="dialog"
         aria-modal="true"
@@ -125,7 +125,7 @@ function Welcome({ id, current, endsAt, limits, familySeats, onClose }: { id: So
         <Button block className={styles.cta} onClick={onClose}>
           {t("plans.welcome.cta")}
         </Button>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

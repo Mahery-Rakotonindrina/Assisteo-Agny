@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useRef, useState, type DragEvent } from "react";
 import { Camera, ImagePlus, Upload } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -22,7 +22,7 @@ export function DropZone({ onFile, onWebcam }: DropZoneProps) {
   const hasFiles = (event: DragEvent) => event.dataTransfer.types.includes("Files");
 
   return (
-    <motion.div
+    <m.div
       className={`${styles.zone} ${dragging ? styles.dragging : ""}`}
       animate={{ scale: dragging ? 1.02 : 1 }}
       transition={spring}
@@ -49,17 +49,17 @@ export function DropZone({ onFile, onWebcam }: DropZoneProps) {
     >
       <span className={styles.glow} aria-hidden />
 
-      <motion.span
+      <m.span
         className={styles.icon}
         animate={dragging ? { y: -6, rotate: -6 } : { y: [0, -6, 0], rotate: 0 }}
         transition={dragging ? spring : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden
       >
         {dragging ? <Upload size={34} /> : <ImagePlus size={34} />}
-      </motion.span>
+      </m.span>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.h2
+        <m.h2
           key={dragging ? "active" : "idle"}
           className={styles.title}
           initial={{ opacity: 0, y: 8 }}
@@ -68,7 +68,7 @@ export function DropZone({ onFile, onWebcam }: DropZoneProps) {
           transition={{ duration: 0.2 }}
         >
           {dragging ? t("scan.dropActive") : t("scan.drop")}
-        </motion.h2>
+        </m.h2>
       </AnimatePresence>
       <p className={styles.hint}>{t("scan.dropHint")}</p>
 
@@ -92,6 +92,6 @@ export function DropZone({ onFile, onWebcam }: DropZoneProps) {
           if (file) onFile(file);
         }}
       />
-    </motion.div>
+    </m.div>
   );
 }

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { Camera, ChevronLeft, ChevronRight, Files, ImageUp, Package, ScanText, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -26,7 +26,7 @@ export function PagesTray({ pages, adding, onAdd, onRemove, onMove, onAnalyze, o
   const full = pages.length >= MAX_PAGES;
 
   return (
-    <motion.section className={styles.tray} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: easeOut }}>
+    <m.section className={styles.tray} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: easeOut }}>
       <header className={styles.head}>
         <h2>
           <Files size={20} /> {t("pages.title")}
@@ -37,7 +37,7 @@ export function PagesTray({ pages, adding, onAdd, onRemove, onMove, onAnalyze, o
       <ol className={styles.grid} aria-label={t("pages.title")}>
         <AnimatePresence initial={false}>
           {pages.map((page, index) => (
-            <motion.li
+            <m.li
               key={page.key}
               layout
               className={styles.page}
@@ -61,12 +61,12 @@ export function PagesTray({ pages, adding, onAdd, onRemove, onMove, onAnalyze, o
                   </button>
                 </div>
               )}
-            </motion.li>
+            </m.li>
           ))}
           {adding && (
-            <motion.li key="adding" className={`${styles.page} ${styles.placeholder}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <m.li key="adding" className={`${styles.page} ${styles.placeholder}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <span className={styles.spinner} aria-label={t("scan.preparing")} />
-            </motion.li>
+            </m.li>
           )}
         </AnimatePresence>
       </ol>
@@ -98,6 +98,6 @@ export function PagesTray({ pages, adding, onAdd, onRemove, onMove, onAnalyze, o
           {t("scan.cancel")}
         </Button>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

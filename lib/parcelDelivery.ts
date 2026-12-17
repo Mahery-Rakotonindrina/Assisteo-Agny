@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n.config";
-import { formatTag } from "@/lib/format";
+import { formatDateWith } from "@/lib/format";
 import { eventTime, type ParcelInfo } from "@/lib/parcels";
 
 // The expected delivery day of a parcel, told in Madagascar time (UTC+3, no
@@ -76,10 +76,10 @@ export function clampHour(hour: number) {
 
 /** "lun. 20 oct." (or "20 oct." without the weekday), whatever the device's time zone. */
 export function formatDay(day: CalendarDay, locale: Locale, { weekday = true } = {}) {
-  return new Intl.DateTimeFormat(formatTag(locale), {
+  return formatDateWith(Date.UTC(day.year, day.month - 1, day.day, 12), locale, {
     ...(weekday && { weekday: "short" as const }),
     day: "numeric",
     month: "short",
     timeZone: "UTC",
-  }).format(Date.UTC(day.year, day.month - 1, day.day, 12));
+  });
 }

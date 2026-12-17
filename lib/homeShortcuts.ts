@@ -6,7 +6,7 @@ import type { PlanFeature } from "@/lib/plans";
 // key that no longer exists is ignored. Pure, so it can be tested.
 
 /** Every shortcut, in the default order. */
-export const homeShortcutKeys = ["agenda", "food", "papers", "bills", "garage", "inventory", "plants", "health", "shop", "expenses", "pockets", "loans", "year"] as const;
+export const homeShortcutKeys = ["agenda", "food", "papers", "bills", "garage", "inventory", "plants", "health", "shop", "expenses", "pockets", "loans", "converter", "year"] as const;
 export type HomeShortcutKey = (typeof homeShortcutKeys)[number];
 
 /** Synced with the account (a setting like the others). */
@@ -53,6 +53,8 @@ export function availableShortcuts({ has, hasBills, inHousehold, keptExpenses, k
     expenses: has("expenses") || inHousehold || keptExpenses,
     pockets: has("expenses"),
     loans: has("loans") || keptLoans,
+    // Free for everyone: a quick conversion needs no plan.
+    converter: true,
     year: inSeason,
   };
   return homeShortcutKeys.filter((key) => offered[key]);
