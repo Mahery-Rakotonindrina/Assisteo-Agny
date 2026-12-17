@@ -4,6 +4,7 @@ import { buildDataCopy, copyFileName, EXPORT_DATABASES, type CopyOptions, type E
 import type { ForeignCurrency } from "@/lib/money";
 import { ApiError } from "@/types/api";
 import { authHeaders } from "./account";
+import { markDataCopied } from "./backupReminder";
 import { eveningSetting } from "./eveningReminder";
 import { shareFile } from "./fileShare";
 import { ownRate } from "./fx";
@@ -103,5 +104,7 @@ export async function downloadDataCopy(options: {
   check();
   onStep?.("save");
   const outcome = await shareFile(copyFileName(now), bytes, "application/zip", texts.title);
+  // The home card asks again 30 days after the last copy.
+  if (outcome !== "cancelled") markDataCopied(now);
   return { outcome, accountMissing: signedIn && !account };
 }

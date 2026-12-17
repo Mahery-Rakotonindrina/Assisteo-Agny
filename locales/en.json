@@ -5369,5 +5369,12 @@
       "USD": "Dollar (USD)",
       "EUR": "Euro (EUR)"
     }
+  },
+  "backupReminder": {
+    "title": "Your data is only on this phone",
+    "body": "If you lose or replace it, everything goes with it. Download a copy, or create an account to get it all back.",
+    "download": "Download a copy",
+    "signUp": "Create an account",
+    "later": "Later"
   }
 }

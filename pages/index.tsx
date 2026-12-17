@@ -14,6 +14,7 @@ import { PagesTray } from "@/components/PagesTray";
 import { PendingScans } from "@/components/PendingScans";
 import { Shortcuts } from "@/components/Shortcuts";
 import { WeekCard } from "@/components/WeekCard";
+import { BackupReminder } from "@/components/BackupReminder";
 import { WhatsNewCard } from "@/components/WhatsNew";
 import { YearBanner } from "@/components/YearBanner";
 import { PlanBadge } from "@/components/PlanBadge";
@@ -309,11 +310,17 @@ export default function ScanPage() {
             {/* Sundays only, under the shortcuts: it never pushes the scan buttons down. */}
             <WeekCard />
 
-            {/* 1 December to 31 January: the review of the year. */}
-            <YearBanner />
+            {/* The year review and the news show together; the reminder to copy the data only when alone (see .homeCards). */}
+            <div className={styles.homeCards}>
+              {/* 1 December to 31 January: the review of the year. */}
+              <YearBanner />
 
-            {/* What arrived since the last visit, once (never to a newcomer): under the year banner, both small. */}
-            <WhatsNewCard ready={!historyLoading} hasData={entries.length > 0} />
+              {/* What arrived since the last visit, once (never to a newcomer): under the year banner, both small. */}
+              <WhatsNewCard ready={!historyLoading} hasData={entries.length > 0} />
+
+              {/* No account, data on the phone, no copy for 30 days. */}
+              <BackupReminder onSignIn={() => setSigningIn(true)} />
+            </div>
 
             {!historyLoading && recent.length === 0 && (
               <m.section variants={rise} className={styles.recent}>

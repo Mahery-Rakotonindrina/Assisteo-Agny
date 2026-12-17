@@ -1688,7 +1688,7 @@
     },
     "how": "Ahoana ny fanaovana famandrihana",
     "step1": "Midira",
-    "step1Body": "Mifamatotra amin’ny e-mailanao ny tolotrao: mamoròna kaonty na midira aloha.",
+    "step1Body": "Mifamatotra amin’ny e-mailanao ny tolotrao: mamorona kaonty na midira aloha.",
     "signIn": "Hiditra",
     "signedInAs": "Niditra amin’ny {email}",
     "step2": "Mandoa ny tolotra voafidy",
@@ -1827,7 +1827,7 @@
     "title": "Ny lisitro",
     "summary": "{ongoing} mandeha · {done} vita",
     "emptyTitle": "Tsy mbola misy lisitra",
-    "emptyBody": "Alao sary ny lisitry ny fividianana na ny asa atao, na dia sorana tanana aza, na mamoròna iray eto.",
+    "emptyBody": "Alao sary ny lisitry ny fividianana na ny asa atao, na dia sorana tanana aza, na mamorona iray eto.",
     "scan": "Scan lisitra",
     "new": "Lisitra vaovao",
     "newTitle": "Anaran’ny lisitra",
@@ -4397,7 +4397,7 @@
   },
   "referralBonus": {
     "body": "Asao ny namanao : rehefa mampiditra ny kaodinao ao amin’ny « Manana kaody aho » izy ary manao ny scan voalohany, mahazo scan {scans} izy, ary ianao koa (hatramin’ny namana {cap} isam-bolana). Ary raha voaloa ny tolotra aorian’izay, mahazo volana 1 maimaim-poana ianao.",
-    "message": "Asaiko ianao hiditra ao amin’ny Assisteo Agny : samy mahazo scan {scans} isika ! Manampy anao hahatakatra ny sary alainao ny application. Sokafy ity rohy ity, mamoròna kaonty : efa feno ao amin’ny « Manana kaody aho » ny kaodiko {code}. Avy eo manaova ny scan voalohany. {link}",
+    "message": "Asaiko ianao hiditra ao amin’ny Assisteo Agny : samy mahazo scan {scans} isika ! Manampy anao hahatakatra ny sary alainao ny application. Sokafy ity rohy ity, mamorona kaonty : efa feno ao amin’ny « Manana kaody aho » ny kaodiko {code}. Avy eo manaova ny scan voalohany. {link}",
     "friends": "Namana nasaina : {invited} (efa nanao scan voalohany : {rewarded})",
     "won": "Scan azo : {won} · mbola {left} ho anao",
     "admin": {
@@ -5369,5 +5369,12 @@
       "USD": "Dolara (USD)",
       "EUR": "Eoro (EUR)"
     }
+  },
+  "backupReminder": {
+    "title": "Ao amin’ity telefaona ity ihany ny angonao",
+    "body": "Raha very na soloinao ny telefaona, miaraka aminy ny zava-drehetra. Alao ny kopia, na mamorona kaonty mba hahitana azy rehetra indray.",
+    "download": "Alao ny kopia",
+    "signUp": "Mamorona kaonty",
+    "later": "Any aoriana"
   }
 }
