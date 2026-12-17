@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Copy, Megaphone, MessageCircle, PenLine, RefreshCw, Share2, Sparkles, Tag, X } from "lucide-react";
@@ -118,8 +118,8 @@ function AdSheet({ entry, onClose }: { entry: HistoryEntry; onClose: () => void 
   };
 
   return (
-    <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.div
+    <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.div
         className={styles.sheet}
         role="dialog"
         aria-modal="true"
@@ -245,7 +245,7 @@ function AdSheet({ entry, onClose }: { entry: HistoryEntry; onClose: () => void 
             </Button>
           </div>
         )}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

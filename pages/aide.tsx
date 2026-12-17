@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { Apple, BellRing, Camera, ChevronDown, FileText, HandCoins, HeartPulse, LifeBuoy, ListChecks, Mail, MessageCircle, Package, ScanSearch, Search, Sparkles, UserRound, Wallet, WifiOff, type LucideIcon } from "lucide-react";
 import { Seo } from "@/components/Seo";
@@ -50,8 +50,8 @@ export default function HelpPage() {
   return (
     <>
       <Seo title={t("help.metaTitle")} description={t("help.metaDescription")} path="/aide" />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.hero}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.hero}>
           <h1>
             <LifeBuoy size={26} aria-hidden /> {t("help.title")}
           </h1>
@@ -61,10 +61,10 @@ export default function HelpPage() {
             <span className="visually-hidden">{t("help.searchLabel")}</span>
             <input type="search" value={query} onChange={(event) => setQuery(event.target.value.slice(0, 80))} placeholder={t("help.searchPlaceholder")} autoComplete="off" data-testid="help-search" />
           </label>
-        </motion.header>
+        </m.header>
 
         {!searching && (
-          <motion.section variants={rise} className={styles.section} data-testid="help-guides">
+          <m.section variants={rise} className={styles.section} data-testid="help-guides">
             <h2>{t("help.guidesTitle")}</h2>
             <div className={styles.guides}>
               {guides.map((id) => (
@@ -86,10 +86,10 @@ export default function HelpPage() {
                 </article>
               ))}
             </div>
-          </motion.section>
+          </m.section>
         )}
 
-        <motion.section variants={rise} className={styles.section}>
+        <m.section variants={rise} className={styles.section}>
           <h2>{t("help.faqTitle")}</h2>
           {searching && (
             <p className={styles.count} role="status" data-testid="help-count">
@@ -118,9 +118,9 @@ export default function HelpPage() {
               </div>
             );
           })}
-        </motion.section>
+        </m.section>
 
-        <motion.p variants={rise} className={styles.contact}>
+        <m.p variants={rise} className={styles.contact}>
           {t("help.contact")} <Link href="/settings">{t("settings.title")}</Link>
           {config.contactEmail && (
             <>
@@ -128,8 +128,8 @@ export default function HelpPage() {
               {t("help.contactMail")} <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
             </>
           )}
-        </motion.p>
-      </motion.div>
+        </m.p>
+      </m.div>
     </>
   );
 }

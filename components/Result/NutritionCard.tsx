@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import type { Analysis } from "@/lib/ai/schema";
 import { useTranslation } from "@/hooks/useTranslation";
 import { formatNumber } from "@/lib/format";
@@ -40,7 +40,7 @@ export function NutritionCard({ nutrition }: { nutrition: Nutrition }) {
             <div key={macro.key} className={styles.ring}>
               <svg viewBox="0 0 64 64" aria-hidden>
                 <circle cx="32" cy="32" r={RADIUS} className={styles.ringTrack} />
-                <motion.circle
+                <m.circle
                   cx="32"
                   cy="32"
                   r={RADIUS}

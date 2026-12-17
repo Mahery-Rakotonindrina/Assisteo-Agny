@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { History } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -37,7 +37,7 @@ export function AdminLog({ token }: { token: string }) {
   const who = (actor: string) => (actor === "owner" ? t("admin.log.owner") : actor === "github" ? t("admin.log.github") : actor);
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={shared.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={shared.card}>
       <div>
         <h2 className={shared.title}>
           <History size={18} /> {t("admin.log.title")}
@@ -65,6 +65,6 @@ export function AdminLog({ token }: { token: string }) {
           {t("admin.log.more", { count: entries.length - shown })}
         </Button>
       )}
-    </motion.section>
+    </m.section>
   );
 }

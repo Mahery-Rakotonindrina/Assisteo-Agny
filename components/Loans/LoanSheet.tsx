@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ArrowDownLeft, ArrowUpRight, Camera, Check, ChevronDown, FileImage, ScanText, X } from "lucide-react";
@@ -66,8 +66,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-          <motion.div
+        <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+          <m.div
             className={styles.sheet}
             role="dialog"
             aria-modal="true"
@@ -86,8 +86,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
               </button>
             </div>
             {children}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body,

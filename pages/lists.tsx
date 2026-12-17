@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
 import { Check, ChevronDown, ClipboardList, ListChecks, Pencil, Plus, RotateCcw, ScanLine, Share2, ShoppingBasket, Trash2, TrendingUp, Users, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -61,17 +61,17 @@ export default function ListsPage() {
   return (
     <>
       <Seo title={`${t("lists.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("lists.title")}</h1>
           {lists.length > 0 && <p>{t("lists.summary", { ongoing, done: lists.length - ongoing })}</p>}
           <Link href="/prix" className={styles.priceLink} data-testid="prices-link">
             <TrendingUp size={16} aria-hidden /> {t("prices.title")}
           </Link>
-        </motion.header>
+        </m.header>
 
         {!isLoading && lists.length === 0 && !creating ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("lists.emptyTitle")}
               body={t("lists.emptyBody")}
@@ -86,10 +86,10 @@ export default function ListsPage() {
                 </div>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.div variants={rise}>
+            <m.div variants={rise}>
               {creating ? (
                 <NewList onDone={() => setCreating(false)} />
               ) : (
@@ -97,15 +97,15 @@ export default function ListsPage() {
                   {t("lists.new")}
                 </Button>
               )}
-            </motion.div>
-            <motion.div variants={rise} className={styles.lists}>
+            </m.div>
+            <m.div variants={rise} className={styles.lists}>
               {sorted.map((list) => (
                 <ListCard key={list.id} list={list} initiallyOpen={list.id === opened} hasScan={hasScan} sharing={sharing} products={products} />
               ))}
-            </motion.div>
+            </m.div>
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }
@@ -225,7 +225,7 @@ function ListCard({ list, initiallyOpen, hasScan, sharing, products }: { list: S
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             className={styles.more}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -439,7 +439,7 @@ function ListCard({ list, initiallyOpen, hasScan, sharing, products }: { list: S
                 )}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </article>

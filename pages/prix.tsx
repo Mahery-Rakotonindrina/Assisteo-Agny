@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useMemo, useState } from "react";
 import { ArrowLeft, ChevronRight, ListChecks, ScanLine, Search, Store, TrendingDown, TrendingUp, Minus } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -70,11 +70,11 @@ export default function PricesPage() {
   return (
     <>
       <Seo title={`${t("prices.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("prices.title")}</h1>
           <p>{t("prices.lead")}</p>
-        </motion.header>
+        </m.header>
 
         {loading ? null : products.length === 0 ? (
           <EmptyState
@@ -95,16 +95,16 @@ export default function PricesPage() {
           <ProductDetail product={open} t={t} money={money} date={(at) => formatDate(at, locale)} canCompare={has("priceCompare")} known={plan !== null} lock={<PlanLock plan={planFor("priceCompare")} text={t("prices.compareLocked", { plan: planName(planFor("priceCompare") ?? "lite") })} />} />
         ) : (
           <>
-            <motion.div variants={rise} className={styles.search}>
+            <m.div variants={rise} className={styles.search}>
               <Search size={18} aria-hidden />
               <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("prices.searchPlaceholder")} aria-label={t("prices.searchLabel")} maxLength={80} />
-            </motion.div>
+            </m.div>
             {shown.length === 0 ? (
               <p className={styles.muted} role="status">
                 {t("prices.noMatch")}
               </p>
             ) : (
-              <motion.ul variants={rise} className={styles.list} data-testid="price-products">
+              <m.ul variants={rise} className={styles.list} data-testid="price-products">
                 {shown.map((product) => (
                   <li key={product.key}>
                     <Link href={{ pathname: "/prix", query: { product: product.key } }} className={styles.row}>
@@ -120,11 +120,11 @@ export default function PricesPage() {
                     </Link>
                   </li>
                 ))}
-              </motion.ul>
+              </m.ul>
             )}
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }
@@ -136,7 +136,7 @@ function ProductDetail({ product, t, money, date, canCompare, known, lock }: { p
   const Trend = !evolution || evolution.percent === 0 ? Minus : evolution.percent > 0 ? TrendingUp : TrendingDown;
   const bought = [last.quantity && last.unit ? `${last.quantity} ${last.unit}` : null, last.merchant, date(last.at)].filter(Boolean).join(" · ");
   return (
-    <motion.div variants={rise} className={styles.detail} data-testid="price-detail">
+    <m.div variants={rise} className={styles.detail} data-testid="price-detail">
       <Link href="/prix" className={styles.back}>
         <ArrowLeft size={16} aria-hidden /> {t("prices.back")}
       </Link>
@@ -204,6 +204,6 @@ function ProductDetail({ product, t, money, date, canCompare, known, lock }: { p
           known && lock
         )}
       </section>
-    </motion.div>
+    </m.div>
   );
 }

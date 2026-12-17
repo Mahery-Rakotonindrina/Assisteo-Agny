@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
 import {
   Boxes,
@@ -296,24 +296,24 @@ export default function ParcelsPage() {
   return (
     <>
       <Seo title={`${t("parcels.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("parcels.title")}</h1>
           {parcels.length > 0 && <p>{t("parcels.groupCount", { ongoing: groupCounts.ongoing, pickup: groupCounts.pickup, delivered: groupCounts.delivered })}</p>}
           {totalSpent > 0 && <p className={styles.totalAll}>{t("parcels.totalAll", { amount: formatAriary(totalSpent, locale) })}</p>}
-        </motion.header>
+        </m.header>
 
         {!isLoading && (
-          <motion.div variants={rise} className={styles.forwarderLine}>
+          <m.div variants={rise} className={styles.forwarderLine}>
             <Button variant="secondary" icon={<Globe />} onClick={() => setForwarderOpen(true)} data-testid="forwarder-open">
               {t("forwarder.button")}
             </Button>
-          </motion.div>
+          </m.div>
         )}
         <ForwarderUpdate open={forwarderOpen} onClose={() => setForwarderOpen(false)} />
 
         {!isLoading && parcels.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("parcels.emptyTitle")}
               body={t("parcels.emptyBody")}
@@ -323,11 +323,11 @@ export default function ParcelsPage() {
                 </Button>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
             {reseller && parcels.length > 0 && (
-              <motion.div variants={rise}>
+              <m.div variants={rise}>
                 <SegmentedControl
                   ariaLabel={t("parcels.clients.view")}
                   value={view}
@@ -338,10 +338,10 @@ export default function ParcelsPage() {
                     { value: "lots", label: t("parcelLots.tab"), icon: <Boxes size={16} /> },
                   ]}
                 />
-              </motion.div>
+              </m.div>
             )}
             {showClients && (
-              <motion.div variants={rise}>
+              <m.div variants={rise}>
                 <ParcelClients
                   parcels={periodParcels}
                   period={period}
@@ -365,21 +365,21 @@ export default function ParcelsPage() {
                     setView("parcels");
                   }}
                 />
-              </motion.div>
+              </m.div>
             )}
             {showLots && (
-              <motion.div variants={rise}>
+              <m.div variants={rise}>
                 <ParcelLots parcels={parcels} />
-              </motion.div>
+              </m.div>
             )}
             {showList && clientFilter && (
-              <motion.button variants={rise} type="button" className={styles.clientFilter} onClick={() => setClientFilter(null)}>
+              <m.button variants={rise} type="button" className={styles.clientFilter} onClick={() => setClientFilter(null)}>
                 <UserRound size={14} /> {clientFilter.name ? t("parcels.forClient", { name: clientFilter.name }) : t("parcels.clients.none")}
                 <X size={14} aria-label={t("parcels.clearSearch")} />
-              </motion.button>
+              </m.button>
             )}
             {showList && parcels.length > 0 && (
-              <motion.label variants={rise} className={styles.search}>
+              <m.label variants={rise} className={styles.search}>
                 <Search size={18} />
                 <input
                   type="search"
@@ -393,10 +393,10 @@ export default function ParcelsPage() {
                     <X size={16} />
                   </button>
                 )}
-              </motion.label>
+              </m.label>
             )}
             {showList && shippingModes.some((mode) => shippingCounts[mode] > 0) && (
-              <motion.div variants={rise} className={styles.shippingFilter} role="group" aria-label={t("parcel.shipping.label")}>
+              <m.div variants={rise} className={styles.shippingFilter} role="group" aria-label={t("parcel.shipping.label")}>
                 <button type="button" aria-pressed={shipping === "all"} onClick={() => setShipping("all")}>
                   {t("parcel.shipping.all")}
                 </button>
@@ -410,10 +410,10 @@ export default function ParcelsPage() {
                     </button>
                   );
                 })}
-              </motion.div>
+              </m.div>
             )}
             {showList && parcels.length > 0 && (
-              <motion.div variants={rise} className={styles.shippingFilter} role="group" aria-label={t("parcels.groups.label")} data-testid="parcel-group-filter">
+              <m.div variants={rise} className={styles.shippingFilter} role="group" aria-label={t("parcels.groups.label")} data-testid="parcel-group-filter">
                 <button type="button" aria-pressed={group === "all"} onClick={() => setGroup("all")}>
                   {t("parcels.groups.all")}
                 </button>
@@ -423,7 +423,7 @@ export default function ParcelsPage() {
                     <span>{groupCounts[name]}</span>
                   </button>
                 ))}
-              </motion.div>
+              </m.div>
             )}
             {showList && (deferredQuery || clientFilter || shipping !== "all" || group !== "all") && visible.length === 0 && <p className={styles.noMatch}>{t("parcels.noMatch")}</p>}
             {showList && deferredQuery && visible.length > 0 && <p className={styles.matchCount}>{t("parcels.matchCount", { count: visible.length })}</p>}
@@ -431,7 +431,7 @@ export default function ParcelsPage() {
               parcelGroups.map(
                 (name) =>
                   grouped[name].length > 0 && (
-                    <motion.section key={name} variants={rise} className={styles.group} data-testid={`parcel-group-${name}`}>
+                    <m.section key={name} variants={rise} className={styles.group} data-testid={`parcel-group-${name}`}>
                       <h2>
                         {t(`parcels.groups.${name}`)} <span className={styles.groupCount}>{grouped[name].length}</span>
                       </h2>
@@ -452,20 +452,20 @@ export default function ParcelsPage() {
                           onToggle={() => toggle(parcel.id)}
                         />
                       ))}
-                    </motion.section>
+                    </m.section>
                   ),
               )}
           </>
         )}
         {fromHousehold.length > 0 && (
-          <motion.section variants={rise} className={styles.group} data-testid="household-parcels">
+          <m.section variants={rise} className={styles.group} data-testid="household-parcels">
             <h2>{t("householdShare.parcel.fromHousehold")}</h2>
             {fromHousehold.map((share) => (
               <SharedParcelCard key={share.id} share={share} by={memberName(share.userId)} />
             ))}
-          </motion.section>
+          </m.section>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }
@@ -688,7 +688,7 @@ function ParcelRow({ parcel, thumbnail, clients, phone, phoneOf, hasScan, resell
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             className={styles.more}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -812,7 +812,7 @@ function ParcelRow({ parcel, thumbnail, clients, phone, phoneOf, hasScan, resell
                 </Button>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <ParcelEditSheet parcel={parcel} open={editing} onClose={() => setEditing(false)} clients={clients} phoneOf={phoneOf} />

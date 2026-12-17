@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type FormEvent } from "react";
 import { BadgePercent, Save } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -67,7 +67,7 @@ export function AdminPlans({ token, owner, onSaved }: { token: string; owner: bo
 
   return (
     <>
-      <motion.form variants={rise} initial="hidden" animate="show" className={styles.card} onSubmit={(event) => void save(event)}>
+      <m.form variants={rise} initial="hidden" animate="show" className={styles.card} onSubmit={(event) => void save(event)}>
         <div>
           <h2 className={styles.title}>
             <BadgePercent size={18} /> {t("admin.plans.title")}
@@ -130,7 +130,7 @@ export function AdminPlans({ token, owner, onSaved }: { token: string; owner: bo
         ) : (
           <p className={styles.hint}>{t("admin.ownerEdits")}</p>
         )}
-      </motion.form>
+      </m.form>
       <CustomPlans token={token} config={saved} onSaved={createdSaved} />
     </>
   );

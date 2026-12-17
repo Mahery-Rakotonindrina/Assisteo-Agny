@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { CircleCheckBig, Lightbulb, Sparkle, TriangleAlert } from "lucide-react";
 import type { Analysis } from "@/lib/ai/schema";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -15,7 +15,7 @@ export function SuggestionList({ suggestions }: { suggestions: Analysis["suggest
       {suggestions.map((suggestion, index) => {
         const Icon = kindIcons[suggestion.kind];
         return (
-          <motion.li
+          <m.li
             key={`${suggestion.kind}-${index}`}
             className={styles.suggestion}
             data-kind={suggestion.kind}
@@ -32,7 +32,7 @@ export function SuggestionList({ suggestions }: { suggestions: Analysis["suggest
               <h3>{suggestion.title}</h3>
               <p>{suggestion.detail}</p>
             </div>
-          </motion.li>
+          </m.li>
         );
       })}
     </ul>

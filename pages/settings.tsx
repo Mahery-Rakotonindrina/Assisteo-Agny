@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   BellRing,
@@ -179,10 +179,10 @@ export default function SettingsPage() {
     <>
       <Seo title={`${t("settings.title")} · ${t("meta.title")}`} noindex />
 
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("settings.title")}</h1>
-        </motion.header>
+        </m.header>
 
         {/* Two columns on a computer, each stacking its own cards; on a phone, one list in the cards' order. */}
         <div className={styles.column}>
@@ -457,12 +457,12 @@ export default function SettingsPage() {
           </Group>
         </div>
 
-        <motion.footer variants={rise} className={styles.brandFooter}>
+        <m.footer variants={rise} className={styles.brandFooter}>
           <Logo size={30} />
           <p>{t("meta.description")}</p>
           <small>{appVersion}</small>
-        </motion.footer>
-      </motion.div>
+        </m.footer>
+      </m.div>
     </>
   );
 }
@@ -470,10 +470,10 @@ export default function SettingsPage() {
 /** `order`: the card's place in the single list of a phone (see .column). */
 function Group({ id, title, order, children }: { id?: string; title: string; order: number; children: ReactNode }) {
   return (
-    <motion.section id={id} variants={rise} className={styles.group} style={{ order }}>
+    <m.section id={id} variants={rise} className={styles.group} style={{ order }}>
       <h2>{title}</h2>
       <div className={styles.card}>{children}</div>
-    </motion.section>
+    </m.section>
   );
 }
 

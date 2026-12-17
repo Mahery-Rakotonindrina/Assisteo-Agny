@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
@@ -451,9 +451,9 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
         )}
       </div>
 
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
         <div className={styles.media}>
-          <motion.div
+          <m.div
             ref={heroRef}
             className={styles.hero}
             initial={{ opacity: 0, scale: 1.04 }}
@@ -472,20 +472,20 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
                 <Files size={14} /> {t("pages.short", { count: meta.pageCount ?? 1 })}
               </span>
             )}
-            <motion.div className={styles.heroBadge} variants={pop}>
+            <m.div className={styles.heroBadge} variants={pop}>
               <CategoryBadge category={analysis.category} variant="glass" />
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
 
           {isDesktop && example && (
-            <motion.div variants={rise} className={styles.panel}>
+            <m.div variants={rise} className={styles.panel}>
               <Button href="/" icon={<Camera />} block>
                 {t("examples.cta")}
               </Button>
-            </motion.div>
+            </m.div>
           )}
           {isDesktop && !example && (
-            <motion.div variants={rise} className={styles.panel}>
+            <m.div variants={rise} className={styles.panel}>
               {actions.map((action, index) => renderAction(action, index === 0 ? "primary" : "panel"))}
               <Button variant="secondary" icon={<Share2 />} onClick={() => void share()} block>
                 {t("result.share")}
@@ -498,12 +498,12 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
                   <Trash2 />
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           )}
         </div>
 
         <div className={styles.content}>
-          <motion.header ref={headerRef} variants={rise} className={styles.header}>
+          <m.header ref={headerRef} variants={rise} className={styles.header}>
             <h1 ref={titleRef}>{analysis.title}</h1>
             {example ? (
               <p className={styles.exampleNote}>{t("examples.note")}</p>
@@ -551,14 +551,14 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
               </div>
             )}
             {meta.demo && <p className={styles.demoNote}>{t("result.demoNote")}</p>}
-          </motion.header>
+          </m.header>
 
           <div className={styles.tabsSticky}>
             <ResultTabs tabs={tabs} value={tab} onChange={(next) => changeTab(next as TabId)} idPrefix={tabsId} label={t("result.tabs.label")} />
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={tab}
               id={`${tabsId}-panel`}
               role="tabpanel"
@@ -570,30 +570,30 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
               exit={{ opacity: 0, transition: { duration: 0.12, ease: easeOut } }}
             >
               {renderPanel()}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
 
           {!isDesktop && !example && (
-            <motion.div variants={rise} className={styles.footer}>
+            <m.div variants={rise} className={styles.footer}>
               <Button href="/" variant="secondary" icon={<Plus />} block>
                 {t("result.newScan")}
               </Button>
-            </motion.div>
+            </m.div>
           )}
         </div>
-      </motion.div>
+      </m.div>
 
       {!isDesktop && example && (
-        <motion.div className={styles.actionBar} initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: 0.2 }}>
+        <m.div className={styles.actionBar} initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ ...spring, delay: 0.2 }}>
           <Button href="/" icon={<Camera />} className={styles.grow}>
             {t("examples.cta")}
           </Button>
-        </motion.div>
+        </m.div>
       )}
 
       <AnimatePresence>
         {!isDesktop && !composerFocused && actions.length > 0 && (
-          <motion.div
+          <m.div
             className={styles.actionBar}
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -601,7 +601,7 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
             transition={{ ...spring, delay: 0.2 }}
           >
             {actions.map((action, index) => renderAction(action, index === 0 ? "primary" : "secondary"))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -831,9 +831,9 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
             {!example && <AnswerFeedback entry={entry} />}
 
             {analysis.tags.length > 0 && (
-              <motion.div variants={rise} className={styles.tags} aria-label={t("result.tags")}>
+              <m.div variants={rise} className={styles.tags} aria-label={t("result.tags")}>
                 {analysis.tags.map((tag, index) => (
-                  <motion.span
+                  <m.span
                     key={tag}
                     className={styles.tag}
                     initial={{ opacity: 0, scale: 0.6 }}
@@ -842,9 +842,9 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
                   >
                     <Hash size={12} />
                     {tag}
-                  </motion.span>
+                  </m.span>
                 ))}
-              </motion.div>
+              </m.div>
             )}
           </>
         );
@@ -959,7 +959,7 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
     return (
       <>
         {!example && (trackedParcel || firstEarlier) && (
-          <motion.div
+          <m.div
             variants={rise}
             className={`${styles.parcelNote} ${notedParcel ? styles.parcelNoteLinked : ""}`}
             data-news={parcelHasNews || undefined}
@@ -1007,16 +1007,16 @@ function ResultView({ entry, onBack, example = false }: { entry: HistoryEntry; o
                 </p>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
         {!example && parcel.forwarderPage && entry.preview && (
-          <motion.div variants={rise} className={styles.forwarderOffer} data-testid="forwarder-offer">
+          <m.div variants={rise} className={styles.forwarderOffer} data-testid="forwarder-offer">
             <Button variant="secondary" icon={<RefreshCw />} onClick={() => setForwarderOpen(true)}>
               {t("forwarder.fromScan")}
             </Button>
             <small>{t("forwarder.fromScanCost")}</small>
             <ForwarderUpdate open={forwarderOpen} onClose={() => setForwarderOpen(false)} src={entry.preview} />
-          </motion.div>
+          </m.div>
         )}
         <Section title={t("result.parcel")} icon={<Package />}>
           <ParcelCard parcel={parcel} />

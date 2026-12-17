@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeftRight, X } from "lucide-react";
@@ -82,8 +82,8 @@ function Sheet({ onClose, from: start }: Omit<Props, "open">) {
   };
 
   return (
-    <motion.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.div
+    <m.div ref={backdrop} className={styles.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.div
         className={styles.sheet}
         role="dialog"
         aria-modal="true"
@@ -154,7 +154,7 @@ function Sheet({ onClose, from: start }: Omit<Props, "open">) {
             {stale && <p className={styles.problem}>{t("converter.stale")}</p>}
           </div>
         )}
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

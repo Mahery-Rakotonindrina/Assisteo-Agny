@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useMemo, useState } from "react";
 import { BookOpen, CalendarDays, FolderLock, HandCoins, HeartPulse, Package, ScanLine, Share2, Sparkles, Sprout, Syringe, Wallet, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -84,29 +84,29 @@ export default function MonAnnee() {
   return (
     <>
       <Seo title={`${t("year.title")} ${year} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>
             {t("year.title")} <span className={styles.year}>{year}</span>
           </h1>
           <p>{t("year.lead")}</p>
-        </motion.header>
+        </m.header>
 
         {review === null ? (
           <p className={styles.muted} role="status">
             {t("year.loading")}
           </p>
         ) : review.empty ? (
-          <motion.section variants={rise} className={styles.empty} data-testid="year-empty">
+          <m.section variants={rise} className={styles.empty} data-testid="year-empty">
             <Sparkles size={22} aria-hidden />
             <p>{ended ? t("year.emptyEnded", { year, next: year + 1 }) : t("year.empty", { year })}</p>
             <Link href="/" className={styles.start}>
               {ended ? t("year.startNext", { next: year + 1 }) : t("year.start")}
             </Link>
-          </motion.section>
+          </m.section>
         ) : (
           <>
-            <motion.ul variants={rise} className={styles.list} data-testid="year-lines">
+            <m.ul variants={rise} className={styles.list} data-testid="year-lines">
               {lines.map((line) => {
                 const Icon = icons[line.id] ?? BookOpen;
                 return (
@@ -116,19 +116,19 @@ export default function MonAnnee() {
                   </li>
                 );
               })}
-            </motion.ul>
+            </m.ul>
 
-            <motion.section variants={rise} className={styles.share} aria-labelledby="year-share">
+            <m.section variants={rise} className={styles.share} aria-labelledby="year-share">
               <h2 id="year-share">{t("year.shareTitle")}</h2>
               <p>{t("year.shareHint")}</p>
               {review.expenses && <Toggle checked={amounts} onChange={setAmounts} label={t("year.showAmounts")} />}
               <Button icon={<Share2 />} onClick={() => void share()} disabled={busy} data-testid="year-share">
                 {t("year.share")}
               </Button>
-            </motion.section>
+            </m.section>
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

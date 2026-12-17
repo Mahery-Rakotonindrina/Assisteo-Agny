@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Download, HandCoins, Home, Paperclip, Plus, Search, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -102,12 +102,12 @@ export default function LoansPage() {
           household={household}
         />
       ) : (
-        <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-          <motion.header variants={rise} className={styles.header}>
+        <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+          <m.header variants={rise} className={styles.header}>
             <h1>{t("loans.title")}</h1>
             <p>{t("loans.unavailable")}</p>
-          </motion.header>
-        </motion.div>
+          </m.header>
+        </m.div>
       )}
     </>
   );
@@ -182,7 +182,7 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
   const list = (
     <>
       {loans.length > 0 && (
-        <motion.div variants={rise} className={styles.summary} data-testid="loans-summary">
+        <m.div variants={rise} className={styles.summary} data-testid="loans-summary">
           {loanDirections.map((direction) => (
             <button
               key={direction}
@@ -213,19 +213,19 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
               </small>
             </button>
           ))}
-        </motion.div>
+        </m.div>
       )}
 
       {readOnly && scope === "personal" && (
-        <motion.p variants={rise} className={styles.hint}>
+        <m.p variants={rise} className={styles.hint}>
           {t("loans.readOnly")}
-        </motion.p>
+        </m.p>
       )}
 
-      {loans.length > 0 && newButton && <motion.div variants={rise}>{newButton}</motion.div>}
+      {loans.length > 0 && newButton && <m.div variants={rise}>{newButton}</m.div>}
 
       {(owing.length > SEARCH_FROM || household || filter) && (
-        <motion.div variants={rise} className={styles.toolbar}>
+        <m.div variants={rise} className={styles.toolbar}>
           {owing.length > SEARCH_FROM && (
             <label className={styles.search}>
               <Search size={16} aria-hidden />
@@ -251,30 +251,30 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
               <Home size={15} aria-hidden /> {t("loans.household.chip")}
             </button>
           )}
-        </motion.div>
+        </m.div>
       )}
       {scope === "household" && (
-        <motion.p variants={rise} className={styles.hint} data-testid="loans-household-hint">
+        <m.p variants={rise} className={styles.hint} data-testid="loans-household-hint">
           {household?.book ? t("loans.household.hint") : t("loans.household.soon")}
-        </motion.p>
+        </m.p>
       )}
 
       {loans.length === 0 ? (
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <EmptyState title={t("loans.empty.title")} body={t("loans.empty.body")} action={newButton || undefined} />
-        </motion.div>
+        </m.div>
       ) : (
         <>
-          {owing.length === 0 && <motion.p variants={rise} className={styles.hint}>{filter ? t(`loans.empty.${filter}`) : t("loans.allRepaid")}</motion.p>}
-          {owing.length > 0 && shown.length === 0 && <motion.p variants={rise} className={styles.hint}>{t("loans.noMatch")}</motion.p>}
-          <motion.ul variants={rise} className={styles.people}>
+          {owing.length === 0 && <m.p variants={rise} className={styles.hint}>{filter ? t(`loans.empty.${filter}`) : t("loans.allRepaid")}</m.p>}
+          {owing.length > 0 && shown.length === 0 && <m.p variants={rise} className={styles.hint}>{t("loans.noMatch")}</m.p>}
+          <m.ul variants={rise} className={styles.people}>
             {shown.map((person) => (
               <PersonCard key={`${person.loans[0].direction}:${person.key}`} person={person} now={now} active={opened === person} onOpen={() => go({ person: { key: person.key, direction: person.loans[0].direction } })} />
             ))}
-          </motion.ul>
+          </m.ul>
 
           {repaid.length > 0 && (
-            <motion.div variants={rise} className={styles.repaid}>
+            <m.div variants={rise} className={styles.repaid}>
               <button type="button" className={styles.fold} aria-expanded={showRepaid} onClick={() => setShowRepaid(!showRepaid)}>
                 <span>{t("loans.repaidSection", { count: repaid.length })}</span>
                 <ChevronDown size={18} data-open={showRepaid || undefined} />
@@ -298,10 +298,10 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
                   ))}
                 </ul>
               )}
-            </motion.div>
+            </m.div>
           )}
 
-          <motion.div variants={rise} className={styles.repaid}>
+          <m.div variants={rise} className={styles.repaid}>
             <button type="button" className={styles.fold} aria-expanded={showStats} onClick={() => setShowStats(!showStats)}>
               <span>{t("loans.stats.title", { year })}</span>
               <ChevronDown size={18} data-open={showStats || undefined} />
@@ -354,20 +354,20 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
                   </div>
                 ))
               ))}
-          </motion.div>
+          </m.div>
 
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <Button variant="ghost" block icon={<Download />} onClick={() => setExporting({})}>
               {t("loans.export.button")}
             </Button>
-          </motion.div>
+          </m.div>
         </>
       )}
 
       {!readOnly && canRemind && scope === "personal" && (
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <LoanReminderSetting />
-        </motion.div>
+        </m.div>
       )}
     </>
   );
@@ -395,24 +395,24 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
   );
 
   return (
-    <motion.div className={styles.page} data-split={(isDesktop && Boolean(opened)) || undefined} variants={stagger} initial="hidden" animate="show">
-      <motion.header variants={rise} className={styles.header}>
+    <m.div className={styles.page} data-split={(isDesktop && Boolean(opened)) || undefined} variants={stagger} initial="hidden" animate="show">
+      <m.header variants={rise} className={styles.header}>
         <h1>
           <HandCoins size={28} aria-hidden /> {t("loans.title")}
         </h1>
         <p>{t("loans.subtitle")}</p>
-      </motion.header>
+      </m.header>
 
       {/* On a computer the person opens next to the list; on a phone, instead of it. */}
       {isDesktop && opened ? (
         <div className={styles.split}>
           <div className={styles.column}>{list}</div>
-          <motion.div variants={rise} className={styles.column}>
+          <m.div variants={rise} className={styles.column}>
             {detail}
-          </motion.div>
+          </m.div>
         </div>
       ) : opened ? (
-        <motion.div variants={rise}>{detail}</motion.div>
+        <m.div variants={rise}>{detail}</m.div>
       ) : (
         list
       )}
@@ -446,7 +446,7 @@ function Loans({ loans, personalLoans, readOnly, planEnded, canRemind, scope, ho
       <RepaySheet open={repayLoans !== null && repayLoans.length > 0} onClose={() => setRepaying(null)} loans={repayLoans} pockets={pockets} book={book} />
       <AckSheet open={ackLoan !== null} onClose={() => setAcknowledging(null)} loan={ackLoan} />
       <ExportSheet open={exporting !== null} onClose={() => setExporting(null)} loans={exported} person={exporting?.person} />
-    </motion.div>
+    </m.div>
   );
 }
 

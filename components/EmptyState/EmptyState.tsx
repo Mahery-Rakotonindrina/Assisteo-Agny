@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 import { softSpring } from "@/lib/motion";
 import styles from "./EmptyState.module.scss";
@@ -23,7 +23,7 @@ export function EmptyState({ title, body, action, images }: EmptyStateProps) {
     <div className={styles.empty}>
       <div className={styles.art} aria-hidden>
         {cards.map((card, index) => (
-          <motion.span
+          <m.span
             key={card.cat}
             className={styles.card}
             style={{ "--cat": `var(--cat-${card.cat})` } as React.CSSProperties}
@@ -42,7 +42,7 @@ export function EmptyState({ title, body, action, images }: EmptyStateProps) {
             />
             <span className={styles.cardLine} />
             <span className={`${styles.cardLine} ${styles.short}`} />
-          </motion.span>
+          </m.span>
         ))}
       </div>
       <h2>{title}</h2>

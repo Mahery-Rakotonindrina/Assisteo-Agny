@@ -2,7 +2,7 @@ import type { AppProps } from "next/app";
 import Head from "next/head";
 import { useEffect } from "react";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import { AppShell } from "@/components/AppShell";
 import { Onboarding } from "@/components/Onboarding";
 import { AppointmentReminderKeeper } from "@/components/AppointmentReminderKeeper";
@@ -49,6 +49,9 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+// Loaded once React has painted: keeps the animation engine out of the first page JS.
+const loadMotionFeatures = () => import("@/lib/motionFeatures").then((mod) => mod.default);
+
 function Bootstrap() {
   useNativeBootstrap();
   useKeyboardReveal();
@@ -75,36 +78,40 @@ export default function App({ Component, pageProps }: AppProps) {
           --font-instrument-serif: ${instrumentSerif.style.fontFamily};
         }
       `}</style>
-      <SettingsProvider>
-        <ToastProvider>
-          <AccountProvider>
-            <MotionConfig reducedMotion="user">
-              <Bootstrap />
-              <AppShell>
-                <Component {...pageProps} />
-              </AppShell>
-              <Onboarding />
-              <ReminderKeeper />
-              <ParcelReminderKeeper />
-              <VehicleReminderKeeper />
-              <HomeReminderKeeper />
-              <ExpenseReminderKeeper />
-              <WeeklySummaryKeeper />
-              <LoanReminderKeeper />
-              <PlantReminderKeeper />
-              <MedicationReminderKeeper />
-              <AppointmentReminderKeeper />
-              <VaccineReminderKeeper />
-              <MeterReminderKeeper />
-              <PharmacyReminderKeeper />
-              <LoanSharingKeeper />
-              <ScanQueueRunner />
-              <ShareReceiver />
-              <UpdateGate />
-            </MotionConfig>
-          </AccountProvider>
-        </ToastProvider>
-      </SettingsProvider>
+      <MotionConfig reducedMotion="user">
+        {/* Above every provider: an `m.` outside LazyMotion never animates (stays at `initial`).
+            Features arrive after the first paint; strict flags any stray `motion.`. */}
+        <LazyMotion features={loadMotionFeatures} strict>
+          <SettingsProvider>
+            <ToastProvider>
+              <AccountProvider>
+                <Bootstrap />
+                <AppShell>
+                  <Component {...pageProps} />
+                </AppShell>
+                <Onboarding />
+                <ReminderKeeper />
+                <ParcelReminderKeeper />
+                <VehicleReminderKeeper />
+                <HomeReminderKeeper />
+                <ExpenseReminderKeeper />
+                <WeeklySummaryKeeper />
+                <LoanReminderKeeper />
+                <PlantReminderKeeper />
+                <MedicationReminderKeeper />
+                <AppointmentReminderKeeper />
+                <VaccineReminderKeeper />
+                <MeterReminderKeeper />
+                <PharmacyReminderKeeper />
+                <LoanSharingKeeper />
+                <ScanQueueRunner />
+                <ShareReceiver />
+                <UpdateGate />
+              </AccountProvider>
+            </ToastProvider>
+          </SettingsProvider>
+        </LazyMotion>
+      </MotionConfig>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { Camera } from "lucide-react";
 import { spring } from "@/lib/motion";
 import styles from "./CaptureOrb.module.scss";
@@ -18,7 +18,7 @@ export function CaptureOrb({ label, onPress, disabled }: CaptureOrbProps) {
     <div className={styles.wrap}>
       <span className={styles.halo} aria-hidden />
       <span className={`${styles.halo} ${styles.haloDelayed}`} aria-hidden />
-      <motion.button
+      <m.button
         type="button"
         className={styles.orb}
         onClick={onPress}
@@ -30,15 +30,15 @@ export function CaptureOrb({ label, onPress, disabled }: CaptureOrbProps) {
       >
         <span className={styles.ring} aria-hidden />
         <span className={styles.core}>
-          <motion.span
+          <m.span
             className={styles.glyph}
             animate={{ y: [0, -3, 0] }}
             transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
           >
             <Camera size={38} strokeWidth={1.8} />
-          </motion.span>
+          </m.span>
         </span>
-      </motion.button>
+      </m.button>
     </div>
   );
 }

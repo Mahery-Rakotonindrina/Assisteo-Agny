@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { RefreshCw, X } from "lucide-react";
 import { PlanIcon } from "@/components/PlanBadge";
 import { useNow } from "@/hooks/useNow";
@@ -63,7 +63,7 @@ function Banner({ plan, title, body, onDismiss }: { plan: AnyPlanId; title: stri
   const { t } = useTranslation();
   const { color } = usePlan();
   return (
-    <motion.div variants={rise} initial="hidden" animate="show" className={styles.banner} data-plan={plan} data-plan-color={color(plan)} role="status">
+    <m.div variants={rise} initial="hidden" animate="show" className={styles.banner} data-plan={plan} data-plan-color={color(plan)} role="status">
       <span className={styles.icon}>
         <PlanIcon plan={plan} size={18} />
       </span>
@@ -77,6 +77,6 @@ function Banner({ plan, title, body, onDismiss }: { plan: AnyPlanId; title: stri
       <button type="button" className={styles.close} onClick={onDismiss} aria-label={t("plans.notice.dismiss")}>
         <X size={16} />
       </button>
-    </motion.div>
+    </m.div>
   );
 }

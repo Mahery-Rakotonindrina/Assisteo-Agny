@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { spring } from "@/lib/motion";
 import { haptics } from "@/services/device";
 import styles from "./Toggle.module.scss";
@@ -24,7 +24,7 @@ export function Toggle({ checked, onChange, label, disabled }: ToggleProps) {
         onChange(!checked);
       }}
     >
-      <motion.span className={styles.thumb} layout transition={spring} />
+      <m.span className={styles.thumb} layout transition={spring} />
     </button>
   );
 }

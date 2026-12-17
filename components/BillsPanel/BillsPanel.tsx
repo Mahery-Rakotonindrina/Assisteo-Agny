@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useMemo } from "react";
 import { CircleCheck, Receipt, ScanLine } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -29,7 +29,7 @@ export function BillsPanel({ entries, loading }: { entries: HistoryEntry[]; load
 
   if (!loading && bills.length === 0) {
     return (
-      <motion.div variants={rise}>
+      <m.div variants={rise}>
         <EmptyState
           title={t("bills.emptyTitle")}
           body={t("bills.emptyBody")}
@@ -39,7 +39,7 @@ export function BillsPanel({ entries, loading }: { entries: HistoryEntry[]; load
             </Button>
           }
         />
-      </motion.div>
+      </m.div>
     );
   }
 
@@ -56,7 +56,7 @@ export function BillsPanel({ entries, loading }: { entries: HistoryEntry[]; load
 
   return (
     <>
-      <motion.section variants={rise} className={styles.summary}>
+      <m.section variants={rise} className={styles.summary}>
         <div className={styles.totals}>
           <span>
             <small>{t("bills.thisMonth")}</small>
@@ -87,9 +87,9 @@ export function BillsPanel({ entries, loading }: { entries: HistoryEntry[]; load
           </ul>
         )}
         {totals.unpriced > 0 && <p className={styles.unpriced}>{t("bills.unpriced", { count: totals.unpriced })}</p>}
-      </motion.section>
+      </m.section>
 
-      <motion.ul variants={rise} className={styles.list}>
+      <m.ul variants={rise} className={styles.list}>
         {bills.map((bill) => (
           <li key={bill.entry.id} className={styles.bill} data-status={bill.status}>
             <Link href={{ pathname: "/result", query: { id: bill.entry.id } }} className={styles.billMain}>
@@ -108,7 +108,7 @@ export function BillsPanel({ entries, loading }: { entries: HistoryEntry[]; load
             </button>
           </li>
         ))}
-      </motion.ul>
+      </m.ul>
     </>
   );
 }
