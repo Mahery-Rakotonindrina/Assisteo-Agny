@@ -25,6 +25,8 @@ test.describe("global search", () => {
     test.skip(isMobile, "Desktop file input.");
     await prepare(page);
     await page.goto("/");
+    // A set mode: in "Auto" the demo answer follows a cursor shared by the tests running at the same time (a paper is a "Mes papiers" result, not a "Scans" one).
+    await page.getByRole("radiogroup", { name: "Mode" }).getByRole("radio", { name: "Aliment" }).click();
     await page.locator('input[type="file"]').setInputFiles("tests/e2e/fixtures/apple.jpg");
     await expect(page).toHaveURL(/\/result\?id=/, { timeout: 20_000 });
     const title = (await page.getByRole("heading", { level: 1 }).innerText()).trim();

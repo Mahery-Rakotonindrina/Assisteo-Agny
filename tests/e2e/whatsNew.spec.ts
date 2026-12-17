@@ -31,12 +31,19 @@ async function forgetSeen(page: Page) {
   await page.evaluate((key) => localStorage.removeItem(key), WHATS_NEW_STORAGE_KEY);
 }
 
-/** A returning user who has not seen the news yet, on the home screen. */
+/**
+ * A returning user who has not seen the news yet, on the home screen.
+ * The seen list is forgotten only once the page shows the scan: a page that still thinks the
+ * history is empty re-reads the (just emptied) list on its next render, takes the person for a
+ * newcomer and marks everything seen again, before the reload.
+ */
 async function returningUser(page: Page) {
   await page.goto("/");
   // The app has opened its database and read the (empty) history: seeding before that races with it on a slow machine.
   await expect(page.getByRole("heading", { name: "Exemples" })).toBeVisible();
   await seedScan(page);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Récents" })).toBeVisible();
   await forgetSeen(page);
   await page.reload();
 }

@@ -37,8 +37,9 @@ test("agenda in Malagasy: day title in Malagasy, no French day or month", async 
   await page.goto("/agenda");
   const section = page.locator("section[aria-label]").first();
   await expect(section).toBeVisible();
+  // Malagasy is a plan feature: the page is French until /api/plan has answered, so wait for the Malagasy title.
+  await expect(section).toHaveAttribute("aria-label", /Zoma/);
   const title = (await section.getAttribute("aria-label")) ?? "";
-  expect(title).toMatch(/Zoma/);
   expect(title).toMatch(/Desambra/);
   expect(title).not.toMatch(/vendredi|décembre|friday|december/i);
 });
