@@ -373,3 +373,13 @@ Par ordre d’intérêt. Effort : petit, moyen, important.
 - [ ] Essayer sur téléphone : suppression du compte et « Continuer avec Google » (pas testables en local après #197), le convertisseur, les jours fériés dans l’agenda
 - [ ] Faire relire le malgache des nouveaux textes (convertisseur, jours fériés, Nouveautés) avec le reste
 - [ ] Quand le malgache sera ouvert : les notifications envoyées par le serveur (rappels, offres) ne sont qu’en français ou en anglais
+
+## 26. Propositions du 2026-12-14, faites du 2026-12-14 au 2026-12-17
+
+- [x] Les notifications envoyées par le serveur dans la langue de l’utilisateur, malgache compris (rappels, assurance, fin d’offre, colis) — fait (#202) : français pour qui n’a pas la fonction « malagasy »
+- [x] Animations chargées après le premier affichage — fait (#205) : 19 Ko de moins à l’accueil ; `framer-motion` à la place de `motion`, `m.` obligatoire (règle ESLint)
+- [x] Rappel « copie de tes données » pour qui n’a pas de compte — fait (#204) : carte sur l’accueil après 30 jours sans copie, seule (jamais avec Mon année ou les Nouveautés)
+- [x] Des tests plus fiables — fait (#207) : recherche, scan, agenda en malgache et Nouveautés n’échouent plus au hasard
+- [ ] Comprendre deux tests du scan qui échouent parfois en CI seulement (montant 15 500 au lieu de 15 000, total des dépenses à 0)
+- [ ] Faire relire le malgache des nouveaux textes (notifications, rappel de copie) avec le reste
+- [ ] Essayer sur téléphone : feuilles, toasts et glisser dans l’historique après le changement des animations
