@@ -1,4 +1,4 @@
-import type { Transition, Variants } from "motion/react";
+import type { Transition, Variants } from "framer-motion";
 
 // One place for the app's motion language so screens feel consistent.
 

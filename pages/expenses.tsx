@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useRouter } from "next/router";
 import { useMemo, useState } from "react";
 import { AlertTriangle, CalendarSync, Check, ChevronDown, ChevronLeft, ChevronRight, History, PiggyBank, Receipt, User, Users, Wallet, X } from "lucide-react";
@@ -91,29 +91,29 @@ function HouseholdOnly({ joinCode }: { joinCode?: string }) {
   const kept = hasOwnExpenses(records);
 
   return (
-    <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-      <motion.header variants={rise} className={styles.header}>
+    <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+      <m.header variants={rise} className={styles.header}>
         <h1>{t("expenses.household.title")}</h1>
         <p>{t("expenses.household.subtitle")}</p>
-      </motion.header>
+      </m.header>
       {member && <MonthPicker month={month} onPick={setPicked} />}
       {kept && (
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <p className={styles.hint}>{t("expenses.keptReadOnly")}</p>
           <HistoryPanel month={month} records={records} sources={sources} />
-        </motion.div>
+        </m.div>
       )}
-      <motion.div variants={rise}>
+      <m.div variants={rise}>
         <HouseholdPanel month={month} records={[]} canCreate={false} canMove={false} joinCode={joinCode} />
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
 function MonthPicker({ month, onPick }: { month: string; onPick: (month: string) => void }) {
   const { t, locale } = useTranslation();
   return (
-    <motion.div variants={rise} className={styles.monthPicker}>
+    <m.div variants={rise} className={styles.monthPicker}>
       <button type="button" className={styles.iconButton} onClick={() => onPick(shiftMonth(month, -1))} aria-label={t("expenses.previousMonth")}>
         <ChevronLeft size={20} />
       </button>
@@ -121,7 +121,7 @@ function MonthPicker({ month, onPick }: { month: string; onPick: (month: string)
       <button type="button" className={styles.iconButton} onClick={() => onPick(shiftMonth(month, 1))} aria-label={t("expenses.nextMonth")}>
         <ChevronRight size={20} />
       </button>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -216,17 +216,17 @@ function Expenses({ canRemind, reseller, joinCode }: { canRemind: boolean; resel
   const defaultAt = month === current ? now : monthStart(month);
 
   return (
-    <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-      <motion.header variants={rise} className={`${styles.header} ${styles.headerRow}`}>
+    <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+      <m.header variants={rise} className={`${styles.header} ${styles.headerRow}`}>
         <div>
           <h1>{t("expenses.title")}</h1>
           <p>{t("expenses.subtitle")}</p>
         </div>
         {/* Personal only: the household's lines are not searched. */}
         <ExpenseSearch records={records} sources={sources} now={now} onPick={pickHit} />
-      </motion.header>
+      </m.header>
 
-      <motion.div variants={rise} className={styles.viewSwitch}>
+      <m.div variants={rise} className={styles.viewSwitch}>
         <SegmentedControl
           ariaLabel={t("expenses.views.label")}
           value={view}
@@ -237,17 +237,17 @@ function Expenses({ canRemind, reseller, joinCode }: { canRemind: boolean; resel
           ]}
         />
         <p className={styles.hint}>{t("expenses.views.hint")}</p>
-      </motion.div>
+      </m.div>
 
       <MonthPicker month={month} onPick={pickMonth} />
 
       {view === "household" ? (
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <HouseholdPanel month={month} records={records} canCreate canMove joinCode={joinCode} />
-        </motion.div>
+        </m.div>
       ) : (
         <>
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <MonthCard
               month={month}
               balance={figures.balance}
@@ -261,11 +261,11 @@ function Expenses({ canRemind, reseller, joinCode }: { canRemind: boolean; resel
               reseller={reseller}
               sources={allSources}
             />
-          </motion.div>
+          </m.div>
 
           <Welcome />
 
-          <motion.div variants={rise} className={styles.tabs}>
+          <m.div variants={rise} className={styles.tabs}>
             <SegmentedControl
               ariaLabel={t("expenses.title")}
               size="lg"
@@ -282,9 +282,9 @@ function Expenses({ canRemind, reseller, joinCode }: { canRemind: boolean; resel
             <p className={styles.tabHint} data-testid="expenses-tab-hint">
               {t(`expenses.tabHints.${tab}`)}
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             {tab === "month" ? (
               <div className={styles.panel}>
                 <MonthPanel
@@ -318,10 +318,10 @@ function Expenses({ canRemind, reseller, joinCode }: { canRemind: boolean; resel
             ) : (
               <BudgetPanel records={records} lines={figures.budget} />
             )}
-          </motion.div>
+          </m.div>
         </>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 

@@ -1,4 +1,4 @@
-import { animate, AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
+import { animate, AnimatePresence, m, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
@@ -191,7 +191,7 @@ function Viewer({ src, alt, onClose, closeLabel, hint }: { src: string; alt: str
   };
 
   return (
-    <motion.div
+    <m.div
       className={styles.viewer}
       role="dialog"
       aria-modal="true"
@@ -201,7 +201,7 @@ function Viewer({ src, alt, onClose, closeLabel, hint }: { src: string; alt: str
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <motion.div className={styles.backdrop} style={{ opacity: backdrop }} />
+      <m.div className={styles.backdrop} style={{ opacity: backdrop }} />
       <div
         ref={stageRef}
         className={styles.stage}
@@ -212,20 +212,20 @@ function Viewer({ src, alt, onClose, closeLabel, hint }: { src: string; alt: str
         onWheel={onWheel}
       >
         {/* Entry/exit on a wrapper, so it doesn't fight the gesture transforms. */}
-        <motion.div
+        <m.div
           className={styles.frame}
           initial={{ scale: 0.92, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.92, opacity: 0 }}
           transition={spring}
         >
-          <motion.img ref={imageRef} src={src} alt={alt} className={styles.image} draggable={false} style={{ x, y, scale }} />
-        </motion.div>
+          <m.img ref={imageRef} src={src} alt={alt} className={styles.image} draggable={false} style={{ x, y, scale }} />
+        </m.div>
       </div>
       <button type="button" className={styles.close} onClick={onClose} aria-label={closeLabel}>
         <X size={22} />
       </button>
       <p className={styles.hint}>{hint}</p>
-    </motion.div>
+    </m.div>
   );
 }

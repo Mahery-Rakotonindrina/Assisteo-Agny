@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useId, type ReactNode } from "react";
 import { spring } from "@/lib/motion";
 import { haptics } from "@/services/device";
@@ -46,7 +46,7 @@ export function ResultTabs({ tabs, value, onChange, idPrefix, label }: ResultTab
               document.getElementById(`${idPrefix}-tab-${next.id}`)?.focus();
             }}
           >
-            {active && <motion.span layoutId={pillId} className={styles.tabPill} transition={spring} />}
+            {active && <m.span layoutId={pillId} className={styles.tabPill} transition={spring} />}
             <span className={styles.tabLabel}>
               {tab.icon}
               {tab.label}

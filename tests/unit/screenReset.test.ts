@@ -33,7 +33,7 @@ const server = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/supabase", () => ({
   accountsAvailable: true,
-  supabase: () => ({
+  getSupabase: async () => ({
     from: () => ({
       select: () => ({
         order: () => ({

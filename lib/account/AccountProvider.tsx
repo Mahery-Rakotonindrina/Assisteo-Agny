@@ -4,7 +4,7 @@ import Router from "next/router";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { noHealth, planSettingsSync } from "@/lib/healthSync";
 import { syncedSettingKeys, useSettings, type SyncedSettings } from "@/lib/settings/SettingsProvider";
-import { accountsAvailable, supabase } from "@/lib/supabase";
+import { accountsAvailable, getSupabase } from "@/lib/supabase";
 import { deleteAccountOnServer, onSessionChange, signOutAccount } from "@/services/account";
 import { aiKeyStore } from "@/services/aiKeyStore";
 import { isNative } from "@/services/device";
@@ -228,13 +228,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const syncSettings = useCallback(
     (owner: string) => {
       const run = async () => {
-        const { data, error } = await supabase().from("user_settings").select("data, updated_at").maybeSingle();
+        const { data, error } = await (await getSupabase()).from("user_settings").select("data, updated_at").maybeSingle();
         if (error) return;
         const row = data ? { data: data.data, updatedAt: new Date(data.updated_at).getTime() } : null;
         if (ownerRef.current !== owner) return;
         const plan = planSettingsSync(settingsRef.current, row, syncedSettingKeys, Date.now());
         if (plan.apply) update(plan.apply.patch as Partial<SyncedSettings>, { fromSync: true, updatedAt: plan.apply.updatedAt });
-        if (plan.write) await supabase().from("user_settings").upsert({ user_id: owner, data: plan.write.data, updated_at: new Date(plan.write.updatedAt).toISOString() });
+        if (plan.write) await (await getSupabase()).from("user_settings").upsert({ user_id: owner, data: plan.write.data, updated_at: new Date(plan.write.updatedAt).toISOString() });
       };
       const next = settingsChain.current.then(run).catch(() => undefined);
       settingsChain.current = next;

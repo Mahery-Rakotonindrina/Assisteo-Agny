@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { BellRing, Car, ChevronRight, FileText, Plus, ScanLine } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -38,48 +38,48 @@ export default function GaragePage() {
     void router.replace({ pathname: router.pathname, query: id ? { open: id } : {} }, undefined, { shallow: true, scroll: true });
 
   const header = (
-    <motion.header variants={rise} className={styles.header}>
+    <m.header variants={rise} className={styles.header}>
       <h1>{t("garage.title")}</h1>
       <p>{t("garage.subtitle")}</p>
-    </motion.header>
+    </m.header>
   );
 
   return (
     <>
       <Seo title={`${t("garage.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
         {header}
 
         {known && readOnly && vehicles.length > 0 && (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <PlanLock plan={planFor("garage")} text={t("garage.readOnly", { plan: planName(planFor("garage") ?? "premium") })} />
-          </motion.div>
+          </m.div>
         )}
 
         {!known || (readOnly && isLoading) ? null : readOnly && vehicles.length === 0 ? (
-          <motion.div variants={rise} className={styles.locked}>
+          <m.div variants={rise} className={styles.locked}>
             <PlanLock plan={planFor("garage")} text={t("garage.locked", { plan: planName(planFor("garage") ?? "premium") })} />
             <ul>
               {(["sheet", "reminders", "fuel", "registration"] as const).map((key) => (
                 <li key={key}>{t(`garage.pitch.${key}`)}</li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         ) : opened ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <VehicleDetail key={opened.id} vehicle={opened} onBack={() => open(null)} readOnly={readOnly} />
-          </motion.div>
+          </m.div>
         ) : creating ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <VehicleForm
               onDone={(id) => {
                 setCreating(false);
                 if (id) open(id);
               }}
             />
-          </motion.div>
+          </m.div>
         ) : !isLoading && vehicles.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("garage.emptyTitle")}
               body={t("garage.emptyBody")}
@@ -97,10 +97,10 @@ export default function GaragePage() {
                 </div>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.ul variants={rise} className={styles.vehicles}>
+            <m.ul variants={rise} className={styles.vehicles}>
               {vehicles.map((vehicle) => {
                 const reading = latestReading(vehicle);
                 const due = readOnly ? 0 : dueReminders(vehicle, now).length;
@@ -127,20 +127,20 @@ export default function GaragePage() {
                   </li>
                 );
               })}
-            </motion.ul>
+            </m.ul>
             {!readOnly && (
-            <motion.div variants={rise} className={styles.row}>
+            <m.div variants={rise} className={styles.row}>
               <Button variant="secondary" icon={<Plus />} onClick={() => setCreating(true)}>
                 {t("garage.add")}
               </Button>
               <Button variant="ghost" href="/?mode=document" icon={<FileText />}>
                 {t("garage.scanRegistration")}
               </Button>
-            </motion.div>
+            </m.div>
             )}
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

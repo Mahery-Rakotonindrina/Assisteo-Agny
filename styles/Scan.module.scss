@@ -728,3 +728,12 @@
     max-width: 560px;
   }
 }
+
+// The cards of the home screen: the reminder to copy the data (last, data-home-card) hides when another card comes before it; the others show together.
+.homeCards {
+  display: contents;
+
+  > section ~ [data-home-card="backup"] {
+    display: none;
+  }
+}

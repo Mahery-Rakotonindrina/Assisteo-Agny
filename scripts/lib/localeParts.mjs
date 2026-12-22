@@ -52,6 +52,40 @@ export function problems(fr, other) {
   return found;
 }
 
+/** Every text of a dictionary as [dotted key, text], an array's items one by one (`key.0`, `key.1`…): one line each for a reviewer. */
+export function texts(dict) {
+  return leaves(dict).flatMap(([path, value]) => (Array.isArray(value) ? value.map((item, index) => [[...path, String(index)].join("."), item]) : [[path.join("."), value]]));
+}
+
+/**
+ * Applies a reviewer's corrections ([dotted key, text]) to a translation, each
+ * checked against its French source like `problems`: an unknown key, or a text
+ * that loses a placeholder or a protected name, is refused and left as it was.
+ */
+export function applyCorrections(fr, other, corrections) {
+  const dict = structuredClone(other);
+  const applied = [];
+  const refused = [];
+  for (const [key, raw] of corrections) {
+    const text = String(raw).trim();
+    const path = key.split(".");
+    const source = getPath(fr, path);
+    if (typeof source !== "string") {
+      refused.push([key, "unknown key"]);
+      continue;
+    }
+    const found = problems({ text: source }, { text });
+    if (found.length > 0) {
+      refused.push([key, found[0][1]]);
+      continue;
+    }
+    if (getPath(dict, path) === text) continue;
+    setPath(dict, path, text);
+    applied.push(key);
+  }
+  return { dict, applied, refused };
+}
+
 /** The dictionary in the same key order as the French one (so diffs stay readable). */
 export function inOrderOf(fr, other) {
   const out = {};

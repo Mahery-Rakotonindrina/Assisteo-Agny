@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -41,12 +41,12 @@ export default function PocketsPage() {
       {!known ? null : has("expenses") ? (
         <Pockets />
       ) : (
-        <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-          <motion.header variants={rise} className={styles.header}>
+        <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+          <m.header variants={rise} className={styles.header}>
             <h1>{t("expenses.pockets.title")}</h1>
             <p>{t("expenses.pockets.unavailable")}</p>
-          </motion.header>
-        </motion.div>
+          </m.header>
+        </m.div>
       )}
     </>
   );
@@ -121,8 +121,8 @@ function Pockets() {
   const split = isDesktop && Boolean(detail);
 
   return (
-    <motion.div className={styles.page} data-split={split || undefined} variants={stagger} initial="hidden" animate="show">
-      <motion.header variants={rise} className={styles.header}>
+    <m.div className={styles.page} data-split={split || undefined} variants={stagger} initial="hidden" animate="show">
+      <m.header variants={rise} className={styles.header}>
         <h1>
           <WalletCards size={28} aria-hidden /> {t("expenses.pockets.title")}
         </h1>
@@ -134,21 +134,21 @@ function Pockets() {
         <p>
           {t("expenses.pockets.subtitle")} <Link href="/expenses">{t("expenses.pockets.toExpenses")}</Link>
         </p>
-      </motion.header>
+      </m.header>
 
       {isLoading ? null : wallets.length === 0 ? (
         // The first time: where the money is, right in the page.
-        <motion.div variants={rise} className={styles.total}>
+        <m.div variants={rise} className={styles.total}>
           <h2>{t("expenses.pockets.setupTitle")}</h2>
           <SetupForm onDone={() => undefined} />
-        </motion.div>
+        </m.div>
       ) : split ? (
         <div className={styles.split}>
-          <motion.div variants={rise}>{list}</motion.div>
-          <motion.div variants={rise}>{detail}</motion.div>
+          <m.div variants={rise}>{list}</m.div>
+          <m.div variants={rise}>{detail}</m.div>
         </div>
       ) : (
-        <motion.div variants={rise}>{detail || list}</motion.div>
+        <m.div variants={rise}>{detail || list}</m.div>
       )}
 
       <ExpenseSheet open={sheet !== null} title={sheet ? titles[sheet] : ""} onClose={close}>
@@ -157,6 +157,6 @@ function Pockets() {
         {sheet === "correct" && shown && <CorrectForm wallet={shown} balance={book.balances.get(shown.id) ?? 0} onDone={close} />}
         {sheet === "edit" && shown && <EditForm wallet={shown} onDone={close} />}
       </ExpenseSheet>
-    </motion.div>
+    </m.div>
   );
 }

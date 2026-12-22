@@ -10,6 +10,8 @@ type Row = Record<string, unknown> & { user_id: string; id?: string };
 const state = vi.hoisted(() => ({
   tables: {} as Record<string, Row[]>,
   allowed: new Set<string>(),
+  /** Users with the plan feature "malagasy". */
+  malagasy: new Set<string>(),
   pushes: [] as Array<{ device: { user_id: string; device_id: string }; message: { title: string; body: string; target: unknown } }>,
   errors: [] as unknown[],
   /** Called before an update of "parcels" is applied: a device syncing meanwhile. */
@@ -24,8 +26,8 @@ vi.mock("@/lib/server/webPush", () => ({ webPushEnabled: false, sendWebPush: asy
 vi.mock("@/lib/server/reportError", () => ({ reportError: async (error: unknown) => void state.errors.push(error) }));
 vi.mock("@/lib/server/featureUsers", () => ({
   usersWithFeature: async (_db: unknown, ids: string[], _now: number, feature: string) => {
-    expect(feature).toBe("parcelAutoTrack");
-    return new Set(ids.filter((id) => state.allowed.has(id)));
+    const set = feature === "malagasy" ? state.malagasy : state.allowed;
+    return new Set(ids.filter((id) => set.has(id)));
   },
 }));
 vi.mock("@/lib/server/pushSend", () => ({
@@ -152,6 +154,7 @@ beforeEach(() => {
   delete process.env.TRACK17_API_KEY;
   resetTrack17Memory();
   state.allowed = new Set(["premium-user"]);
+  state.malagasy = new Set();
   state.pushes = [];
   state.errors = [];
   state.beforeUpdate = null;
@@ -259,6 +262,21 @@ describe("cron: automatic parcel tracking", () => {
     // Updated in the user's language, without a push.
     expect(rowOf("quiet").data.info.statusLabel).toBe("In transit");
     expect(state.pushes).toHaveLength(0);
+  });
+
+  it("notifies in Malagasy for a user who chose it and has the feature, in French without it", async () => {
+    state.tables.parcels = [parcelRow("premium-user", "p1")];
+    state.tables.user_settings = [{ user_id: "premium-user", locale: "mg", parcelNotify: null }];
+    state.malagasy.add("premium-user");
+    await call();
+    expect(state.pushes[0].message.title).toBe("Colis p1: Eny an-dalana");
+
+    // Same choice stored, feature gone: French, like the app.
+    state.pushes = [];
+    state.malagasy.clear();
+    state.tables.parcels = [parcelRow("premium-user", "p2")];
+    await call();
+    expect(state.pushes[0].message.title).toBe("Colis p2 : En transit");
   });
 
   it("reads the parcels of the users with the tracking only, whatever the number of the others", async () => {

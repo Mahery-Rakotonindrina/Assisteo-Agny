@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment, useRef, useState, type ReactNode } from "react";
-import { Pencil, BookOpen, CalendarDays, CalendarRange, Car, FolderLock, Store, HandCoins, HeartPulse, House, Receipt, Sprout, Wallet, WalletCards } from "lucide-react";
+import { Pencil, BookOpen, CalendarDays, CalendarRange, Car, Coins, FolderLock, Store, HandCoins, HeartPulse, House, Receipt, Sprout, Wallet, WalletCards } from "lucide-react";
+import { CurrencyConverter } from "@/components/CurrencyConverter";
 import { PlanBadge } from "@/components/PlanBadge";
 import { useHomeItems } from "@/hooks/useHomeItems";
 import { useLoans } from "@/hooks/useLoans";
@@ -45,6 +46,7 @@ export function Shortcuts({ entries }: { entries: HistoryEntry[] }) {
   const health = healthOverview(entries, now);
   const { settings } = useSettings();
   const [editing, setEditing] = useState(false);
+  const [converting, setConverting] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
   const available = useShortcutKeys(entries);
   const { visible } = arrangeShortcuts(available, normalizeShortcuts(settings.homeShortcuts));
@@ -187,6 +189,15 @@ export function Shortcuts({ entries }: { entries: HistoryEntry[] }) {
         </span>
       </Link>
     ),
+    converter: (
+      <button type="button" className={styles.shortcut} onClick={() => setConverting(true)} style={{ "--tone": "var(--cat-document)" } as React.CSSProperties} data-testid="shortcut-converter">
+        <Coins size={18} />
+        <span>
+          <strong>{t("converter.title")}</strong>
+          <small>{t("shortcuts.converterHint")}</small>
+        </span>
+      </button>
+    ),
     loans: (
       <Link href="/loans" className={styles.shortcut} style={{ "--tone": "var(--cat-document)" } as React.CSSProperties}>
         <HandCoins size={18} />
@@ -221,6 +232,7 @@ export function Shortcuts({ entries }: { entries: HistoryEntry[] }) {
       ) : (
         <p className={styles.empty}>{t("shortcuts.allHidden")}</p>
       )}
+      <CurrencyConverter open={converting} onClose={() => setConverting(false)} />
       <ShortcutsEditor
         open={editing}
         onClose={() => {

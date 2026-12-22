@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import { Copy, Languages, LoaderCircle, RotateCcw, ScanText } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -98,7 +98,7 @@ export function DocumentText({ entry }: { entry: HistoryEntry }) {
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div
+        <m.div
           key={`${shown}-${busy ?? ""}`}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export function DocumentText({ entry }: { entry: HistoryEntry }) {
               </Button>
             </>
           ) : null}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

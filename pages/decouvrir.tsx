@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import type { CSSProperties } from "react";
 import { Apple, ArrowRight, HeartPulse, LifeBuoy, BellRing, Briefcase, Camera, Car, ChevronDown, Coins, Download, FileDown, Files, FileText, HandCoins, House, ListChecks, MessageCircle, Package, ScanSearch, Sparkles, Sprout, Store, Wallet, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/Button";
 import { PlanBadge } from "@/components/PlanBadge";
 import { Seo } from "@/components/Seo";
+import { WhatsNewList } from "@/components/WhatsNew";
 import { useAndroidDownload } from "@/hooks/useAndroidDownload";
 import { usePlan } from "@/hooks/usePlan";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -63,8 +64,8 @@ export default function DiscoverPage() {
   return (
     <>
       <Seo title={t("meta.discoverTitle")} description={t("meta.discover")} path="/decouvrir" />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.hero}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.hero}>
           <p className={styles.eyebrow}>{t("discover.eyebrow")}</p>
           <h1>
             {t("discover.headline")} <em>{t("discover.headlineAccent")}</em>
@@ -79,9 +80,9 @@ export default function DiscoverPage() {
             )}
           </div>
           <p className={styles.note}>{t("discover.freeNote")}</p>
-        </motion.header>
+        </m.header>
 
-        <motion.section variants={rise} className={styles.section}>
+        <m.section variants={rise} className={styles.section}>
           <h2>{t("discover.featuresTitle")}</h2>
           <ul className={styles.features}>
             {features.map((feature) => {
@@ -97,9 +98,9 @@ export default function DiscoverPage() {
               );
             })}
           </ul>
-        </motion.section>
+        </m.section>
 
-        <motion.section variants={rise} className={styles.section}>
+        <m.section variants={rise} className={styles.section}>
           <h2>{t("discover.extrasTitle")}</h2>
           <p className={styles.hint}>{t("discover.extrasHint")}</p>
           <ul className={styles.features}>
@@ -127,9 +128,16 @@ export default function DiscoverPage() {
               );
             })}
           </ul>
-        </motion.section>
+        </m.section>
 
-        <motion.section variants={rise} className={styles.section}>
+        {/* Where the home card's "Tout voir" leads. */}
+        <m.section variants={rise} className={styles.section} id="nouveautes">
+          <h2>{t("whatsNew.title")}</h2>
+          <p className={styles.hint}>{t("whatsNew.hint")}</p>
+          <WhatsNewList />
+        </m.section>
+
+        <m.section variants={rise} className={styles.section}>
           <h2>{t("discover.examplesTitle")}</h2>
           <p className={styles.hint}>{t("examples.hint")}</p>
           <div className={styles.examples}>
@@ -141,9 +149,9 @@ export default function DiscoverPage() {
               </Link>
             ))}
           </div>
-        </motion.section>
+        </m.section>
 
-        <motion.section variants={rise} className={styles.section}>
+        <m.section variants={rise} className={styles.section}>
           <h2>{t("discover.howTitle")}</h2>
           <ol className={styles.steps}>
             {steps.map(({ id, icon: Icon }, index) => (
@@ -159,17 +167,17 @@ export default function DiscoverPage() {
               </li>
             ))}
           </ol>
-        </motion.section>
+        </m.section>
 
-        <motion.section variants={rise} className={`${styles.section} ${styles.plans}`}>
+        <m.section variants={rise} className={`${styles.section} ${styles.plans}`}>
           <h2>{t("discover.plansTitle")}</h2>
           <p>{t("discover.plansBody")}</p>
           <Link href="/plans" className={styles.plansLink}>
             {t("discover.plansCta")} <ArrowRight size={16} />
           </Link>
-        </motion.section>
+        </m.section>
 
-        <motion.section variants={rise} className={styles.section}>
+        <m.section variants={rise} className={styles.section}>
           <h2>{t("discover.faqTitle")}</h2>
           <div className={styles.faq}>
             {questions.map((id) => (
@@ -182,22 +190,22 @@ export default function DiscoverPage() {
               </details>
             ))}
           </div>
-        </motion.section>
+        </m.section>
 
-        <motion.section variants={rise} className={styles.final}>
+        <m.section variants={rise} className={styles.final}>
           <h2>{t("discover.finalTitle")}</h2>
           <p>{t("discover.finalBody")}</p>
           {tryButton}
-        </motion.section>
+        </m.section>
 
-        <motion.footer variants={rise} className={styles.footer}>
+        <m.footer variants={rise} className={styles.footer}>
           <Link href="/aide" data-testid="discover-help">
             <LifeBuoy size={14} aria-hidden /> {t("help.open")}
           </Link>
           <Link href="/privacy">{t("legal.privacy")}</Link>
           <Link href="/terms">{t("legal.terms")}</Link>
-        </motion.footer>
-      </motion.div>
+        </m.footer>
+      </m.div>
     </>
   );
 }

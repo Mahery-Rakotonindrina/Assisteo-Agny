@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { animate, motion, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import { animate, m, useMotionValue, useTransform, type PanInfo } from "framer-motion";
 import { useRef } from "react";
 import { BellRing, Check, ChevronRight, Folder, Lock, Star, Trash2 } from "lucide-react";
 import { categoryIcons } from "@/components/CategoryBadge";
@@ -134,12 +134,12 @@ export function HistoryItem({ entry, onDelete, variant = "row", onToggle, select
 
   return (
     <div className={styles.item}>
-      <motion.div className={styles.reveal} style={{ opacity: revealOpacity }} aria-hidden>
-        <motion.span style={{ scale: iconScale }}>
+      <m.div className={styles.reveal} style={{ opacity: revealOpacity }} aria-hidden>
+        <m.span style={{ scale: iconScale }}>
           <Trash2 size={20} />
-        </motion.span>
-      </motion.div>
-      <motion.div
+        </m.span>
+      </m.div>
+      <m.div
         className={styles.draggable}
         style={{ x }}
         drag="x"
@@ -158,7 +158,7 @@ export function HistoryItem({ entry, onDelete, variant = "row", onToggle, select
         }}
       >
         {card}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

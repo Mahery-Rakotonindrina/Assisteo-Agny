@@ -1,3 +1,5 @@
+import { localName } from "@/lib/customPlans";
+import { formatDateWith } from "@/lib/format";
 import { activePlan, soldPlans, type CustomPlan, type PlanName, type SoldPlanId, type Subscription } from "@/lib/plans";
 import type { PushLocale } from "./reminderPush";
 
@@ -56,12 +58,14 @@ const names: Record<SoldPlanId, string> = { lite: "Lite", premium: "Premium", pr
 
 /** The push's words, with the last day included (Madagascar time). */
 export function noticeMessage(notice: PlanNotice, locale: PushLocale) {
-  const lastDay = new Date(notice.endsAt - 1).toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", {
-    day: "numeric",
-    month: "long",
-    timeZone: "Indian/Antananarivo",
-  });
-  const plan = notice.name ? (notice.name[locale] || notice.name.fr) : names[notice.plan];
+  const lastDay = formatDateWith(notice.endsAt - 1, locale, { day: "numeric", month: "long", timeZone: "Indian/Antananarivo" });
+  // A plan created from the Admin has no Malagasy name: it keeps its French one.
+  const plan = notice.name ? localName(notice.name, locale) : names[notice.plan];
+  if (locale === "mg") {
+    if (notice.stage === "soon") return { title: `Efa ho lasa ny tolotrao ${plan}`, body: `Hijanona aorian’ny ${lastDay} izy. Havaozy mba hitazonana ny tombontsoanao.` };
+    if (notice.stage === "last") return { title: `Andro farany ho an’ny tolotrao ${plan}`, body: `Hijanona aorian’ny ${lastDay} izy. Havaozy izao mba hitazonana ny tombontsoanao.` };
+    return { title: `Lasa ny tolotrao ${plan}`, body: "Havaozy mba hahazoana ny tombontsoanao indray." };
+  }
   if (locale === "en") {
     if (notice.stage === "soon") return { title: `Your ${plan} plan ends soon`, body: `It stops after ${lastDay}. Renew it to keep your perks.` };
     if (notice.stage === "last") return { title: `Last day of your ${plan} plan`, body: `It stops after ${lastDay}. Renew it now to keep your perks.` };

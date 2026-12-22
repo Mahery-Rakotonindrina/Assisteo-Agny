@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { IdCard, Search, UserRound } from "lucide-react";
 import { AdminAccountCard } from "@/components/AdminAccountCard";
@@ -66,10 +66,10 @@ export function AdminAccounts({ token }: { token: string }) {
   );
   if (failure) {
     return (
-      <motion.section variants={rise} initial="hidden" animate="show" className={shared.card}>
+      <m.section variants={rise} initial="hidden" animate="show" className={shared.card}>
         {header}
         <p className={shared.error}>{failure === "disabled" ? t("admin.subs.disabled") : t("admin.error")}</p>
-      </motion.section>
+      </m.section>
     );
   }
   if (!accounts) return <div className={shared.card} aria-busy />;
@@ -82,7 +82,7 @@ export function AdminAccounts({ token }: { token: string }) {
   const counts = Object.fromEntries(filters.map((value) => [value, accounts.filter((account) => matches(account, value)).length])) as Record<Filter, number>;
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={shared.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={shared.card}>
       {header}
 
       <div className={shared.summary}>
@@ -171,6 +171,6 @@ export function AdminAccounts({ token }: { token: string }) {
         </Button>
       )}
       <AdminAccountCard token={token} email={cardEmail} onClose={() => setCardEmail(null)} />
-    </motion.section>
+    </m.section>
   );
 }

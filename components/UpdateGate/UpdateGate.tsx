@@ -1,5 +1,5 @@
 import { App } from "@capacitor/app";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Download, RefreshCw, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -76,7 +76,7 @@ export function UpdateGate() {
   return (
     <AnimatePresence>
       {check.status === "required" && (
-        <motion.div
+        <m.div
           key="required"
           className={styles.blocker}
           role="alertdialog"
@@ -86,7 +86,7 @@ export function UpdateGate() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, ease: easeOut }}
         >
-          <motion.div className={styles.panel} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45, ease: easeOut }}>
+          <m.div className={styles.panel} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45, ease: easeOut }}>
             <span className={styles.icon} aria-hidden>
               <RefreshCw />
             </span>
@@ -99,11 +99,11 @@ export function UpdateGate() {
             ) : (
               <p className={styles.hint}>{t("update.noLink")}</p>
             )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
       {showBanner && (
-        <motion.div
+        <m.div
           key="available"
           className={styles.banner}
           role="status"
@@ -125,7 +125,7 @@ export function UpdateGate() {
           <button type="button" className={styles.bannerClose} onClick={dismiss} aria-label={t("update.later")}>
             <X size={16} />
           </button>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

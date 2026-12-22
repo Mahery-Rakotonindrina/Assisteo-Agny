@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
 import { Camera, Check, ChevronLeft, ChevronRight, Plus, Target, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -10,7 +10,7 @@ import { useHistory } from "@/hooks/useHistory";
 import { useNow } from "@/hooks/useNow";
 import { useTranslation } from "@/hooks/useTranslation";
 import { cleanGoals, journalDay, mealAt, mealKinds, portionChoices, sameTimeOn, totalIntake, type FoodGoals, type MealKind } from "@/lib/food";
-import { formatDay, formatDecimal, formatNumber, formatTime, startOfDay, formatTag } from "@/lib/format";
+import { formatDay, formatDecimal, formatNumber, formatTime, startOfDay, formatDateWith } from "@/lib/format";
 import { rise, stagger } from "@/lib/motion";
 import { useSettings } from "@/lib/settings/SettingsProvider";
 import { haptics } from "@/services/device";
@@ -75,14 +75,14 @@ export default function FoodPage() {
   return (
     <>
       <Seo title={`${t("food.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("food.title")}</h1>
           <p>{t("food.subtitle")}</p>
-        </motion.header>
+        </m.header>
 
         {!isLoading && foods.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("food.emptyTitle")}
               body={t("food.emptyBody")}
@@ -92,10 +92,10 @@ export default function FoodPage() {
                 </Button>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.div variants={rise} className={styles.dayNav}>
+            <m.div variants={rise} className={styles.dayNav}>
               <button type="button" onClick={() => setPicked(day - DAY)} aria-label={t("food.previousDay")}>
                 <ChevronLeft size={20} />
               </button>
@@ -103,9 +103,9 @@ export default function FoodPage() {
               <button type="button" onClick={() => setPicked(day + DAY >= today ? null : day + DAY)} disabled={day >= today} aria-label={t("food.nextDay")}>
                 <ChevronRight size={20} />
               </button>
-            </motion.div>
+            </m.div>
 
-            <motion.section variants={rise} className={styles.summary}>
+            <m.section variants={rise} className={styles.summary}>
               <div className={styles.ring}>
                 <svg viewBox="0 0 120 120" aria-hidden>
                   <circle cx="60" cy="60" r={RADIUS} className={styles.ringTrack} />
@@ -146,10 +146,10 @@ export default function FoodPage() {
                   <Target size={14} /> {t("food.goals")}
                 </button>
               </div>
-            </motion.section>
+            </m.section>
 
             {editingGoals && (
-              <motion.form variants={rise} initial="hidden" animate="show" className={styles.goalsForm} onSubmit={saveGoals}>
+              <m.form variants={rise} initial="hidden" animate="show" className={styles.goalsForm} onSubmit={saveGoals}>
                 <GoalInput name="calories" label={t("food.goalCalories")} value={goals.calories} unit={t("result.kcal")} />
                 <GoalInput name="proteinG" label={t("result.protein")} value={goals.proteinG} unit="g" />
                 <GoalInput name="carbsG" label={t("result.carbs")} value={goals.carbsG} unit="g" />
@@ -158,10 +158,10 @@ export default function FoodPage() {
                 <Button type="submit" size="md" icon={<Check />}>
                   {t("lists.save")}
                 </Button>
-              </motion.form>
+              </m.form>
             )}
 
-            <motion.div variants={rise} className={styles.meals}>
+            <m.div variants={rise} className={styles.meals}>
               {mealKinds.map((meal) => {
                 const ofMeal = items.filter((item) => item.log.meal === meal);
                 if (ofMeal.length === 0) return null;
@@ -204,19 +204,19 @@ export default function FoodPage() {
                 );
               })}
               {items.length === 0 && <p className={styles.nothing}>{t("food.nothingYet")}</p>}
-            </motion.div>
+            </m.div>
 
-            <motion.div variants={rise} className={styles.addRow}>
+            <m.div variants={rise} className={styles.addRow}>
               <Button href="/?mode=food" icon={<Camera />}>
                 {t("food.scanMeal")}
               </Button>
               <Button variant="secondary" icon={<Plus />} onClick={() => setAdding((value) => !value)} aria-expanded={adding}>
                 {t("food.fromScans")}
               </Button>
-            </motion.div>
+            </m.div>
 
             {adding && (
-              <motion.section variants={rise} initial="hidden" animate="show" className={styles.picker}>
+              <m.section variants={rise} initial="hidden" animate="show" className={styles.picker}>
                 <div className={styles.mealChips} role="group" aria-label={t("food.meal")}>
                   {mealKinds.map((meal) => (
                     <button key={meal} type="button" aria-pressed={addMeal === meal} onClick={() => setAddMeal(meal)}>
@@ -241,10 +241,10 @@ export default function FoodPage() {
                     </li>
                   ))}
                 </ul>
-              </motion.section>
+              </m.section>
             )}
 
-            <motion.section variants={rise} className={styles.week}>
+            <m.section variants={rise} className={styles.week}>
               <h2>{t("food.week")}</h2>
               <div className={styles.chart}>
                 {week.map(({ date, calories }) => (
@@ -258,15 +258,15 @@ export default function FoodPage() {
                     <span className={styles.column}>
                       <span style={{ height: `${Math.min(100, (calories / goals.calories) * 100)}%` }} data-over={calories > goals.calories || undefined} />
                     </span>
-                    <small>{new Date(date).toLocaleDateString(formatTag(locale), { weekday: "narrow" })}</small>
+                    <small>{formatDateWith(new Date(date), locale, { weekday: "narrow" })}</small>
                   </button>
                 ))}
               </div>
               <p className={styles.estimate}>{t("food.estimateNote")}</p>
-            </motion.section>
+            </m.section>
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

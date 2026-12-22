@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { MessageSquareHeart } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -53,7 +53,7 @@ export function AdminReports({ token }: { token: string }) {
   const waiting = (reports ?? []).filter((report) => report.status === "new").length;
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={shared.card} data-testid="admin-reports">
+    <m.section variants={rise} initial="hidden" animate="show" className={shared.card} data-testid="admin-reports">
       <div>
         <h2 className={shared.title}>
           <MessageSquareHeart size={18} /> {t("userReport.admin.title")}
@@ -118,6 +118,6 @@ export function AdminReports({ token }: { token: string }) {
           {t("userReport.admin.more", { count: visible.length - shown })}
         </Button>
       )}
-    </motion.section>
+    </m.section>
   );
 }

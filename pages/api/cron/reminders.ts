@@ -3,7 +3,8 @@ import { isCron } from "@/lib/server/cronAuth";
 import { pushEnabled } from "@/lib/server/fcm";
 import { sendError } from "@/lib/server/http";
 import { sendToDevice } from "@/lib/server/pushSend";
-import { collectPending, nextReminderAt, planPushes, reachableDevices, type DueRow, type PushDevice, type PushLocale } from "@/lib/server/reminderPush";
+import { pushLocalesFor } from "@/lib/server/pushLocales";
+import { collectPending, nextReminderAt, planPushes, reachableDevices, type DueRow, type PushDevice } from "@/lib/server/reminderPush";
 import { reportError } from "@/lib/server/reportError";
 import { usersWithFeature } from "@/lib/server/featureUsers";
 import { accountsEnabled, supabaseAdmin } from "@/lib/server/supabaseAdmin";
@@ -106,9 +107,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     await reportError(devices.error, { route: "cron-reminders", step: "devices" });
     return sendError(res, 502, "upstream_error", "Couldn't read devices.");
   }
-  const locales = new Map<string, PushLocale>(
-    (settings.data ?? []).map((row) => [row.user_id as string, (row as { locale?: string | null }).locale === "en" ? "en" : "fr"]),
-  );
+  const locales = await pushLocalesFor(db, (settings.data ?? []) as Array<{ user_id: string; locale?: string | null }>, now.getTime());
 
   let sent = 0;
   const stale = new Map<string, PushDevice>();

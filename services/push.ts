@@ -1,6 +1,6 @@
 import { Capacitor } from "@capacitor/core";
 import { PushNotifications } from "@capacitor/push-notifications";
-import { supabase } from "@/lib/supabase";
+import { getSupabase, supabaseIfSignedIn } from "@/lib/supabase";
 import { historyStore } from "./historyStore";
 import { notify, REMINDER_ACTION_TYPE } from "./notifications";
 import { getInstallId } from "./trial";
@@ -26,7 +26,7 @@ let lastReported: string | null = null;
 async function saveToken(token: string) {
   lastReported = null;
   const deviceId = await getInstallId();
-  await supabase()
+  await (await getSupabase())
     .from("push_devices")
     .upsert({ device_id: deviceId, token, platform: "android", updated_at: new Date().toISOString() }, { onConflict: "user_id,device_id" });
   await reportScheduledReminders();
@@ -69,14 +69,17 @@ export async function registerPush(onOpen: (target: PushTarget) => void) {
 export async function unregisterPush() {
   if (!pushAvailable()) return unsubscribeWebPush();
   const deviceId = await getInstallId();
-  await supabase().from("push_devices").delete().eq("device_id", deviceId);
+  await (await getSupabase()).from("push_devices").delete().eq("device_id", deviceId);
   await PushNotifications.unregister().catch(() => undefined);
 }
 
 /** Tells the server which reminders this device will show by itself. */
 export async function reportScheduledReminders() {
   if (!pushAvailable()) return;
-  const { data } = await supabase().auth.getSession();
+  // Signed out: nothing to tell (and supabase-js is not downloaded for it).
+  const db = await supabaseIfSignedIn();
+  if (!db) return;
+  const { data } = await db.auth.getSession();
   if (!data.session) return;
   const now = Date.now();
   const scheduled = (await historyStore.list())
@@ -88,6 +91,6 @@ export async function reportScheduledReminders() {
   const key = scheduled.join(",");
   if (key === lastReported) return;
   const deviceId = await getInstallId();
-  const { error } = await supabase().from("push_devices").update({ scheduled, updated_at: new Date().toISOString() }).eq("device_id", deviceId);
+  const { error } = await db.from("push_devices").update({ scheduled, updated_at: new Date().toISOString() }).eq("device_id", deviceId);
   if (!error) lastReported = key;
 }

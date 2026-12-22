@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { Check, Pencil, Plane, Plus, Save, Ship, Trash2, X } from "lucide-react";
@@ -233,8 +233,8 @@ function LotForm({ summary, parcels, onClose }: Omit<SheetProps, "open">) {
   };
 
   return (
-    <motion.div ref={backdrop} className={sheet.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.form
+    <m.div ref={backdrop} className={sheet.backdrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+      <m.form
         className={sheet.sheet}
         role="dialog"
         aria-modal="true"
@@ -308,7 +308,7 @@ function LotForm({ summary, parcels, onClose }: Omit<SheetProps, "open">) {
             </Button>
           </div>
         </div>
-      </motion.form>
-    </motion.div>
+      </m.form>
+    </m.div>
   );
 }

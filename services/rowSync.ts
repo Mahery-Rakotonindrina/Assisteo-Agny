@@ -1,4 +1,4 @@
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { readSyncCursor, writeSyncCursor } from "./syncCursor";
 
 // Syncs a small per-user collection ("Mes colis", "Mes listes") with a table
@@ -75,7 +75,7 @@ export function createRowSync<T extends SyncedRecord>(table: string, store: Sync
     const found = new Set<string>();
     try {
       for (let start = 0; start < ids.length; start += ASK_BATCH) {
-        let query = supabase().from(table).select("id").in("id", ids.slice(start, start + ASK_BATCH));
+        let query = (await getSupabase()).from(table).select("id").in("id", ids.slice(start, start + ASK_BATCH));
         if (match) query = query.match(match);
         const { data, error } = await query;
         if (error) return new Set(ids);
@@ -89,7 +89,7 @@ export function createRowSync<T extends SyncedRecord>(table: string, store: Sync
 
   function sync(uid: string) {
     running ??= (async () => {
-      const db = supabase();
+      const db = await getSupabase();
       const columns: string = [withAuthor ? "id, data, updated_at, deleted_at, user_id" : "id, data, updated_at, deleted_at", incremental ? "server_updated_at" : ""].filter(Boolean).join(", ");
       const cursor = incremental ? readSyncCursor(table, uid) : null;
       const startedAt = Date.now();

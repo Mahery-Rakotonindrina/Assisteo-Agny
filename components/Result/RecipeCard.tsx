@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import { ChefHat, Check, Flame, Lightbulb, Timer, Users } from "lucide-react";
 import type { Analysis } from "@/lib/ai/schema";
@@ -93,9 +93,9 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
                   <span className={styles.box} aria-hidden>
                     <AnimatePresence>
                       {done && (
-                        <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}>
+                        <m.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring}>
                           <Check size={13} strokeWidth={3} />
-                        </motion.span>
+                        </m.span>
                       )}
                     </AnimatePresence>
                   </span>
@@ -114,7 +114,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
         </div>
         <ol className={styles.steps}>
           {recipe.steps.map((step, index) => (
-            <motion.li
+            <m.li
               key={`${index}-${step.slice(0, 12)}`}
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -123,7 +123,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
             >
               <span className={styles.stepNumber}>{index + 1}</span>
               <p>{step}</p>
-            </motion.li>
+            </m.li>
           ))}
         </ol>
       </div>

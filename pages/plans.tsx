@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, BadgePercent, Check, Copy, ExternalLink, Gift, LogIn, MessageCircle, Phone, RefreshCw, Share2, Sparkles, TicketCheck } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -184,41 +184,41 @@ export default function PlansPage() {
   return (
     <>
       <Seo title={`${t("plans.title")} · ${t("meta.title")}`} description={t("meta.plans")} path="/plans" />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <Button variant="secondary" size="icon" onClick={back} aria-label={t("nav.back")}>
             <ArrowLeft />
           </Button>
           <h1>{t("plans.title")}</h1>
           <p>{t("plans.subtitle")}</p>
-        </motion.header>
+        </m.header>
 
         {id !== "free" && plan && (
-          <motion.p variants={rise} className={styles.current} data-plan={current} data-plan-color={color()}>
+          <m.p variants={rise} className={styles.current} data-plan={current} data-plan-color={color()}>
             <PlanIcon plan={current} size={16} />{" "}
             {plan.endsAt === null
               ? t("plans.currentNoEnd", { plan: planName() })
               : t("plans.current", { plan: planName(), date: formatDate(plan.endsAt - 1, locale) })}
-          </motion.p>
+          </m.p>
         )}
 
         {discount && (
-          <motion.p variants={rise} className={styles.discount}>
+          <m.p variants={rise} className={styles.discount}>
             <BadgePercent size={16} /> {t("plans.codes.discountWaiting", { percent: discount.percent, code: discount.code })}
-          </motion.p>
+          </m.p>
         )}
 
         {canTry && (
-          <motion.section variants={rise} className={styles.trial} data-plan="premium">
+          <m.section variants={rise} className={styles.trial} data-plan="premium">
             <h2>{t("plans.trialOffer.title", { days: TRIAL_DAYS })}</h2>
             <p>{t("plans.trialOffer.body", { days: TRIAL_DAYS })}</p>
             <Button icon={<Sparkles />} onClick={() => void startTrial()} disabled={busy !== null}>
               {t("plans.trialOffer.cta", { days: TRIAL_DAYS })}
             </Button>
-          </motion.section>
+          </m.section>
         )}
 
-        <motion.div variants={rise} className={styles.offers}>
+        <m.div variants={rise} className={styles.offers}>
           {offers.map((offer) => {
             const isCurrent = current === offer.id;
             const included = !isCurrent && planRankIn(current, plan) > planRankIn(offer.id, plan);
@@ -249,9 +249,9 @@ export default function PlansPage() {
               </article>
             );
           })}
-        </motion.div>
+        </m.div>
 
-        <motion.section variants={rise} className={styles.extras}>
+        <m.section variants={rise} className={styles.extras}>
           <h2>
             <TicketCheck size={18} /> {t("plans.codes.title")}
           </h2>
@@ -274,10 +274,10 @@ export default function PlansPage() {
             <p>{t("plans.codes.signIn")}</p>
           )}
           <p>{t("plans.codes.hint")}</p>
-        </motion.section>
+        </m.section>
 
         {referralCode && (
-          <motion.section variants={rise} className={styles.extras}>
+          <m.section variants={rise} className={styles.extras}>
             <h2>
               <Gift size={18} /> {t("plans.referral.title")}
             </h2>
@@ -298,10 +298,10 @@ export default function PlansPage() {
                 {t("plans.referral.copy")}
               </Button>
             </div>
-          </motion.section>
+          </m.section>
         )}
 
-        <motion.section variants={rise} className={styles.how}>
+        <m.section variants={rise} className={styles.how}>
           <h2>{t("plans.how")}</h2>
           <ol>
             <li>
@@ -359,8 +359,8 @@ export default function PlansPage() {
             </li>
           </ol>
           <p className={styles.note}>{t("plans.noRenewal")}</p>
-        </motion.section>
-      </motion.div>
+        </m.section>
+      </m.div>
     </>
   );
 }

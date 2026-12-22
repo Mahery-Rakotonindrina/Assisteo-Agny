@@ -1,5 +1,5 @@
 import { loanProofs, proofPaths, proofsToUpload, thumbnailPath } from "@/lib/loanProof";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import { isSavingData } from "./dataSaver";
 import { loanProofStore } from "./loanProofStore";
 import { loanStore } from "./loanStore";
@@ -45,7 +45,7 @@ async function pushRemovals(uid: string) {
   if (others.length > 0) await loanProofStore.clearRemovals(others);
   const own = pending.filter((path) => path.startsWith(`${uid}/`));
   if (own.length === 0) return;
-  const { error } = await supabase().storage.from(BUCKET).remove(own);
+  const { error } = await (await getSupabase()).storage.from(BUCKET).remove(own);
   if (error) throw error;
   await loanProofStore.clearRemovals(own);
 }
@@ -60,8 +60,8 @@ async function pushPhotos(uid: string) {
       if (storageQuota.isFull()) continue;
       const paths = proofPaths(uid, loan.id, proof.id);
       const uploads = await Promise.all([
-        supabase().storage.from(BUCKET).upload(paths.preview, await dataUrlToBlob(image.preview), { contentType: "image/jpeg", upsert: true }),
-        supabase().storage.from(BUCKET).upload(paths.thumbnail, await dataUrlToBlob(image.thumbnail), { contentType: "image/jpeg", upsert: true }),
+        (await getSupabase()).storage.from(BUCKET).upload(paths.preview, await dataUrlToBlob(image.preview), { contentType: "image/jpeg", upsert: true }),
+        (await getSupabase()).storage.from(BUCKET).upload(paths.thumbnail, await dataUrlToBlob(image.thumbnail), { contentType: "image/jpeg", upsert: true }),
       ]);
       const failed = uploads.find((upload) => upload.error);
       if (failed?.error) {
@@ -84,7 +84,7 @@ async function pullPhotos() {
       if (proof.kind !== "photo" || !proof.remote || (await loanProofStore.get(proof.id))) continue;
       const light = isSavingData();
       const paths = light ? [thumbnailPath(proof.remote)] : [proof.remote, thumbnailPath(proof.remote)];
-      const { data, error } = await supabase().storage.from(BUCKET).createSignedUrls(paths, 120);
+      const { data, error } = await (await getSupabase()).storage.from(BUCKET).createSignedUrls(paths, 120);
       if (error || !data) continue;
       const [preview, thumbnail = preview] = await Promise.all(data.map(async (item) => (item.signedUrl ? blobToDataUrl(await (await fetch(item.signedUrl)).blob()) : null)));
       if (!preview || !thumbnail) continue;

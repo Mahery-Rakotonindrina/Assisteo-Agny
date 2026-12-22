@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useState, type FormEvent } from "react";
 import { Pencil, Plus, Save, Sparkles, Trash2, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -96,7 +96,7 @@ export function CustomPlans({ token, config, onSaved }: { token: string; config:
   };
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card} aria-labelledby="custom-plans-title">
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card} aria-labelledby="custom-plans-title">
       <div>
         <h2 className={styles.title} id="custom-plans-title">
           <Sparkles size={18} /> {t("admin.plans.created.title")}
@@ -145,7 +145,7 @@ export function CustomPlans({ token, config, onSaved }: { token: string; config:
           onDelete={() => (confirming ? void remove(draft.id) : setConfirming(true))}
         />
       )}
-    </motion.section>
+    </m.section>
   );
 }
 

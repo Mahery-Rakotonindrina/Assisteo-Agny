@@ -98,11 +98,11 @@ test("the discover page labels each plan feature with its lowest plan, after the
   await page.goto("/decouvrir");
   const garage = page.locator("li[data-feature=garage]");
   await expect(garage.getByRole("heading", { name: "Mon garage" })).toBeVisible();
-  // The default settings: My garage from Premium; the Admin-only features are not announced.
+  // The default settings: My garage and Loans from Premium, My expenses from Lite.
   await expect(garage).toContainText("À partir de");
   await expect(garage.locator("[data-plan=premium]")).toBeVisible();
-  await expect(page.locator("li[data-feature=loans]")).toHaveCount(0);
-  await expect(page.locator("li[data-feature=expenses]")).toHaveCount(0);
+  await expect(page.locator("li[data-feature=loans] [data-plan=premium]")).toBeVisible();
+  await expect(page.locator("li[data-feature=expenses] [data-plan=lite]")).toBeVisible();
 });
 
 test("a newcomer finds the discover page from the home screen", async ({ page }) => {
@@ -734,9 +734,9 @@ test("another admin sees the offers and the app versions, without « Enregistrer
   }
 });
 
-test("a Premium who kept expenses still finds the expenses link, one without has none", async ({ page }) => {
+test("a free account that kept expenses still finds the expenses link, one without has none", async ({ page }) => {
   await prepare(page);
-  let plan = "premium";
+  let plan = "free";
   await page.route("**/api/plan", async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, json: { ...(await response.json()), plan, features: undefined } });
@@ -752,7 +752,7 @@ test("a Premium who kept expenses still finds the expenses link, one without has
   await page.getByRole("button", { name: "Enregistrer" }).click();
   await expect(page.getByTestId("expenses-total")).toBeVisible();
   // The feature is taken away: the kept expenses stay reachable.
-  plan = "premium";
+  plan = "free";
   await page.goto("/");
   await expect(link.first()).toBeVisible();
 });

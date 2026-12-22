@@ -1,6 +1,9 @@
 import { expect, type Page, type Request, type Route } from "@playwright/test";
+import { BACKUP_REMINDER_STORAGE_KEY } from "@/services/backupReminder";
 import { dismissedStorageKey } from "@/hooks/useDismissed";
+import { whatsNew } from "@/lib/whatsNew";
 import { yearBannerKey } from "@/lib/yearReview";
+import { WHATS_NEW_STORAGE_KEY } from "@/services/whatsNewSeen";
 
 /**
  * "Mes poches", the first time (a plan with "Mes dépenses"): cash with what
@@ -23,6 +26,18 @@ export async function setUpPockets(page: Page, { cash, mvola }: { cash: string; 
 /** The pockets under "Il te reste", one line each ("Espèces 45 000 Ar"), in their order. */
 export async function expectPockets(page: Page, rows: string[]) {
   await expect(page.getByTestId("pockets-row")).toHaveText(rows.map((row) => new RegExp(`^${row.replace(/ /g, "\\s")}$`)));
+}
+
+/** Puts the home card "Tes données ne sont que sur ce téléphone" in this state (once per test: a reload keeps what the person did since). */
+export async function setBackupReminder(page: Page, state: { lastCopyAt?: number; since?: number; snoozedUntil?: number }) {
+  await page.addInitScript(
+    ({ key, value }) => {
+      if (sessionStorage.getItem("backup-reminder-seeded")) return;
+      sessionStorage.setItem("backup-reminder-seeded", "1");
+      localStorage.setItem(key, JSON.stringify(value));
+    },
+    { key: BACKUP_REMINDER_STORAGE_KEY, value: state },
+  );
 }
 
 /** The key the home banner "Mon année" is closed by (the one its close button writes). */
@@ -75,6 +90,19 @@ export async function prepare(page: Page, { onboardingDone = true } = {}) {
   // The banner of the year review shows from 1 December: closed, so it never gets in the way of the other tests.
   const year = new Date().getFullYear();
   await closeYearBanner(page, [year - 1, year, year + 1]);
+  // "Nouveautés" on the home screen: all seen, once per test (a test that removes it keeps it removed after a reload).
+  await page.addInitScript(
+    ({ key, ids }) => {
+      if (sessionStorage.getItem("whats-new-seeded")) return;
+      sessionStorage.setItem("whats-new-seeded", "1");
+      localStorage.setItem(key, JSON.stringify(ids));
+    },
+    { key: WHATS_NEW_STORAGE_KEY, ids: whatsNew.map((entry) => entry.id) },
+  );
+  // The home card "copie de tes données": snoozed for good, like the two cards above, unless a test sets its own state.
+  await page.addInitScript((key) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ snoozedUntil: 4_102_444_800_000 }));
+  }, BACKUP_REMINDER_STORAGE_KEY);
   await page.addInitScript((done) => {
     if (!localStorage.getItem("CapacitorStorage.settings.v1")) {
       localStorage.setItem(

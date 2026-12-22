@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type FormEvent } from "react";
 import { Plus, Power, PowerOff, ShieldAlert, TicketPercent, Trash2 } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -95,7 +95,7 @@ export function AdminPromoCodes({ token }: { token: string }) {
       .join(" · ");
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card}>
       <div>
         <h2 className={styles.title}>
           <TicketPercent size={18} /> {t("admin.promo.title")}
@@ -236,6 +236,6 @@ export function AdminPromoCodes({ token }: { token: string }) {
           {t("admin.promo.new")}
         </Button>
       )}
-    </motion.section>
+    </m.section>
   );
 }

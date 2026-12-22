@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useMemo } from "react";
 import { BellRing, ChevronRight, FileText, FolderLock, Gauge, Receipt, ScanLine } from "lucide-react";
 import { BillsPanel } from "@/components/BillsPanel";
@@ -42,13 +42,13 @@ export default function PapersPage() {
   return (
     <>
       <Seo title={`${t("papers.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("papers.title")}</h1>
           <p>{tab === "bills" ? t("bills.subtitle") : tab === "meters" ? t("meters.subtitle") : t("papers.subtitle")}</p>
-        </motion.header>
+        </m.header>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <SegmentedControl
             ariaLabel={t("papers.title")}
             value={tab}
@@ -59,14 +59,14 @@ export default function PapersPage() {
               { value: "meters", label: t("meters.tab"), icon: <Gauge /> },
             ]}
           />
-        </motion.div>
+        </m.div>
 
         {tab === "bills" ? (
           <BillsPanel entries={entries} loading={isLoading} />
         ) : tab === "meters" ? (
           <MetersPanel />
         ) : !isLoading && papers.length === 0 ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("papers.emptyTitle")}
               body={t("papers.emptyBody")}
@@ -76,21 +76,21 @@ export default function PapersPage() {
                 </Button>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
             {(expired > 0 || soon > 0) && (
-              <motion.p variants={rise} className={styles.alert} data-tone={expired > 0 ? "expired" : "soon"}>
+              <m.p variants={rise} className={styles.alert} data-tone={expired > 0 ? "expired" : "soon"}>
                 {[expired > 0 && t("papers.alertExpired", { count: expired }), soon > 0 && t("papers.alertSoon", { count: soon, days: SOON_DAYS })]
                   .filter(Boolean)
                   .join(" · ")}
-              </motion.p>
+              </m.p>
             )}
             {groups.map((status) => {
               const items = papers.filter((paper) => paper.status === status);
               if (items.length === 0) return null;
               return (
-                <motion.section key={status} variants={rise} className={styles.group}>
+                <m.section key={status} variants={rise} className={styles.group}>
                   <h2>{t(`papers.groups.${status}`)}</h2>
                   <ul>
                     {items.map(({ entry, kind, expiry }) => (
@@ -109,17 +109,17 @@ export default function PapersPage() {
                       </li>
                     ))}
                   </ul>
-                </motion.section>
+                </m.section>
               );
             })}
-            <motion.div variants={rise}>
+            <m.div variants={rise}>
               <Button href="/?mode=document" variant="secondary" icon={<ScanLine />}>
                 {t("papers.scan")}
               </Button>
-            </motion.div>
+            </m.div>
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { BellOff, BellRing, Check, ChevronRight, Clock, FileDown, FileText, Pill, ScanLine, Share2 } from "lucide-react";
 import { Appointments } from "@/components/Appointments";
@@ -132,46 +132,46 @@ export default function HealthPage() {
   return (
     <>
       <Seo title={`${t("health.title")} · ${t("meta.title")}`} noindex />
-      <motion.div className={styles.page} variants={stagger} initial="hidden" animate="show">
-        <motion.header variants={rise} className={styles.header}>
+      <m.div className={styles.page} variants={stagger} initial="hidden" animate="show">
+        <m.header variants={rise} className={styles.header}>
           <h1>{t("health.title")}</h1>
           <p>{t("health.lead")}</p>
-        </motion.header>
+        </m.header>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <HealthProfiles selected={person} onSelect={pick} entries={entries} />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <MedicineDisclaimer />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <EmergencyCard key={person} profileId={person} />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <Appointments profileId={person} />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <Vaccines profileId={person} />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <Pharmacy />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <Measures profileId={person} />
-        </motion.div>
+        </m.div>
 
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <HealthSpending profileId={person} />
-        </motion.div>
+        </m.div>
 
         {empty ? (
-          <motion.div variants={rise}>
+          <m.div variants={rise}>
             <EmptyState
               title={t("health.emptyTitle")}
               body={t("health.emptyBody")}
@@ -181,17 +181,17 @@ export default function HealthPage() {
                 </Button>
               }
             />
-          </motion.div>
+          </m.div>
         ) : (
           <>
-            <motion.div variants={rise}>
+            <m.div variants={rise}>
               <Button href={SCAN_HREF} variant="secondary" icon={<ScanLine />}>
                 {t("health.scan")}
               </Button>
-            </motion.div>
+            </m.div>
 
             {treatments.length > 0 && (
-              <motion.section variants={rise} className={styles.section} data-testid="health-treatments">
+              <m.section variants={rise} className={styles.section} data-testid="health-treatments">
                 <h2>{t("health.ongoing")}</h2>
                 <div className={styles.shareRow}>
                   <Button variant="secondary" size="md" icon={<Share2 />} onClick={() => void share("text")} disabled={sharing} data-testid="health-share">
@@ -208,22 +208,22 @@ export default function HealthPage() {
                     <TreatmentCard key={treatment.entry.id} treatment={treatment} />
                   ))}
                 </ul>
-              </motion.section>
+              </m.section>
             )}
 
             {scans.length > 0 && (
-              <motion.section variants={rise} className={styles.section} data-testid="health-prescriptions">
+              <m.section variants={rise} className={styles.section} data-testid="health-prescriptions">
                 <h2>{t("health.prescriptions")}</h2>
                 <ul className={styles.list}>
                   {scans.map((entry) => (
                     <PrescriptionRow key={entry.id} entry={entry} active={treatments.some((treatment) => treatment.entry.id === entry.id)} reminders={reminders} />
                   ))}
                 </ul>
-              </motion.section>
+              </m.section>
             )}
           </>
         )}
-      </motion.div>
+      </m.div>
     </>
   );
 }

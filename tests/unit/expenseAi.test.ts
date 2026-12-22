@@ -198,7 +198,7 @@ describe("month's review route", () => {
   }
 
   it("refuses other plans and signed-out users", async () => {
-    state.plan = "pro";
+    state.plan = "free";
     expect((await call(body)).body.error?.code).toBe("plan_required");
     state.plan = "unlimited";
     state.account = false;

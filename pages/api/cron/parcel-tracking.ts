@@ -5,14 +5,16 @@ import { isCron } from "@/lib/server/cronAuth";
 import { pushEnabled } from "@/lib/server/fcm";
 import { usersWithFeature } from "@/lib/server/featureUsers";
 import { sendError } from "@/lib/server/http";
+import { pushLocalesFor } from "@/lib/server/pushLocales";
 import { sendToDevice } from "@/lib/server/pushSend";
-import { reachableDevices, type PushDevice } from "@/lib/server/reminderPush";
+import { reachableDevices, type PushDevice, type PushLocale } from "@/lib/server/reminderPush";
 import { reportError } from "@/lib/server/reportError";
 import { accountsEnabled, supabaseAdmin } from "@/lib/server/supabaseAdmin";
 import { ensureRegistered, lastNotified, rememberNotified, track17Mode, trackInfo } from "@/lib/server/track17";
 import { webPushEnabled } from "@/lib/server/webPush";
 import en from "@/locales/en.json";
 import fr from "@/locales/fr.json";
+import mg from "@/locales/mg.json";
 
 // Every 3 hours (GitHub Actions, .github/workflows/parcel-tracking.yml): asks
 // 17TRACK about the parcels Premium users follow with a tracking number
@@ -41,9 +43,9 @@ const MAX_OWNER_PAGES = 20;
 const USERS_PER_READ = 100;
 
 type Row = { user_id: string; id: string; data: TrackedParcel; updated_at: string };
-type Locale = "fr" | "en";
+type Locale = PushLocale;
 
-const dictionaries = { fr, en };
+const dictionaries = { fr, en, mg };
 const labelsFor = (locale: Locale) => dictionaries[locale].parcel.statuses as Record<ParcelStatus, string>;
 const fill = (text: string, params: Record<string, string>) => text.replace(/\{(\w+)\}/g, (match, name: string) => params[name] ?? match);
 
@@ -136,12 +138,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const userIds = [...new Set(picked.map(({ row }) => row.user_id))];
   const settings = await db.from("user_settings").select("user_id, locale:data->>locale, parcelNotify:data->>parcelNotify").in("user_id", userIds);
-  const prefs = new Map(
-    ((settings.data ?? []) as Array<{ user_id: string; locale?: string | null; parcelNotify?: string | null }>).map((row) => [
-      row.user_id,
-      { locale: (row.locale === "en" ? "en" : "fr") as Locale, notify: row.parcelNotify !== "false" },
-    ]),
-  );
+  const settingRows = (settings.data ?? []) as Array<{ user_id: string; locale?: string | null; parcelNotify?: string | null }>;
+  // Malagasy only for those who have the feature, as in the app (French otherwise).
+  const locales = await pushLocalesFor(db, settingRows, now);
+  const prefs = new Map(settingRows.map((row) => [row.user_id, { locale: locales.get(row.user_id) ?? ("fr" as Locale), notify: row.parcelNotify !== "false" }]));
   const prefsOf = (userId: string) => prefs.get(userId) ?? { locale: "fr" as Locale, notify: true };
 
   let checked = 0;

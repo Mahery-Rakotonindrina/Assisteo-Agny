@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Cpu, Plus, Save, X } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -76,7 +76,7 @@ export function AdminAiCost({ token }: { token: string }) {
   const setPrice = (index: number, patch: Partial<DraftPrice>) => setDraft(draft.map((price, i) => (i === index ? { ...price, ...patch } : price)));
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card}>
       <div>
         <h2 className={styles.title}>
           <Cpu size={18} /> {t("admin.ai.title", { days: data.days })}
@@ -198,6 +198,6 @@ export function AdminAiCost({ token }: { token: string }) {
           {t("admin.save")}
         </Button>
       </div>
-    </motion.section>
+    </m.section>
   );
 }

@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { BellRing, Camera, Droplet, Gauge, Plus, Settings2, TriangleAlert, Zap } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -55,7 +55,7 @@ export function MetersPanel() {
   if (!isLoading && meters.length === 0) {
     return (
       <>
-        <motion.div variants={rise}>
+        <m.div variants={rise}>
           <EmptyState
             title={t("meters.emptyTitle")}
             body={t("meters.emptyBody")}
@@ -70,7 +70,7 @@ export function MetersPanel() {
               </div>
             }
           />
-        </motion.div>
+        </m.div>
         {renderSheet()}
       </>
     );
@@ -78,7 +78,7 @@ export function MetersPanel() {
 
   return (
     <>
-      <motion.section variants={rise} className={styles.panel} data-testid="meters">
+      <m.section variants={rise} className={styles.panel} data-testid="meters">
         <p className={styles.lead}>{t("meters.lead")}</p>
         <ul className={styles.list}>
           {summaries.map((summary) => (
@@ -104,7 +104,7 @@ export function MetersPanel() {
         </div>
         {plan !== null && !alerts && <PlanLock plan={lockPlan} text={t("meters.locked", { plan: lockPlan ? name(lockPlan) : "" })} />}
         <p className={styles.note}>{t("meters.estimateNote")}</p>
-      </motion.section>
+      </m.section>
       {renderSheet()}
     </>
   );

@@ -2,7 +2,7 @@ import { Preferences } from "@capacitor/preferences";
 import { AnalysisSchema, normalizeStoredAnalysis, type ScanMode } from "@/lib/ai/schema";
 import { pick } from "@/lib/account/pick";
 import { mergeTaken } from "@/lib/medication";
-import { supabase } from "@/lib/supabase";
+import { getSupabase } from "@/lib/supabase";
 import type { HistoryEntry } from "@/types/history";
 import { isSavingData } from "./dataSaver";
 import { historyStore } from "./historyStore";
@@ -94,7 +94,7 @@ async function blobToDataUrl(blob: Blob) {
 // ---- Pull ----------------------------------------------------------------------
 
 async function download(paths: string[]) {
-  const { data, error } = await supabase().storage.from(BUCKET).createSignedUrls(paths, 120);
+  const { data, error } = await (await getSupabase()).storage.from(BUCKET).createSignedUrls(paths, 120);
   if (error || !data) return null;
   return Promise.all(data.map(async (item) => (item.signedUrl ? blobToDataUrl(await (await fetch(item.signedUrl)).blob()) : null)));
 }
@@ -186,7 +186,7 @@ async function pull(uid: string) {
   const stored = await Preferences.get({ key: cursorKey(uid) });
   let cursor = stored.value ?? "1970-01-01T00:00:00Z";
   for (;;) {
-    const { data, error } = await supabase()
+    const { data, error } = await (await getSupabase())
       .from("analyses")
       .select("*")
       .gt("server_updated_at", cursor)
@@ -207,7 +207,7 @@ async function pull(uid: string) {
 // ---- Push ----------------------------------------------------------------------
 
 async function pushEntry(uid: string, entry: HistoryEntry) {
-  const db = supabase();
+  const db = await getSupabase();
 
   if (entry.deletedAt) {
     const { error } = await db.from("analyses").upsert({

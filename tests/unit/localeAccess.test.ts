@@ -61,7 +61,8 @@ describe("formatting in Malagasy", () => {
       const fresh = await import("@/lib/format");
       expect(fresh.formatTag("mg")).toBe("fr-FR");
       expect(fresh.formatTag("en")).toBe("en-GB");
-      expect(fresh.formatDate(0, "mg")).toBe(fresh.formatDate(0, "fr"));
+      // French order and numbers, Malagasy names.
+      expect(fresh.formatDate(new Date(2026, 5, 26).getTime(), "mg")).toBe("26 Jon 2026");
     } finally {
       Intl.DateTimeFormat.supportedLocalesOf = original;
     }
@@ -69,15 +70,15 @@ describe("formatting in Malagasy", () => {
 });
 
 describe("dictionaries", () => {
-  it("loads Malagasy on demand and tells the subscribers; French and English are there at once", async () => {
+  it.each(["en", "mg"] as const)("loads %s on demand and tells the subscribers; French is there at once", async (locale) => {
     vi.resetModules();
     const dictionaries = await import("@/lib/i18n/dictionaries");
     expect(dictionaries.loadedDictionary("fr")).toBeDefined();
-    expect(dictionaries.loadedDictionary("en")).toBeDefined();
+    expect(dictionaries.loadedDictionary("en")).toBeUndefined();
     expect(dictionaries.loadedDictionary("mg")).toBeUndefined();
     const told = new Promise<void>((resolve) => dictionaries.subscribeDictionaries(resolve));
-    dictionaries.loadDictionary("mg");
+    dictionaries.loadDictionary(locale);
     await told;
-    expect(dictionaries.loadedDictionary("mg")?.nav.history).toBeTruthy();
+    expect(dictionaries.loadedDictionary(locale)?.nav.history).toBeTruthy();
   });
 });

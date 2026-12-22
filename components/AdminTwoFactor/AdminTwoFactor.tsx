@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useEffect, useState, type FormEvent } from "react";
 import { Check, Copy, KeyRound, RefreshCw, ShieldAlert, ShieldCheck, ShieldOff, Smartphone } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -104,7 +104,7 @@ export function AdminTwoFactor({ token, onSession }: { token: string; onSession:
   );
 
   return (
-    <motion.section variants={rise} initial="hidden" animate="show" className={styles.card}>
+    <m.section variants={rise} initial="hidden" animate="show" className={styles.card}>
       <div className={styles.head}>
         <div>
           <h2 className={styles.title}>
@@ -202,6 +202,6 @@ export function AdminTwoFactor({ token, onSession }: { token: string; onSession:
           </div>
         </form>
       )}
-    </motion.section>
+    </m.section>
   );
 }

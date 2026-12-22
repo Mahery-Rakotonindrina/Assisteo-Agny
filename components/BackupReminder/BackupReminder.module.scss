@@ -1,0 +1,67 @@
+@use "../../styles/mixins" as *;
+
+// Discreet: a small card under the shortcuts (CSS only, no animation library).
+.card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem 0.8rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+
+  svg {
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--accent-text);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  p {
+    margin: 0.15rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.progress {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.spin {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  animation: spin 0.9s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

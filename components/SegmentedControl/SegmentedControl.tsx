@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import { useId, type ReactNode } from "react";
 import { spring } from "@/lib/motion";
 import { haptics } from "@/services/device";
@@ -43,7 +43,7 @@ export function SegmentedControl<T extends string>({
               onChange(option.value);
             }}
           >
-            {active && <motion.span layoutId={layoutId} className={styles.pill} transition={spring} />}
+            {active && <m.span layoutId={layoutId} className={styles.pill} transition={spring} />}
             <span className={styles.label}>
               {option.icon}
               {option.label}

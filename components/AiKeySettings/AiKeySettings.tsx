@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronDown, Cpu, ExternalLink, Eye, EyeOff, Globe, KeyRound, ListRestart, Loader2, Lock, ShieldCheck, Sparkles, Trash2 } from "lucide-react";
 import { Button } from "@/components/Button";
@@ -200,7 +200,7 @@ export function AiKeySettings({ requestOpen = false }: { requestOpen?: boolean }
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             id="ai-advanced"
             className={styles.advanced}
             initial={{ height: 0, opacity: 0 }}
@@ -239,7 +239,7 @@ export function AiKeySettings({ requestOpen = false }: { requestOpen?: boolean }
                       className={`${styles.provider} ${active ? styles.providerActive : ""}`}
                       onClick={() => select(item.id)}
                     >
-                      {active && <motion.span layoutId="ai-provider-pill" className={styles.providerPill} transition={spring} />}
+                      {active && <m.span layoutId="ai-provider-pill" className={styles.providerPill} transition={spring} />}
                       <span className={styles.providerName}>
                         {item.id === "custom" ? t("settings.aiCustom") : item.name}
                         {item.free && <span className={styles.free}>{t("settings.aiFree")}</span>}
@@ -251,7 +251,7 @@ export function AiKeySettings({ requestOpen = false }: { requestOpen?: boolean }
               </div>
 
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div
+                <m.div
                   key={choice}
                   className={styles.panel}
                   initial={{ opacity: 0, y: 8 }}
@@ -409,11 +409,11 @@ export function AiKeySettings({ requestOpen = false }: { requestOpen?: boolean }
                       <p className={styles.privacy}>{t("settings.aiKeyPrivacy")}</p>
                     </>
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
